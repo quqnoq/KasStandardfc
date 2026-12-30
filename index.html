@@ -113,8 +113,7 @@ section .row,section p{padding:5px 0;font-size:.8rem}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// Paste your Firebase config here
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
+const firebaseConfig={apiKey:"AIzaSyAUMkND3vzvcyhQ8u3mSqC_mMB5iEV7iYE",authDomain:"kas-standard-fc.firebaseapp.com",projectId:"kas-standard-fc",storageBucket:"kas-standard-fc.firebasestorage.app",messagingSenderId:"1081601609901",appId:"1:1081601609901:web:61a1702c6a270f39e43624"};
 const DUES=20000,MEMBERS=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
 let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false;
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
@@ -139,7 +138,7 @@ const sum=f=>tx.filter(f).reduce((t,x)=>t+x.value,0),balance=sum(()=>true);
 $('balance').textContent=(balance<0?'−':'')+rp(balance);$('income').textContent=rp(sum(x=>x.value>0));$('expense').textContent=rp(sum(x=>x.value<0));
 $('paid').textContent=MEMBERS.filter(paid).length+' / '+MEMBERS.length;
 $('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
-$('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-IURAN:DUES,member:k});return row(k,b)}));
+$('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-DUES:DUES,member:k});return row(k,b)}));
 document.querySelector('[data-t=record]').disabled=!admin;$('loginBtn').textContent=admin?'Log out':'Log in';
 search();
 }
@@ -169,15 +168,11 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();try{await firebase.auth().s
 function checkConnection(){const off=!navigator.onLine;$('offline').hidden=!off;document.querySelector('.top').inert=off;document.querySelector('main').inert=off;if(off)document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
 addEventListener('online',checkConnection);addEventListener('offline',checkConnection);checkConnection();
 draw();
-if(!window.firebase||firebaseConfig.apiKey==='YOUR_API_KEY'){status('Online data is not set up yet.')}else{
+if(!window.firebase){status('Could not load data.')}else{
 firebase.initializeApp(firebaseConfig);db=firebase.firestore();
 db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status('Could not load data.'));
 firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}
 if(!admin){cancelEdit();showTab('history')}draw()})}
-</script>
-<script>
-ready=true;tx=[['2026-12-01','Dues P-9CDB7E',20000],['2026-12-05','Sponsor (sample)',150000],['2026-12-10','New ball',-90000],['2026-12-15','Donation (sample)',100000],['2026-12-20','Field rent',-60000],['2026-12-28','Dues P-B906EB',20000]].map((a,i)=>({no:i+1,date:a[0],desc:a[1],value:a[2]}));
-status('Sample data. Nothing is saved.');draw();
 </script>
 </body>
 </html>
