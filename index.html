@@ -5,26 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Standard FC</title>
 <link rel="icon" href="logo.png">
-<meta name="claude:search" content="A sample money tracking page for a football team. Users view the balance, mark dues, and record income or expenses. Styled like a block explorer in black and gold.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFF3F4;--card:#fff;--ink:#23262b;--mut:#666b73;--line:#e3e4e8;--red:#C4133F;--bar:#000;--on:#fff;--green:#197a4b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root.gelap{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}}
-:root.gelap2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}}
+:root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Source Sans 3',system-ui,sans-serif}
-.top{background:var(--bar);border-bottom:4px solid #D4AF63;color:var(--on);padding:6px 12px}
+.top{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:4px solid #D4AF63;color:var(--on);padding:6px 12px}
 .top div{max-width:720px;margin:auto;display:flex;gap:8px;align-items:center}
 h1{font-size:1rem;margin:0;white-space:nowrap}
 #menu{position:relative}summary{list-style:none;cursor:pointer;font-size:1.5rem;line-height:1;padding:4px}summary::-webkit-details-marker{display:none}
 summary{position:relative;z-index:6}
-.isi{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:grid;width:160px;padding:4px;border-radius:12px;background:#ffffff80;border:1px solid #ffffffb0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0003;animation:geser .2s ease-out}
-.isi button{border:0;text-align:left;background:transparent;color:#23262b}
-@keyframes geser{from{opacity:0;transform:translateY(-8px)}}
-button{transition:transform .1s}button:active,.klik:active{transform:scale(.96)}
+.entry{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:grid;width:160px;padding:4px;border-radius:12px;background:#ffffff80;border:1px solid #ffffffb0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0003;animation:slide .2s ease-out}
+.entry button{border:0;text-align:left;background:transparent;color:#23262b}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}}
+button{transition:transform .1s}button:active,.clickable:active{transform:scale(.96)}
 nav{position:relative}nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:33.333%;background:#C4133F;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
 nav button,nav button[aria-pressed=true]{position:relative;background:transparent}
-#cari{flex:0 1 150px;min-width:0;margin-left:auto;padding:4px 10px;font-size:13px;border:0;border-radius:99px}
+#search{flex:0 1 150px;min-width:0;margin-left:auto;padding:4px 10px;font-size:13px;border:0;border-radius:99px}
 .top img{width:32px;height:32px;object-fit:contain}
 main{max-width:720px;margin:auto;padding:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
@@ -44,7 +43,7 @@ section p{margin:0;padding:7px 0;font-size:.9rem;border-bottom:1px solid var(--l
 .in{color:var(--green);font-weight:600}.out{color:var(--red);font-weight:600}
 form{display:grid;gap:8px;padding:12px 0}
 [hidden]{display:none!important}
-.klik{cursor:pointer}.klik:focus-visible{outline:2px solid #C4133F}
+.clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
 dialog{width:min(340px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
 dialog::backdrop{background:#0008}
 dialog h2{font-size:1.1rem;margin:0;text-align:center}
@@ -53,78 +52,132 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;border-block:1px das
 dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
 dialog button{width:100%;background:#C4133F;color:#fff}
 @media print{body:has(dialog[open]) .top,body:has(dialog[open]) main{display:none}dialog[open]{position:static;margin:0 auto}dialog button{display:none}}
+#menu{position:static}
+#menu summary{width:32px;height:32px;padding:0;display:grid;place-content:center;gap:5px}
+summary i{display:block;width:22px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+#menu[open] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu[open] i:nth-child(2){opacity:0}
+#menu[open] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menu .entry{height:100vh;align-content:start;left:0;right:0;top:100%;width:auto;padding:0;border:0;border-radius:0;background:linear-gradient(#D4AF63,#F6E3B0b3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:roll .3s ease-out}
+#menu .entry button{text-align:center;padding:16px;font-weight:700;color:#000;border-bottom:1px solid #0002;border-radius:0}
+@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+#loginBox{background:#f1f1e8;border:0;border-radius:16px;padding:28px 24px;box-shadow:0 16px 40px #0006}
+#loginBox h2{font-size:1.5rem;margin-bottom:8px}
+#loginBox input{border:0;border-radius:8px;background:#f1f1e8;color:#23262b;padding:12px;box-shadow:inset 3px 3px 6px #cbcbbf,inset -3px -3px 6px #fff}
+#loginBox button{background:#1f2937;color:#fff;border:0;border-radius:99px;font-weight:700;width:70%;justify-self:center;margin:6px auto 0;display:block;padding:11px}
+#loginBox form[method=dialog] button{background:none;color:#666b73;font-weight:400}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{width:100%;flex:1}
+main{padding:10px}
+.stats div{padding:6px 10px}
+.stats small{font-size:.72rem}
+.stats b{font-size:1rem}
+nav{margin-top:10px}
+nav button{padding:5px 8px;font-size:.82rem}
+section{padding:0 10px}
+section .row,section p{padding:5px 0;font-size:.8rem}
+#status{font-size:.75rem}
+#chart{background:var(--card);border:1px solid var(--line);padding:6px 10px;margin-top:8px}
+#chart svg{display:block;width:100%;max-height:70px}
+#chart div{display:flex;justify-content:space-between}
+#chart small{font-size:.7rem}
 </style>
 </head>
 <body>
-<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="cari" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu">☰</summary><span class="isi"><button type="button" id="btentang">About</button><button type="button" id="binfo">Info</button><button type="button" id="blogin">Log in</button></span></details></div></div>
+<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn">Log in</button></span></details></div></div>
 <main>
-<div class="stats"><div><small>Balance</small><b id="saldo"></b></div><div><small>Income</small><b id="masuk" class="in"></b></div><div><small>Expenses</small><b id="keluar" class="out"></b></div><div><small>Dues paid</small><b id="lunas"></b></div></div>
+<div class="stats"><div><small>Balance</small><b id="balance"></b></div><div><small>Income</small><b id="income" class="in"></b></div><div><small>Expenses</small><b id="expense" class="out"></b></div><div><small>Dues paid</small><b id="paid"></b></div></div>
 <nav>
-<button data-t="riwayat" aria-pressed="true">History</button>
-<button data-t="iuran" aria-pressed="false">Team</button>
-<button data-t="catat" aria-pressed="false">Record</button>
+<button data-t="history" aria-pressed="true">History</button>
+<button data-t="team" aria-pressed="false">Team</button>
+<button data-t="record" aria-pressed="false">Record</button>
 </nav>
-<section id="riwayat"></section>
-<section id="iuran" hidden></section>
-<section id="catat" hidden>
+<section id="history"></section>
+<div id="chartWrap"><div id="chart" hidden></div></div>
+<section id="team" hidden></section>
+<section id="record" hidden>
 <form id="f">
-<select id="jenis" aria-label="Type"><option value="1">Income</option><option value="-1">Expense</option></select>
-<input id="ket" placeholder="Description" aria-label="Description" required>
-<input id="nom" type="number" min="1" inputmode="numeric" placeholder="Amount (Rp)" aria-label="Amount" required>
+<select id="type" aria-label="Type"><option value="1">Income</option><option value="-1">Expense</option></select>
+<input id="desc" placeholder="Description" aria-label="Description" required>
+<input id="amount" type="number" min="1" inputmode="numeric" placeholder="Amount (Rp)" aria-label="Amount" required>
 <button class="go">Save transaction</button>
 </form>
 </section>
 <p><small id="status" role="status">Loading data…</small></p>
 </main>
-<dialog id="info"><h2 id="ij"></h2><p id="it"></p><form method="dialog"><button>Close</button></form></dialog>
-<dialog id="struk"><h2>Standard FC</h2><p id="jdl"></p><dl id="isi"></dl><p>Treasurer: ________</p><button type="button" id="ubah" hidden>Edit transaction</button><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="receipt"><h2>Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p>Treasurer: ________</p><button type="button" id="editBtn" hidden>Edit transaction</button><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="loginBox"><h2>Sign in</h2><form id="loginForm"><input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required><input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button>Log in</button></form><form method="dialog"><button>Close</button></form></dialog>
+<div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2>No internet connection</h2><p>Please reconnect to continue.</p></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const IURAN=20000,PEMAIN=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
-let db=null,admin=false,tx=[],edit=null,dipilih=null,sibuk=false,siap=false;
-const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),tanda=n=>(n<0?'−':'+')+rp(n);
+// Paste your Firebase config here
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
+const DUES=20000,MEMBERS=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
+let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false;
+const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function row(a,b){const r=el('div','','row');r.append(el('div',a),b);return r}
-const lunas=k=>tx.filter(x=>x.pemain===k).reduce((t,x)=>t+x.jml,0)>0;
-const hari=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const tgl=v=>new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const paid=k=>tx.filter(x=>x.member===k).reduce((t,x)=>t+x.value,0)>0;
+const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const formatDate=v=>new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const status=t=>$('status').textContent=t;
+function chart(){
+const days={};let total=0;
+[...tx].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>days[x.date]=total+=x.value);
+const d=Object.entries(days).slice(-8);$('chart').hidden=d.length<2;if(d.length<2)return;
+const v=d.map(x=>x[1]),min=Math.min(0,...v),span=Math.max(...v)-min||1;
+const pts=v.map((n,i)=>(4+i*292/(v.length-1)).toFixed(1)+','+(54-(n-min)/span*48).toFixed(1)).join(' ');
+const short=t=>formatDate(t).replace(/ \d{4}$/,'');
+$('chart').innerHTML='<small>Balance trend</small><svg viewBox="0 0 300 60" role="img" aria-label="Balance trend"><polyline points="'+pts+'" fill="none" stroke="#D4AF63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><small>'+short(d[0][0])+'</small><small>'+short(d[d.length-1][0])+'</small></div>';
+}
 function draw(){
-const sum=f=>tx.filter(f).reduce((t,x)=>t+x.jml,0),saldo=sum(()=>true);
-$('saldo').textContent=(saldo<0?'−':'')+rp(saldo);$('masuk').textContent=rp(sum(x=>x.jml>0));$('keluar').textContent=rp(sum(x=>x.jml<0));
-$('lunas').textContent=PEMAIN.filter(lunas).length+' / '+PEMAIN.length;
-$('riwayat').replaceChildren(...(tx.length?[...tx].sort((a,b)=>b.tgl.localeCompare(a.tgl)||b.no-a.no).map(x=>{const r=row(x.ket,el('span',tanda(x.jml),x.jml>0?'in':'out'));r.classList.add('klik');r.tabIndex=0;r.onclick=()=>struk(x);r.onkeydown=e=>{if(e.key==='Enter')struk(x)};return r}):[el('p',siap?'No transactions yet.':'Loading…')]));
-$('iuran').replaceChildren(...PEMAIN.map(k=>{const l=lunas(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>simpan({ket:(l?'Dues cancelled ':'Dues ')+k,jml:l?-IURAN:IURAN,pemain:k});return row(k,b)}));
-document.querySelector('[data-t=catat]').disabled=!admin;$('blogin').textContent=admin?'Log out':'Log in';
-cari();
+chart();
+const sum=f=>tx.filter(f).reduce((t,x)=>t+x.value,0),balance=sum(()=>true);
+$('balance').textContent=(balance<0?'−':'')+rp(balance);$('income').textContent=rp(sum(x=>x.value>0));$('expense').textContent=rp(sum(x=>x.value<0));
+$('paid').textContent=MEMBERS.filter(paid).length+' / '+MEMBERS.length;
+$('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
+$('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-IURAN:DUES,member:k});return row(k,b)}));
+document.querySelector('[data-t=record]').disabled=!admin;$('loginBtn').textContent=admin?'Log out':'Log in';
+search();
 }
-async function simpan(isi,lama){
-if(!admin||sibuk||!siap)return false;sibuk=true;
-const id=lama?lama.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const data=lama?{...lama,...isi,diubah:hari()}:{tgl:hari(),no:Math.max(0,...tx.map(x=>x.no))+1,...isi};
+async function save(entry,old){
+if(!admin||busy||!ready)return false;busy=true;
+const id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const data=old?{...old,...entry,edited:today()}:{date:today(),no:Math.max(0,...tx.map(x=>x.no))+1,...entry};
 delete data.id;
-try{await db.doc('tx/'+id).set(data);status('Saved.');return true}catch(e){status('Could not save. Please try again.');return false}finally{sibuk=false}
+try{await db.doc('tx/'+id).set(data);status('Saved.');return true}catch(e){status('Could not save. Please try again.');return false}finally{busy=false}
 }
-function struk(x){dipilih=x;$('jdl').textContent=x.jml>0?'Income receipt':'Expense receipt';
-$('isi').replaceChildren(...[['Number','KAS-'+String(x.no).padStart(4,'0')],['Date',tgl(x.tgl)],['Description',x.ket],['Amount',rp(x.jml)],...(x.diubah?[['Edited',tgl(x.diubah)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
-const h=$('isi').lastChild;h.style.font='12px monospace';crypto.subtle.digest('SHA-256',new TextEncoder().encode([x.no,x.tgl,x.ket,x.jml].join('|'))).then(b=>h.textContent=Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
-$('ubah').hidden=!admin;$('struk').showModal()}
-function cari(){const q=$('cari').value.toLowerCase();document.querySelectorAll('.row').forEach(r=>r.hidden=!r.firstChild.textContent.toLowerCase().includes(q))}
-function tab(t){let i=0;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===t;if(on)b.parentNode.style.setProperty('--i',i);i++;b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
-function batalUbah(){edit=null;$('f').reset();document.querySelector('#f .go').textContent='Save transaction'}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{batalUbah();tab(b.dataset.t)});
-$('cari').oninput=cari;
-$('ubah').onclick=()=>{$('struk').close();edit=dipilih;$('jenis').value=edit.jml>0?'1':'-1';$('ket').value=edit.ket;$('nom').value=Math.abs(edit.jml);document.querySelector('#f .go').textContent='Save changes';tab('catat')};
-$('f').onsubmit=async e=>{e.preventDefault();if(await simpan({ket:$('ket').value,jml:$('jenis').value*Math.round($('nom').value)},edit)){batalUbah();tab('riwayat')}};
-function buka(j,t){$('menu').open=false;$('ij').textContent=j;$('it').textContent=t;$('info').showModal()}
+function receipt(x){selected=x;$('receiptTitle').textContent=x.value>0?'Income receipt':'Expense receipt';
+$('entry').replaceChildren(...[['Number','KAS-'+String(x.no).padStart(4,'0')],['Date',formatDate(x.date)],['Description',x.desc],['Amount',rp(x.value)],...(x.edited?[['Edited',formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
+const h=$('entry').lastChild;h.style.font='12px monospace';crypto.subtle.digest('SHA-256',new TextEncoder().encode([x.no,x.date,x.desc,x.value].join('|'))).then(b=>h.textContent=Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
+$('editBtn').hidden=!admin;$('receipt').showModal()}
+function search(){const q=$('search').value.toLowerCase();document.querySelectorAll('.row').forEach(r=>r.hidden=!r.firstChild.textContent.toLowerCase().includes(q))}
+function showTab(t){$('chartWrap').hidden=t!=='history';let i=0;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===t;if(on)b.parentNode.style.setProperty('--i',i);i++;b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
+function cancelEdit(){edit=null;$('f').reset();document.querySelector('#f .go').textContent='Save transaction'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cancelEdit();showTab(b.dataset.t)});
+$('search').oninput=search;
+$('editBtn').onclick=()=>{$('receipt').close();edit=selected;$('type').value=edit.value>0?'1':'-1';$('desc').value=edit.desc;$('amount').value=Math.abs(edit.value);document.querySelector('#f .go').textContent='Save changes';showTab('record')};
+$('f').onsubmit=async e=>{e.preventDefault();if(await save({desc:$('desc').value,value:$('type').value*Math.round($('amount').value)},edit)){cancelEdit();showTab('history')}};
+function openInfo(j,t){$('menu').open=false;$('infoTitle').textContent=j;$('infoText').textContent=t;$('info').showModal()}
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});
-$('btentang').onclick=()=>buka('About','Standard FC football club.');
-$('binfo').onclick=()=>buka('Info','Dues are '+rp(IURAN)+' per member. Members are shown as codes. Only the admin can add and edit transactions.');
-$('blogin').onclick=async()=>{$('menu').open=false;if(admin){admin=false;batalUbah();tab('riwayat');draw();return}
-try{await db.doc('cek/admin').set({t:Date.now()});admin=true;draw()}catch(e){buka('Log in','This account is not an admin, or the data is not connected yet.')}};
+$('loginBtn').onclick=()=>{$('menu').open=false;if(admin){firebase.auth().signOut();return}
+if(!db){openInfo('Log in','The data is not connected yet.');return}$('loginBox').showModal()};
+$('loginForm').onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailAndPassword($('email').value,$('password').value);$('loginForm').reset();$('loginBox').close()}catch(err){$('loginBox').close();openInfo('Log in','Wrong email or password.')}};
+function checkConnection(){const off=!navigator.onLine;$('offline').hidden=!off;document.querySelector('.top').inert=off;document.querySelector('main').inert=off;if(off)document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
+addEventListener('online',checkConnection);addEventListener('offline',checkConnection);checkConnection();
 draw();
-(async()=>{db=window.claude?await claude.use('db'):null;
-if(!db){status('Online data is unavailable. Sign in to claude.ai and open this page again.');return}
-db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));siap=true;status('');draw()},()=>status('Could not load data.'))})();
+if(!window.firebase||firebaseConfig.apiKey==='YOUR_API_KEY'){status('Online data is not set up yet.')}else{
+firebase.initializeApp(firebaseConfig);db=firebase.firestore();
+db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status('Could not load data.'));
+firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}
+if(!admin){cancelEdit();showTab('history')}draw()})}
+</script>
+<script>
+ready=true;tx=[['2026-12-01','Dues P-9CDB7E',20000],['2026-12-05','Sponsor (sample)',150000],['2026-12-10','New ball',-90000],['2026-12-15','Donation (sample)',100000],['2026-12-20','Field rent',-60000],['2026-12-28','Dues P-B906EB',20000]].map((a,i)=>({no:i+1,date:a[0],desc:a[1],value:a[2]}));
+status('Sample data. Nothing is saved.');draw();
 </script>
 </body>
 </html>
