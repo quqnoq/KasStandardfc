@@ -38,7 +38,7 @@ input::placeholder,textarea::placeholder{color:#797873}
 button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
 button,summary,.clickable{-webkit-tap-highlight-color:transparent}
 main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28px;display:grid;gap:10px;align-content:start}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--bar)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
 .stats div{background:var(--card);padding:6px 10px}
 .stats small{display:block;color:var(--mut);font-size:.72rem}
 .stats b{display:block;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -59,12 +59,12 @@ main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .dot.paid{background:var(--green)}.dot.pending{background:#d1d5db}
 .content-col{min-width:0}
-nav{position:relative;display:flex;background:var(--tab-bg);border:1px solid var(--line);border-bottom:2px solid var(--bar);border-radius:6px 6px 0 0;overflow:hidden}
-nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:var(--bar);border-radius:4px 4px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
+nav{position:relative;display:flex;background:var(--tab-bg);border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:6px 6px 0 0;overflow:hidden}
+nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:#C4133F;border-radius:4px 4px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
 nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:4px 4px 0 0;padding:7px 8px;font-size:.82rem;font-weight:600;color:var(--mut);transition:color .25s;-webkit-tap-highlight-color:transparent}
 nav button[aria-pressed=true]{color:var(--on)}
 nav button:active{transform:none}
-[aria-pressed=true],.go{background:var(--bar);color:var(--on);border-color:var(--bar)}
+[aria-pressed=true],.go{background:#C4133F;color:var(--on);border-color:#C4133F}
 section{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0;padding:0 10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:.82rem;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
@@ -80,7 +80,7 @@ form{display:grid;gap:8px;padding:12px 0}
 .sub-title{font-weight:700;font-size:.85rem;margin:0;color:var(--ink)}
 #memberNameInput{width:100%;resize:vertical}
 [hidden]{display:none!important}
-.clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid var(--bar)}
+.clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
 .status-line{margin:0}
 #status{font-size:.76rem}
 #balance,#paid{color:var(--ink)}
@@ -98,7 +98,7 @@ form{display:grid;gap:8px;padding:12px 0}
 .match-team{flex:1;text-align:center;font-weight:700;color:var(--ink)}
 .match-team img{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
 .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-dialog{width:min(360px,92vw);background:#f1f1e8;color:#232428;border:1px solid #d4d4c8;border-top:5px solid #202938;border-radius:4px;padding:18px}
+dialog{width:min(360px,92vw);background:#f1f1e8;color:#232428;border:1px solid #d4d4c8;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
 dialog::backdrop{background:#0008}
 dialog h2{font-size:1.1rem;margin:0;text-align:center;color:#232428}
 dialog p{text-align:center;margin:2px 0 10px;color:#686a69}
@@ -106,7 +106,7 @@ dialog label{display:block;font-size:.85rem;color:#232428}
 dialog label input,dialog label select{width:100%;margin-top:2px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;border-block:1px dashed #999;padding:10px 0}
 dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;color:var(--ink)}
-dialog button{width:100%;background:#202938;color:#fff;border-color:#202938;font-weight:600}
+dialog button{width:100%;background:#C4133F;color:#fff;border-color:#C4133F;font-weight:600}
 dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid #d4d4c8;font-weight:400}
 .dlg-gap{margin-bottom:6px}
 @media print{body:has(dialog[open]) .top,body:has(dialog[open]) main{display:none}dialog[open]{position:static;margin:0 auto}dialog button{display:none}}
@@ -797,7 +797,7 @@ async function shareReceiptImage(x,publicDesc,hashHex){
 
   ctx.fillStyle='#202938';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#f1f1e8';roundRect(ctx,48,48,W-96,H-96,28);ctx.fill();
-  ctx.fillStyle='#D4AF63';roundRect(ctx,48,48,W-96,22,[28,28,0,0]);ctx.fill();
+  ctx.fillStyle='#C4133F';roundRect(ctx,48,48,W-96,22,[28,28,0,0]);ctx.fill();
 
   const logo=await loadImg('logo.png');
   if(logo){
@@ -844,7 +844,7 @@ async function shareReceiptImage(x,publicDesc,hashHex){
 
   ctx.fillStyle='#202938';ctx.font='600 24px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText(t('treasurer'),W/2,956);
-  ctx.fillStyle='#202938';ctx.font='700 26px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillStyle='#C4133F';ctx.font='700 26px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('standardfc.my.id',W/2,1018);
 
   c.toBlob(async blob=>{
