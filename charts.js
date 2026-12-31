@@ -1,5 +1,7 @@
 (function () {
   const instances = { balance: null, dues: null };
+  let mode = localStorage.getItem('sfc_chart_mode') || 'daily';
+  let lastCtx = null;
 
   function isDark() {
     const root = document.documentElement;
@@ -27,7 +29,105 @@
     };
   }
 
-  function render({ tx, members, paid, t, rp, rpShort, formatDate }) {
+  function buildDailySeries(sorted, t, formatDate) {
+    const daily = {};
+    let running = 0;
+    sorted.forEach(x => {
+      if (x.date) {
+        running += Number(x.value) || 0;
+        daily[x.date] = running;
+      }
+    });
+    const entries = Object.entries(daily).slice(-12);
+    if (entries.length === 0) return { labels: [t('startLabel')], data: [0] };
+    if (entries.length === 1) {
+      return {
+        labels: [t('startLabel'), formatDate(entries[0][0]).replace(/ \d{4}$/, '')],
+        data: [0, entries[0][1]]
+      };
+    }
+    return {
+      labels: entries.map(([d]) => formatDate(d).replace(/ \d{4}$/, '')),
+      data: entries.map(([, v]) => v)
+    };
+  }
+
+  function buildMonthlySeries(sorted, t, locale) {
+    const monthly = {};
+    let running = 0;
+    sorted.forEach(x => {
+      if (x.date && x.date.length >= 7) {
+        running += Number(x.value) || 0;
+        monthly[x.date.slice(0, 7)] = running;
+      }
+    });
+    const entries = Object.entries(monthly).slice(-12);
+    const fmt = ym => {
+      const [y, m] = ym.split('-');
+      return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString(locale, {
+        month: 'short',
+        year: '2-digit'
+      });
+    };
+    if (entries.length === 0) return { labels: [t('startLabel')], data: [0] };
+    if (entries.length === 1) {
+      return {
+        labels: [t('startLabel'), fmt(entries[0][0])],
+        data: [0, entries[0][1]]
+      };
+    }
+    return {
+      labels: entries.map(([ym]) => fmt(ym)),
+      data: entries.map(([, v]) => v)
+    };
+  }
+
+  function buildYearlySeries(sorted, t) {
+    const yearly = {};
+    let running = 0;
+    sorted.forEach(x => {
+      if (x.date && x.date.length >= 4) {
+        running += Number(x.value) || 0;
+        yearly[x.date.slice(0, 4)] = running;
+      }
+    });
+    const entries = Object.entries(yearly);
+    if (entries.length === 0) return { labels: [t('startLabel')], data: [0] };
+    if (entries.length === 1) {
+      return {
+        labels: [t('startLabel'), entries[0][0]],
+        data: [0, entries[0][1]]
+      };
+    }
+    return {
+      labels: entries.map(([y]) => y),
+      data: entries.map(([, v]) => v)
+    };
+  }
+
+  function syncModeButtons(t) {
+    const wrap = document.getElementById('trendModes');
+    if (!wrap) return;
+    wrap.querySelectorAll('button[data-mode]').forEach(btn => {
+      const m = btn.dataset.mode;
+      btn.textContent = m === 'yearly' ? t('modeYearly') : m === 'monthly' ? t('modeMonthly') : t('modeDaily');
+      btn.setAttribute('aria-pressed', String(m === mode));
+      if (!btn.dataset.bound) {
+        btn.dataset.bound = '1';
+        btn.onclick = () => {
+          mode = m;
+          localStorage.setItem('sfc_chart_mode', mode);
+          if (lastCtx) render(lastCtx);
+        };
+      }
+    });
+  }
+
+  function render(ctxObj) {
+    lastCtx = ctxObj;
+    const { tx, members, paid, t, locale, rp, rpShort, formatDate } = ctxObj;
+    syncModeButtons(t);
+
     const balEl = document.getElementById('balanceChart');
     const duesEl = document.getElementById('duesChart');
     if (!balEl || !duesEl) return;
@@ -48,27 +148,11 @@
     const c = getThemeColors();
     const sorted = [...tx].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.no || 0) - (b.no || 0));
 
-    const daily = {};
-    let running = 0;
-    sorted.forEach(x => {
-      if (x.date) {
-        running += Number(x.value) || 0;
-        daily[x.date] = running;
-      }
-    });
-    const dEntries = Object.entries(daily).slice(-12);
-    let balLabels = [];
-    let balData = [];
-    if (dEntries.length === 0) {
-      balLabels = [t('startLabel')];
-      balData = [0];
-    } else if (dEntries.length === 1) {
-      balLabels = [t('startLabel'), formatDate(dEntries[0][0]).replace(/ \d{4}$/, '')];
-      balData = [0, dEntries[0][1]];
-    } else {
-      balLabels = dEntries.map(([d]) => formatDate(d).replace(/ \d{4}$/, ''));
-      balData = dEntries.map(([, v]) => v);
-    }
+    const series = mode === 'yearly'
+      ? buildYearlySeries(sorted, t)
+      : mode === 'monthly'
+        ? buildMonthlySeries(sorted, t, locale ? locale() : 'id-ID')
+        : buildDailySeries(sorted, t, formatDate);
 
     const balCtx = balEl.getContext('2d');
     const grad = balCtx.createLinearGradient(0, 0, 0, 200);
@@ -79,10 +163,10 @@
     instances.balance = new Chart(balCtx, {
       type: 'line',
       data: {
-        labels: balLabels,
+        labels: series.labels,
         datasets: [{
           label: t('balance'),
-          data: balData,
+          data: series.data,
           borderColor: c.red,
           borderWidth: 2.5,
           backgroundColor: grad,
