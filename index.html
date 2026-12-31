@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <title>Standard FC - Club Treasury</title>
 <meta name="description" content="Official Standard FC treasury: balance, income, expenses and member dues.">
 <link rel="canonical" href="https://standardfc.my.id/">
@@ -82,7 +83,7 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 </style>
 </head>
 <body>
-<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn"></button><button type="button" id="duesBtn" hidden></button><button type="button" id="addMatchBtn" hidden></button><button type="button" id="langBtn"></button></span></details></div></div>
+<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1 translate="no" class="notranslate">Standard FC</h1><input id="search" type="search" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn"></button><button type="button" id="duesBtn" hidden></button><button type="button" id="addMatchBtn" hidden></button><button type="button" id="langBtn"></button></span></details></div></div>
 <main>
 <div class="stats"><div><small id="lblBalance"></small><b id="balance"></b></div><div><small id="lblIncome"></small><b id="income" class="in"></b></div><div><small id="lblExpense"></small><b id="expense" class="out"></b></div><div><small id="lblPaid"></small><b id="paid"></b></div></div>
 <nav>
@@ -106,7 +107,7 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 <p><small id="status" role="status"></small></p>
 </main>
 <dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button id="infoCloseBtn"></button></form></dialog>
-<dialog id="receipt"><h2>Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p id="lblTreasurer"></p><button type="button" id="editBtn" hidden></button><form method="dialog"><button id="receiptCloseBtn"></button></form></dialog>
+<dialog id="receipt"><h2 translate="no" class="notranslate">Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p id="lblTreasurer"></p><button type="button" id="editBtn" hidden></button><form method="dialog"><button id="receiptCloseBtn"></button></form></dialog>
 <dialog id="duesBox"><h2 id="lblDuesTitle"></h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" required><button id="duesSaveBtn"></button></form><form method="dialog"><button id="duesCloseBtn"></button></form></dialog>
 <dialog id="loginBox"><h2 id="lblSignIn"></h2><form id="loginForm"><input id="email" type="email" autocomplete="username" required><input id="password" type="password" autocomplete="current-password" required><button id="loginSubmitBtn"></button></form><form method="dialog"><button id="loginCloseBtn"></button></form></dialog>
 <dialog id="matchDlg">
@@ -142,6 +143,7 @@ const I18N={
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
     paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
     trend:'Balance trend',close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',
+    share:'Share',shareImg:'Share poster',copied:'Copied to clipboard.',shareFailed:'Could not share.',
     signIn:'Sign in',emailPh:'Email',passPh:'Password',wrongCreds:'Wrong email or password.',notAdmin:'This account is not an admin.',notConnected:'The data is not connected yet.',
     inReceipt:'Income receipt',outReceipt:'Expense receipt',editTx:'Edit transaction',treasurer:'Treasurer: ________',
     number:'Number',date:'Date',description:'Description',amount:'Amount',edited:'Edited',
@@ -160,6 +162,7 @@ const I18N={
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
     paid:'Lunas ✓',markPaid:'Tandai lunas',unpaid:'Belum bayar',duesCancelled:'Batal iuran ',duesPrefix:'Iuran ',
     trend:'Tren saldo',close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',
+    share:'Bagikan',shareImg:'Bagikan poster',copied:'Tersalin ke clipboard.',shareFailed:'Gagal membagikan.',
     signIn:'Masuk',emailPh:'Email',passPh:'Kata sandi',wrongCreds:'Email atau kata sandi salah.',notAdmin:'Akun ini bukan admin.',notConnected:'Data belum terhubung.',
     inReceipt:'Kuitansi pemasukan',outReceipt:'Kuitansi pengeluaran',editTx:'Edit transaksi',treasurer:'Bendahara: ________',
     number:'Nomor',date:'Tanggal',description:'Keterangan',amount:'Jumlah',edited:'Diedit',
@@ -280,9 +283,123 @@ function matchButton(text,fn){
   const b=el('button',text,'match-btn');b.type='button';b.onclick=fn;return b;
 }
 function matchTeam(name,src){
-  const d=el('div','','match-team');
+  const d=el('div','','match-team notranslate');d.translate=false;
   if(src){const i=document.createElement('img');i.src=src;i.alt=name+' logo';d.append(i)}
   d.append(name);return d;
+}
+
+async function shareText(title,text){
+  try{
+    if(navigator.share){await navigator.share({title,text})}
+    else if(navigator.clipboard){await navigator.clipboard.writeText(text);status(t('copied'))}
+    else{openInfo(title,text)}
+  }catch(err){if(err&&err.name!=='AbortError')status(t('shareFailed'))}
+}
+
+function loadImg(src){
+  return new Promise(resolve=>{
+    if(!src)return resolve(null);
+    const img=new Image();img.crossOrigin='anonymous';
+    img.onload=()=>resolve(img);img.onerror=()=>resolve(null);
+    img.src=src;
+  });
+}
+
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+
+async function shareMatchImage(m){
+  const W=1080,H=1350,c=document.createElement('canvas');
+  c.width=W;c.height=H;const ctx=c.getContext('2d');
+
+  // Background gradient
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#141b26');bg.addColorStop(0.55,'#1f2937');bg.addColorStop(1,'#11161f');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+  // Crimson diagonal accent
+  ctx.fillStyle='rgba(196,19,63,0.22)';
+  ctx.beginPath();ctx.moveTo(0,260);ctx.lineTo(W,120);ctx.lineTo(W,560);ctx.lineTo(0,700);ctx.closePath();ctx.fill();
+
+  // Top & bottom gold stripes
+  ctx.fillStyle='#D4AF63';ctx.fillRect(0,0,W,18);ctx.fillRect(0,H-18,W,18);
+
+  // Header badge
+  ctx.fillStyle='#C4133F';roundRect(ctx,W/2-170,86,340,62,31);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='700 30px "Source Sans 3", system-ui, sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('MATCHDAY',W/2,118);
+
+  ctx.fillStyle='#D4AF63';ctx.font='700 54px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillText('STANDARD FC',W/2,206);
+
+  const [homeLogo,awayLogo]=await Promise.all([loadImg('logo.png'),loadImg(m.logo)]);
+
+  function drawLogo(img,cx,cy,label){
+    ctx.fillStyle='rgba(255,255,255,0.08)';roundRect(ctx,cx-135,cy-135,270,270,36);ctx.fill();
+    ctx.strokeStyle='rgba(212,175,99,0.55)';ctx.lineWidth=4;ctx.stroke();
+    if(img){
+      const s=Math.min(220/img.width,220/img.height),dw=img.width*s,dh=img.height*s;
+      ctx.drawImage(img,cx-dw/2,cy-dh/2,dw,dh);
+    }else{
+      ctx.fillStyle='#D4AF63';ctx.font='700 72px "Source Sans 3", system-ui, sans-serif';
+      ctx.fillText(label.slice(0,2).toUpperCase(),cx,cy+4);
+    }
+    ctx.fillStyle='#fff';ctx.font='700 36px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillText(label.slice(0,18),cx,cy+185);
+  }
+
+  const oppName=m.lawan||'TBD';
+  drawLogo(homeLogo,275,455,'Standard FC');
+  drawLogo(awayLogo,805,455,oppName);
+
+  // Center VS badge
+  ctx.fillStyle='#D4AF63';ctx.beginPath();ctx.arc(W/2,455,58,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#1f2937';ctx.font='700 44px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillText('VS',W/2,458);
+
+  // Match details card
+  ctx.fillStyle='rgba(255,255,255,0.06)';roundRect(ctx,90,740,W-180,420,28);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.16)';ctx.lineWidth=2;ctx.stroke();
+
+  const rows=[
+    [t('date'),m.tanggal?formatDate(m.tanggal):'-'],
+    [t('kickOff'),(m.jam||'-')+(m.jam?' WIB':'')],
+    [t('venue'),m.lapangan||'-'],
+    [t('jersey'),m.jersey||'-'],
+    [t('duesRp').replace(' (Rp)',''),rp(Number(m.iuran)||0)]
+  ];
+  rows.forEach(([k,v],i)=>{
+    const y=805+i*74;
+    ctx.fillStyle='#D4AF63';ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
+    ctx.textAlign='left';ctx.fillText(k,145,y);
+    ctx.fillStyle='#fff';ctx.font='700 34px "Source Sans 3", system-ui, sans-serif';
+    ctx.textAlign='right';ctx.fillText(String(v).slice(0,24),W-145,y);
+    if(i<rows.length-1){
+      ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(145,y+36);ctx.lineTo(W-145,y+36);ctx.stroke();
+    }
+  });
+
+  // Footer
+  ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.75)';
+  ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillText(lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',W/2,1222);
+  ctx.fillStyle='#D4AF63';ctx.font='700 32px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillText('standardfc.my.id',W/2,1278);
+
+  // Convert to PNG & share or download
+  c.toBlob(async blob=>{
+    if(!blob)return status(t('shareFailed'));
+    const slug=oppName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'match';
+    const file=new File([blob],`standard-fc-vs-${slug}.png`,{type:'image/png'});
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'Standard FC vs '+oppName,text:`Standard FC vs ${oppName} · https://standardfc.my.id/`});
+      }else{
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+      }
+    }catch(err){if(err&&err.name!=='AbortError')status(t('shareFailed'))}
+  },'image/png');
 }
 
 function renderMatches(){
@@ -311,7 +428,28 @@ function renderMatches(){
   ];
   const list=document.createElement('dl');
   info.forEach(([k,v])=>list.append(el('dt',k),el('dd',v)));
-  box.replaceChildren(matchButton(t('back'),()=>{openMatchId=null;renderMatches()}),vs,list);
+
+  const shareMsg=[
+    '⚽ *MATCHDAY — STANDARD FC*',
+    '*Standard FC vs '+(m.lawan||'TBD')+'*',
+    '',
+    '📅 '+t('date')+' : '+(m.tanggal?formatDate(m.tanggal):'-'),
+    '⏰ '+t('kickOff')+' : '+(m.jam||'-')+(m.jam?' WIB':''),
+    '📍 '+t('venue')+' : '+(m.lapangan||'-'),
+    '👕 '+t('jersey')+' : '+(m.jersey||'-'),
+    '💰 '+t('duesRp').replace(' (Rp)','')+' : '+rp(Number(m.iuran)||0),
+    '',
+    lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',
+    '🔗 https://standardfc.my.id/'
+  ].join('\n');
+
+  box.replaceChildren(
+    matchButton(t('back'),()=>{openMatchId=null;renderMatches()}),
+    vs,
+    list,
+    matchButton(t('share'),()=>shareText('Standard FC vs '+(m.lawan||'TBD'),shareMsg)),
+    matchButton(t('shareImg'),()=>shareMatchImage(m))
+  );
   if(admin){
     box.append(
       matchButton(t('edit'),()=>openMatchForm(m)),
