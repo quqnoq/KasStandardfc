@@ -15,85 +15,74 @@
 @media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}}
 :root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Source Sans 3',system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 'Source Sans 3',system-ui,sans-serif}
 .top{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:4px solid #D4AF63;color:var(--on);padding:6px 12px}
 .top div{max-width:720px;margin:auto;display:flex;gap:8px;align-items:center}
 h1{font-size:1rem;margin:0;white-space:nowrap}
-#menu{position:relative}summary{list-style:none;cursor:pointer;font-size:1.5rem;line-height:1;padding:4px}summary::-webkit-details-marker{display:none}
-summary{position:relative;z-index:6}
-.entry{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:grid;width:160px;padding:4px;border-radius:12px;background:#ffffff80;border:1px solid #ffffffb0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0003;animation:slide .2s ease-out}
-.entry button{border:0;text-align:left;background:transparent;color:#23262b}
-@keyframes slide{from{opacity:0;transform:translateY(-8px)}}
-button{transition:transform .1s}button:active,.clickable:active{transform:scale(.96)}
-nav{position:relative}nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,2));background:#C4133F;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
-nav button,nav button[aria-pressed=true]{position:relative;background:transparent}
-#search{flex:0 1 150px;min-width:0;margin-left:auto;padding:4px 10px;font-size:13px;border:0;border-radius:99px}
 .top img{width:32px;height:32px;object-fit:contain}
-main{max-width:720px;margin:auto;padding:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
-.stats div{background:var(--card);padding:10px 12px}
-.stats b{display:block;font-size:1.35rem}
-nav{display:flex;margin:14px 0 0;border-bottom:2px solid var(--red)}
+#search{flex:0 1 150px;min-width:0;margin-left:auto;padding:4px 10px;font-size:13px;border:0;border-radius:99px}
+#menu{position:static}
+#menu summary{position:relative;z-index:6;list-style:none;cursor:pointer;width:32px;height:32px;padding:0;display:grid;place-content:center;gap:5px}
+summary::-webkit-details-marker{display:none}
+summary i{display:block;width:22px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+#menu[open] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu[open] i:nth-child(2){opacity:0}
+#menu[open] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menu .entry{position:absolute;left:0;right:0;top:100%;z-index:5;display:grid;height:100vh;align-content:start;width:auto;padding:0;border:0;border-radius:0;background:linear-gradient(#D4AF63,#F6E3B0b3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0003;animation:roll .3s ease-out}
+#menu .entry button{border:0;text-align:center;padding:16px;font-weight:700;color:#000;background:transparent;border-bottom:1px solid #0002;border-radius:0}
+@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px}
-button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
-nav button{flex:1;border-bottom:0}
+button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
+button,summary,.clickable{-webkit-tap-highlight-color:transparent}
+main{max-width:720px;width:100%;flex:1;margin:auto;padding:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
+.stats div{background:var(--card);padding:6px 10px}
+.stats small{display:block;color:var(--mut);font-size:.72rem}
+.stats b{display:block;font-size:1rem}
+nav{position:relative;display:flex;margin:10px 0 0;border-bottom:2px solid var(--red)}
+nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:#C4133F;border-radius:6px 6px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
+nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:6px 6px 0 0;padding:5px 8px;font-size:.82rem;transition:color .25s;-webkit-tap-highlight-color:transparent}
+nav button:active{transform:none}
 [aria-pressed=true],.go{background:#C4133F;color:var(--on);border-color:#C4133F}
-section{background:var(--card);border:1px solid var(--line);border-top:0;padding:0 12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+section{background:var(--card);border:1px solid var(--line);border-top:0;padding:0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:.8rem;border-bottom:1px solid var(--line)}
 small{display:block;color:var(--mut)}
-section .row{padding:7px 0;font-size:.9rem}
-section p{margin:0;padding:7px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
+section p{margin:0;padding:5px 0;font-size:.8rem;border-bottom:1px solid var(--line)}
 .st,.st:disabled{border:0;background:none;padding:0;opacity:1;color:var(--mut);font-weight:600}.st.in{color:var(--green)}
 .in{color:var(--green);font-weight:600}.out{color:var(--red);font-weight:600}
 form{display:grid;gap:8px;padding:12px 0}
 [hidden]{display:none!important}
 .clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
-dialog{width:min(340px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
-dialog::backdrop{background:#0008}
-dialog h2{font-size:1.1rem;margin:0;text-align:center}
-dialog p{text-align:center;margin:2px 0 10px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;border-block:1px dashed #999;padding:10px 0}
-dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
-dialog button{width:100%;background:#C4133F;color:#fff}
-@media print{body:has(dialog[open]) .top,body:has(dialog[open]) main{display:none}dialog[open]{position:static;margin:0 auto}dialog button{display:none}}
-#menu{position:static}
-#menu summary{width:32px;height:32px;padding:0;display:grid;place-content:center;gap:5px}
-summary i{display:block;width:22px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
-#menu[open] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
-#menu[open] i:nth-child(2){opacity:0}
-#menu[open] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-#menu .entry{height:100vh;align-content:start;left:0;right:0;top:100%;width:auto;padding:0;border:0;border-radius:0;background:linear-gradient(#D4AF63,#F6E3B0b3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:roll .3s ease-out}
-#menu .entry button{text-align:center;padding:16px;font-weight:700;color:#000;border-bottom:1px solid #0002;border-radius:0}
-@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-#loginBox{background:#f1f1e8;border:0;border-radius:16px;padding:28px 24px;box-shadow:0 16px 40px #0006}
-#loginBox h2{font-size:1.5rem;margin-bottom:8px}
-#loginBox input{border:0;border-radius:8px;background:#f1f1e8;color:#23262b;padding:12px;box-shadow:inset 3px 3px 6px #cbcbbf,inset -3px -3px 6px #fff}
-#loginBox button{background:#1f2937;color:#fff;border:0;border-radius:99px;font-weight:700;width:70%;justify-self:center;margin:6px auto 0;display:block;padding:11px}
-#loginBox form[method=dialog] button{background:none;color:#666b73;font-weight:400}
-body{min-height:100vh;display:flex;flex-direction:column}
-main{width:100%;flex:1}
-main{padding:10px}
-.stats div{padding:6px 10px}
-.stats small{font-size:.72rem}
-.stats b{font-size:1rem}
-nav{margin-top:10px}
-nav button{padding:5px 8px;font-size:.82rem}
-section{padding:0 10px}
-section .row,section p{padding:5px 0;font-size:.8rem}
 #status{font-size:.75rem}
 #chart{background:var(--card);border:1px solid var(--line);padding:6px 10px;margin-top:8px}
 #chart svg{display:block;width:100%;max-height:70px}
 #chart div{display:flex;justify-content:space-between}
 #chart small{font-size:.7rem}
-#balance,#paid{color:#1f2937}
-nav button,nav button[aria-pressed=true]{border:0;border-radius:6px 6px 0 0;transition:color .25s;-webkit-tap-highlight-color:transparent}
-nav button:active{transform:none}
-nav::before{border-radius:6px 6px 0 0}
-button,summary,.clickable{-webkit-tap-highlight-color:transparent}
+#balance,#paid{color:var(--ink)}
+.match-box{border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.match-btn{display:block;width:100%;margin:8px 0;text-align:left}
+.match-vs{display:flex;align-items:center;gap:8px;padding:12px 0}
+.match-team{flex:1;text-align:center;font-weight:700}
+.match-team img{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
+dialog{width:min(340px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:1.1rem;margin:0;text-align:center}
+dialog p{text-align:center;margin:2px 0 10px}
+dialog label{display:block;font-size:.85rem;color:#23262b}
+dialog label input{width:100%;margin-top:2px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;border-block:1px dashed #999;padding:10px 0}
+dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+dialog button{width:100%;background:#C4133F;color:#fff}
+@media print{body:has(dialog[open]) .top,body:has(dialog[open]) main{display:none}dialog[open]{position:static;margin:0 auto}dialog button{display:none}}
+#loginBox{background:#f1f1e8;border:0;border-radius:16px;padding:28px 24px;box-shadow:0 16px 40px #0006}
+#loginBox h2{font-size:1.5rem;margin-bottom:8px}
+#loginBox input{border:0;border-radius:8px;background:#f1f1e8;color:#23262b;padding:12px;box-shadow:inset 3px 3px 6px #cbcbbf,inset -3px -3px 6px #fff}
+#loginBox button{background:#1f2937;color:#fff;border:0;border-radius:99px;font-weight:700;width:70%;justify-self:center;margin:6px auto 0;display:block;padding:11px}
+#loginBox form[method=dialog] button{background:none;color:#666b73;font-weight:400}
 </style>
 </head>
 <body>
-<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn">Log in</button><button type="button" id="duesBtn" hidden>Dues amount</button></span></details></div></div>
+<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn">Log in</button><button type="button" id="duesBtn" hidden>Dues amount</button><button type="button" id="addMatchBtn" hidden>Create match</button></span></details></div></div>
 <main>
 <div class="stats"><div><small>Balance</small><b id="balance"></b></div><div><small>Income</small><b id="income" class="in"></b></div><div><small>Expenses</small><b id="expense" class="out"></b></div><div><small>Dues paid</small><b id="paid"></b></div></div>
 <nav>
@@ -105,7 +94,7 @@ button,summary,.clickable{-webkit-tap-highlight-color:transparent}
 <section id="history"></section>
 <div id="chartWrap"><div id="chart" hidden></div></div>
 <section id="team" hidden></section>
-<section id="about" hidden><p>Dues: <b id="duesInfo"></b></p><p>Members: <b id="memberInfo"></b></p><p>Only the treasurer can add or change records.</p></section>
+<section id="about" hidden><div id="matchBox" class="match-box"></div><p>Dues: <b id="duesInfo"></b></p><p>Members: <b id="memberInfo"></b></p><p>Only the treasurer can add or change records.</p></section>
 <section id="record" hidden>
 <form id="f">
 <select id="type" aria-label="Type"><option value="1">Income</option><option value="-1">Expense</option></select>
@@ -120,6 +109,21 @@ button,summary,.clickable{-webkit-tap-highlight-color:transparent}
 <dialog id="receipt"><h2>Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p>Treasurer: ________</p><button type="button" id="editBtn" hidden>Edit transaction</button><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="duesBox"><h2>Dues amount</h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" placeholder="Amount (Rp)" aria-label="Dues amount" required><button>Save</button></form><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="loginBox"><h2>Sign in</h2><form id="loginForm"><input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required><input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button>Log in</button></form><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="matchDlg">
+  <h2>Match</h2>
+  <p id="matchErr" hidden style="color:#C4133F;font-size:.85rem;margin:4px 0 0"></p>
+  <form id="matchForm">
+    <label>Opponent name<input name="lawan" type="text" required></label>
+    <label>Date<input name="tanggal" type="date" required></label>
+    <label>Kick-off<input name="jam" type="time" required></label>
+    <label>Venue<input name="lapangan" type="text" required></label>
+    <label>Jersey color<input name="jersey" type="text" required></label>
+    <label>Dues (Rp)<input name="iuran" type="number" min="0" inputmode="numeric" required></label>
+    <label>Opponent logo<input name="logo" type="file" accept="image/*"></label>
+    <button type="submit" id="matchSaveBtn">Save</button>
+  </form>
+  <form method="dialog"><button type="submit">Cancel</button></form>
+</dialog>
 <div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2>No internet connection</h2><p>Please reconnect to continue.</p></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -128,45 +132,158 @@ button,summary,.clickable{-webkit-tap-highlight-color:transparent}
 const firebaseConfig={apiKey:"AIzaSyAUMkND3vzvcyhQ8u3mSqC_mMB5iEV7iYE",authDomain:"kas-standard-fc.firebaseapp.com",projectId:"kas-standard-fc",storageBucket:"kas-standard-fc.firebasestorage.app",messagingSenderId:"1081601609901",appId:"1:1081601609901:web:61a1702c6a270f39e43624"};
 const MEMBERS=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
 let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false,dues=0;
+let matches=[],openMatchId=null,editMatchId=null,logoData='',matchesFailed=false,matchSaving=false;
+
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function row(a,b){const r=el('div','','row');r.append(el('div',a),b);return r}
-const total=k=>tx.filter(x=>x.member===k).reduce((t,x)=>t+x.value,0),paid=k=>total(k)>0;
+const total=k=>tx.filter(x=>x.member===k).reduce((t,x)=>t+(Number(x.value)||0),0),paid=k=>total(k)>0;
 const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const formatDate=v=>new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const when=x=>new Date(x.date+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(x.time?' · '+x.time:'');
+const when=x=>(x.date?new Date(x.date+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'-')+(x.time?' · '+x.time:'');
 const now=()=>new Date().toTimeString().slice(0,5);
 const status=t=>$('status').textContent=t;
+
 function chart(){
-const days={};let total=0;
-[...tx].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>days[x.date]=total+=x.value);
-const d=Object.entries(days).slice(-8);$('chart').hidden=d.length<2;if(d.length<2)return;
-const v=d.map(x=>x[1]),min=Math.min(0,...v),span=Math.max(...v)-min||1;
-const pts=v.map((n,i)=>(4+i*292/(v.length-1)).toFixed(1)+','+(54-(n-min)/span*48).toFixed(1)).join(' ');
-const short=t=>formatDate(t).replace(/ \d{4}$/,'');
-$('chart').innerHTML='<small>Balance trend</small><svg viewBox="0 0 300 60" role="img" aria-label="Balance trend"><polyline points="'+pts+'" fill="none" stroke="#D4AF63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><small>'+short(d[0][0])+'</small><small>'+short(d[d.length-1][0])+'</small></div>';
+  const days={};let sumVal=0;
+  [...tx].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(x=>{if(x.date)days[x.date]=sumVal+=(Number(x.value)||0)});
+  const d=Object.entries(days).slice(-8);$('chart').hidden=d.length<2;if(d.length<2)return;
+  const v=d.map(x=>x[1]),min=Math.min(0,...v),span=Math.max(...v)-min||1;
+  const pts=v.map((n,i)=>(4+i*292/(v.length-1)).toFixed(1)+','+(54-(n-min)/span*48).toFixed(1)).join(' ');
+  const short=t=>formatDate(t).replace(/ \d{4}$/,'');
+  $('chart').innerHTML='<small>Balance trend</small><svg viewBox="0 0 300 60" role="img" aria-label="Balance trend"><polyline points="'+pts+'" fill="none" stroke="#D4AF63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><small>'+short(d[0][0])+'</small><small>'+short(d[d.length-1][0])+'</small></div>';
 }
+
+function showMatchErr(msg){$('matchErr').textContent=msg;$('matchErr').hidden=!msg}
+function openMatchForm(m){
+  $('menu').open=false;$('matchForm').reset();showMatchErr('');
+  editMatchId=m?m.id:null;logoData=m?m.logo||'':'';
+  if(m)['lawan','tanggal','jam','lapangan','jersey','iuran'].forEach(k=>{$('matchForm').elements[k].value=m[k]??''});
+  $('matchDlg').showModal();
+}
+$('addMatchBtn').onclick=()=>openMatchForm();
+
+// Resize opponent logo so it stays safely under Firestore's 1 MB document limit
+async function shrinkLogo(file){
+  const img=await createImageBitmap(file);
+  try{
+    const s=Math.min(1,160/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return c.toDataURL('image/png');
+  }finally{if(img.close)img.close()}
+}
+
+function matchButton(text,fn){
+  const b=el('button',text,'match-btn');b.type='button';b.onclick=fn;return b;
+}
+function matchTeam(name,src){
+  const d=el('div','','match-team');
+  if(src){const i=document.createElement('img');i.src=src;i.alt=name+' logo';d.append(i)}
+  d.append(name);return d;
+}
+
+function renderMatches(){
+  $('addMatchBtn').hidden=!admin;
+  const box=$('matchBox');
+  const m=matches.find(x=>x.id===openMatchId);
+  if(!m){
+    openMatchId=null;
+    const title=el('p','Match schedule');title.style.fontWeight='700';
+    box.replaceChildren(
+      title,
+      ...(matches.length
+        ?matches.map(x=>matchButton('Standard FC vs '+(x.lawan||'TBD')+' ›',()=>{openMatchId=x.id;renderMatches()}))
+        :[el('p',matchesFailed?'Could not load schedule.':'No matches scheduled.')])
+    );
+    return;
+  }
+  const vs=el('div','','match-vs');
+  vs.append(matchTeam('Standard FC','logo.png'),el('b','VS'),matchTeam(m.lawan||'TBD',m.logo));
+  const info=[
+    ['Date',m.tanggal?formatDate(m.tanggal):'-'],
+    ['Kick-off',(m.jam||'-')+(m.jam?' WIB':'')],
+    ['Venue',m.lapangan||'-'],
+    ['Jersey',m.jersey||'-'],
+    ['Dues',rp(Number(m.iuran)||0)]
+  ];
+  const list=document.createElement('dl');
+  info.forEach(([k,v])=>list.append(el('dt',k),el('dd',v)));
+  box.replaceChildren(matchButton('‹ Back',()=>{openMatchId=null;renderMatches()}),vs,list);
+  if(admin){
+    box.append(
+      matchButton('Edit',()=>openMatchForm(m)),
+      matchButton('Delete',async()=>{
+        if(matchSaving||!confirm('Delete this match?'))return;
+        matchSaving=true;
+        try{await db.doc('matches/'+m.id).delete();openMatchId=null;renderMatches()}
+        catch(err){openInfo('Could not delete','Check your connection and Firestore Rules.')}
+        finally{matchSaving=false}
+      })
+    );
+  }
+}
+
+$('matchForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!admin||matchSaving||!db)return;
+  const form=$('matchForm'),data={};
+  ['lawan','tanggal','jam','lapangan','jersey'].forEach(k=>data[k]=form.elements[k].value.trim());
+  const duesNum=Math.round(Number(form.elements.iuran.value));
+  if(!data.lawan||!data.tanggal||!Number.isFinite(duesNum)||duesNum<0){
+    showMatchErr('Please fill in valid match details.');return;
+  }
+  data.iuran=String(duesNum);
+  matchSaving=true;$('matchSaveBtn').disabled=true;$('matchSaveBtn').textContent='Saving…';showMatchErr('');
+  try{
+    const file=form.elements.logo.files[0];
+    data.logo=file?await shrinkLogo(file):logoData;
+    const col=db.collection('matches');
+    await (editMatchId?col.doc(editMatchId):col.doc()).set(data);
+    $('matchDlg').close();
+  }catch(err){
+    showMatchErr('Could not save. Check connection, logo image, and Firestore Rules.');
+  }finally{
+    matchSaving=false;$('matchSaveBtn').disabled=false;$('matchSaveBtn').textContent='Save';
+  }
+};
+
 function draw(){
-chart();
-const sum=f=>tx.filter(f).reduce((t,x)=>t+x.value,0),balance=sum(()=>true);
-$('balance').textContent=(balance<0?'−':'')+rp(balance);$('income').textContent=rp(sum(x=>x.value>0));$('expense').textContent=rp(sum(x=>x.value<0));
-$('paid').textContent=MEMBERS.filter(paid).length+' / '+MEMBERS.length;
-$('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.firstChild.append(el('small',when(x)));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
-$('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>!l&&!dues?openDues():save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-total(k):dues,member:k});return row(k,b)}));
-document.querySelector('[data-t=record]').hidden=!admin;document.querySelector('nav').style.setProperty('--n',admin?4:3);$('duesInfo').textContent=dues?rp(dues):'Not set yet';$('memberInfo').textContent=MEMBERS.length;$('loginBtn').textContent=admin?'Log out':'Log in';$('duesBtn').hidden=!admin;
-search();
+  chart();
+  const sum=f=>tx.filter(f).reduce((t,x)=>t+(Number(x.value)||0),0),balance=sum(()=>true);
+  $('balance').textContent=(balance<0?'−':'')+rp(balance);
+  $('income').textContent=rp(sum(x=>(Number(x.value)||0)>0));
+  $('expense').textContent=rp(sum(x=>(Number(x.value)||0)<0));
+  $('paid').textContent=MEMBERS.filter(paid).length+' / '+MEMBERS.length;
+  $('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.no||0)-(a.no||0)).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.firstChild.append(el('small',when(x)));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
+  $('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>!l&&!dues?openDues():save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-total(k):dues,member:k});return row(k,b)}));
+  document.querySelector('[data-t=record]').hidden=!admin;
+  document.querySelector('nav').style.setProperty('--n',admin?4:3);
+  $('duesInfo').textContent=dues?rp(dues):'Not set yet';
+  $('memberInfo').textContent=MEMBERS.length;
+  $('loginBtn').textContent=admin?'Log out':'Log in';
+  $('duesBtn').hidden=!admin;
+  renderMatches();
+  search();
 }
+
 async function save(entry,old){
-if(!admin||busy||!ready)return false;busy=true;
-const id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const data=old?{...old,...entry,edited:today()}:{date:today(),time:now(),no:Math.max(0,...tx.map(x=>x.no))+1,...entry};
-delete data.id;
-try{await db.doc('tx/'+id).set(data);status('Saved.');return true}catch(e){status('Could not save. Please try again.');return false}finally{busy=false}
+  if(!admin||busy||!ready)return false;busy=true;
+  const id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const data=old?{...old,...entry,edited:today()}:{date:today(),time:now(),no:Math.max(0,...tx.map(x=>x.no||0))+1,...entry};
+  delete data.id;
+  try{await db.doc('tx/'+id).set(data);status('Saved.');return true}catch(e){status('Could not save. Please try again.');return false}finally{busy=false}
 }
-function receipt(x){selected=x;$('receiptTitle').textContent=x.value>0?'Income receipt':'Expense receipt';
-$('entry').replaceChildren(...[['Number','KAS-'+String(x.no).padStart(4,'0')],['Date',when(x)],['Description',x.desc],['Amount',rp(x.value)],...(x.edited?[['Edited',formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
-const h=$('entry').lastChild;h.style.font='12px monospace';crypto.subtle.digest('SHA-256',new TextEncoder().encode([x.no,x.date,x.desc,x.value].join('|'))).then(b=>h.textContent=Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
-$('editBtn').hidden=!admin;$('receipt').showModal()}
+
+function receipt(x){
+  selected=x;$('receiptTitle').textContent=x.value>0?'Income receipt':'Expense receipt';
+  $('entry').replaceChildren(...[['Number','KAS-'+String(x.no||0).padStart(4,'0')],['Date',when(x)],['Description',x.desc],['Amount',rp(x.value)],...(x.edited?[['Edited',formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
+  const h=$('entry').lastChild;h.style.font='12px monospace';
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode([x.no,x.date,x.desc,x.value].join('|'))).then(b=>h.textContent=Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
+  $('editBtn').hidden=!admin;$('receipt').showModal();
+}
+
 function search(){const q=$('search').value.toLowerCase();document.querySelectorAll('.row').forEach(r=>r.hidden=!r.firstChild.textContent.toLowerCase().includes(q))}
 function showTab(t){$('chartWrap').hidden=t!=='history';let i=0;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===t;if(on)b.parentNode.style.setProperty('--i',i);i++;b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
 function cancelEdit(){edit=null;$('f').reset();document.querySelector('#f .go').textContent='Save transaction'}
@@ -174,25 +291,24 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cancelEdit();s
 $('search').oninput=search;
 function openDues(){$('menu').open=false;$('duesInput').value=dues||'';$('duesBox').showModal()}
 $('duesBtn').onclick=openDues;
-$('duesForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const amount=Math.round($('duesInput').value);$('duesBox').close();try{await db.doc('settings/dues').set({amount});status('Saved.')}catch(err){status('Could not save. Please try again.')}};
+$('duesForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const amount=Math.round(Number($('duesInput').value));if(!Number.isFinite(amount)||amount<=0)return;$('duesBox').close();try{await db.doc('settings/dues').set({amount});status('Saved.')}catch(err){status('Could not save. Please try again.')}};
 $('editBtn').onclick=()=>{$('receipt').close();edit=selected;$('type').value=edit.value>0?'1':'-1';$('desc').value=edit.desc;$('amount').value=Math.abs(edit.value);document.querySelector('#f .go').textContent='Save changes';showTab('record')};
-$('f').onsubmit=async e=>{e.preventDefault();if(await save({desc:$('desc').value,value:$('type').value*Math.round($('amount').value)},edit)){cancelEdit();showTab('history')}};
+$('f').onsubmit=async e=>{e.preventDefault();const amt=Math.round(Number($('amount').value));if(!Number.isFinite(amt)||amt<=0)return;if(await save({desc:$('desc').value.trim(),value:Number($('type').value)*amt},edit)){cancelEdit();showTab('history')}};
 function openInfo(j,t){$('menu').open=false;$('infoTitle').textContent=j;$('infoText').textContent=t;$('info').showModal()}
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});
-$('loginBtn').onclick=()=>{$('menu').open=false;if(admin){firebase.auth().signOut();return}
-if(!db){openInfo('Log in','The data is not connected yet.');return}$('loginBox').showModal()};
+$('loginBtn').onclick=()=>{$('menu').open=false;if(admin){firebase.auth().signOut();return}if(!db){openInfo('Log in','The data is not connected yet.');return}$('loginBox').showModal()};
 $('loginForm').onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailAndPassword($('email').value,$('password').value);$('loginForm').reset();$('loginBox').close()}catch(err){$('loginBox').close();openInfo('Log in','Wrong email or password.')}};
 function checkConnection(){const off=!navigator.onLine;$('offline').hidden=!off;document.querySelector('.top').inert=off;document.querySelector('main').inert=off;if(off)document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
 addEventListener('online',checkConnection);addEventListener('offline',checkConnection);checkConnection();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 draw();
 if(!window.firebase){status('Could not load data.')}else{
-firebase.initializeApp(firebaseConfig);db=firebase.firestore();
-db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status('Could not load data.'));
-db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},()=>status('Could not load data.'));
-firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}
-if(!admin){cancelEdit();showTab('history')}draw()})}
+  firebase.initializeApp(firebaseConfig);db=firebase.firestore();
+  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status('Could not load data.'));
+  db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},()=>status('Could not load data.'));
+  db.collection('matches').onSnapshot(s=>{matches=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''));matchesFailed=false;renderMatches()},()=>{matchesFailed=true;renderMatches()});
+  firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}if(!admin){cancelEdit();showTab('history')}draw()});
+}
 </script>
-<script src="jadwal.js"></script>
 </body>
 </html>
