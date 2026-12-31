@@ -32,7 +32,7 @@ summary i{display:block;width:22px;height:2px;background:#fff;transition:transfo
 #menu .entry{position:absolute;left:0;right:0;top:100%;z-index:5;display:grid;height:100vh;align-content:start;width:auto;padding:0;border:0;border-radius:0;background:linear-gradient(#D4AF63,#F6E3B0b3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0003;animation:roll .3s ease-out}
 #menu .entry button{border:0;text-align:center;padding:16px;font-weight:700;color:#000;background:transparent;border-bottom:1px solid #0002;border-radius:0}
 @keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px}
 button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
 button,summary,.clickable{-webkit-tap-highlight-color:transparent}
 main{max-width:720px;width:100%;flex:1;margin:auto;padding:10px}
@@ -56,8 +56,7 @@ section p{margin:0;padding:5px 0;font-size:.8rem;border-bottom:1px solid var(--l
 form{display:grid;gap:8px;padding:12px 0}
 .sub-form{border-top:2px solid var(--line);margin-top:4px;padding-top:10px}
 .sub-title{font-weight:700;font-size:.85rem;margin:0}
-.inline-add{display:flex;gap:8px}
-.inline-add input{flex:1;min-width:0}
+#memberNameInput{width:100%;resize:vertical}
 [hidden]{display:none!important}
 .clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
 #status{font-size:.75rem}
@@ -122,10 +121,8 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 </form>
 <form id="memberForm" class="sub-form">
 <p class="sub-title" id="lblAddMemberTitle"></p>
-<div class="inline-add">
-  <input id="memberNameInput" type="text" required>
-  <button type="submit" class="go" id="addMemberBtn"></button>
-</div>
+<textarea id="memberNameInput" rows="4" required></textarea>
+<button type="submit" class="go" id="addMemberBtn"></button>
 <small id="lblAddMemberHint"></small>
 </form>
 </section>
@@ -186,9 +183,9 @@ const I18N={
     login:'Log in',logout:'Log out',duesAmount:'Dues amount',createMatch:'Create match',langToggle:'Language: EN → ID',
     duesLabel:'Dues:',membersLabel:'Members:',notSet:'Not set yet',onlyTreasurer:'Only the treasurer can add or change records.',
     incomeOpt:'Income',expenseOpt:'Expense',descPh:'Description',amountPh:'Amount (Rp)',saveTx:'Save transaction',saveChanges:'Save changes',
-    noMemberOpt:'General (no member)',addMemberTitle:'Add member (private name → random code)',memberNamePh:'Member name (e.g. Alice)',addMemberBtn:'Add',
-    addMemberHint:'Name is only visible to admin. Public history and team list show only the 6-character code.',
-    noMembers:'No members yet.',memberAdded:'Member added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
+    noMemberOpt:'General (no member)',addMemberTitle:'Add members (private name → random code)',memberNamePh:'One name per line or comma-separated (e.g. Alice, Bob)',addMemberBtn:'Add members',
+    addMemberHint:'Names are only visible to admin. Public history and team list show only the 6-character codes.',
+    noMembers:'No members yet.',memberAdded:'Members added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
     paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
     trend:'Balance trend',close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',
@@ -209,7 +206,7 @@ const I18N={
     login:'Masuk',logout:'Keluar',duesAmount:'Nominal iuran',createMatch:'Buat pertandingan',langToggle:'Bahasa: ID → EN',
     duesLabel:'Iuran:',membersLabel:'Anggota:',notSet:'Belum diatur',onlyTreasurer:'Hanya bendahara yang dapat menambah atau mengubah data.',
     incomeOpt:'Pemasukan',expenseOpt:'Pengeluaran',descPh:'Keterangan',amountPh:'Jumlah (Rp)',saveTx:'Simpan transaksi',saveChanges:'Simpan perubahan',
-    noMemberOpt:'Umum (tanpa anggota)',addMemberTitle:'Tambah anggota (nama privat → kode acak)',memberNamePh:'Nama anggota (mis. Alice)',addMemberBtn:'Tambah',
+    noMemberOpt:'Umum (tanpa anggota)',addMemberTitle:'Tambah anggota (nama privat → kode acak)',memberNamePh:'Satu nama per baris atau pisah koma (mis. Alice, Bob)',addMemberBtn:'Tambah anggota',
     addMemberHint:'Nama hanya terlihat oleh admin. Riwayat transaksi dan daftar publik hanya menampilkan kode acak 6 karakter.',
     noMembers:'Belum ada anggota.',memberAdded:'Anggota ditambahkan: ',memberDeleted:'Anggota dihapus.',deleteMemberConfirm:'Hapus anggota ini?',
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
@@ -257,8 +254,8 @@ const hasScore=m=>m&&m.skorHome!==undefined&&m.skorHome!==''&&m.skorAway!==undef
 const formatScore=m=>hasScore(m)?`${m.skorHome} : ${m.skorAway}`:'-- : --';
 
 // Generate a random 6-character hex member code (e.g. P-7F3A9C)
-function genMemberCode(){
-  const existing=new Set(members);
+function genMemberCode(extraUsed){
+  const existing=extraUsed||new Set(members);
   const bytes=new Uint8Array(3);
   for(let i=0;i<20;i++){
     crypto.getRandomValues(bytes);
@@ -688,15 +685,25 @@ async function save(entry,old){
 $('memberForm').onsubmit=async e=>{
   e.preventDefault();
   if(!admin||busy||!db)return;
-  const name=$('memberNameInput').value.trim();
-  if(!name)return;
+  const names=$('memberNameInput').value
+    .split(/[\n,]+/)
+    .map(s=>s.replace(/^\d+\.\s*/,'').trim())
+    .filter(Boolean);
+  if(!names.length)return;
   busy=true;$('addMemberBtn').disabled=true;
-  const code=genMemberCode();
   try{
-    await db.doc('members/'+code).set({code,createdAt:Date.now()});
-    await db.doc('members_private/'+code).set({code,name,createdAt:Date.now()});
+    const used=new Set(members);
+    const batch=db.batch();
+    const nowTs=Date.now();
+    for(const name of names){
+      const code=genMemberCode(used);
+      used.add(code);
+      batch.set(db.doc('members/'+code),{code,createdAt:nowTs});
+      batch.set(db.doc('members_private/'+code),{code,name,createdAt:nowTs});
+    }
+    await batch.commit();
     $('memberNameInput').value='';
-    status(t('memberAdded')+name+' → '+code);
+    status(t('memberAdded')+names.length);
   }catch(err){
     status(t('saveFailed'));
   }finally{
