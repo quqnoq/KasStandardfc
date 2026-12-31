@@ -126,7 +126,7 @@ dialog button{width:100%;background:#C4133F;color:#fff}
   #menu .entry{left:auto;right:0;top:calc(100% + 14px);width:240px;height:auto;border-radius:4px;overflow:hidden;border:1px solid #0002}
   #menu .entry button{text-align:left;padding:12px 16px}
   main{max-width:1160px;padding:20px 24px 40px;gap:14px;grid-template-rows:auto auto auto auto;align-content:start}
-  #chartsGrid{display:grid!important;grid-template-columns:1.4fr 1.2fr 0.85fr;gap:12px}
+  #chartsGrid{display:grid!important;grid-template-columns:1.6fr 1fr;gap:12px}
   .chart-card{padding:14px 16px}
   .chart-box{height:205px}
   .donut-wrap{height:160px}
@@ -144,35 +144,6 @@ dialog button{width:100%;background:#C4133F;color:#fff}
   <div><small id="lblIncome"></small><b id="income" class="in"></b></div>
   <div><small id="lblExpense"></small><b id="expense" class="out"></b></div>
   <div><small id="lblPaid"></small><b id="paid"></b></div>
-</div>
-
-<div id="chartsGrid">
-  <div class="chart-card">
-    <div class="chart-head">
-      <div><p class="chart-title" id="lblTrendTitle"></p><p class="chart-sub" id="lblTrendSub"></p></div>
-      <span class="chart-pill" id="trendPill">Rp0</span>
-    </div>
-    <div class="chart-box"><canvas id="balanceChart"></canvas></div>
-  </div>
-  <div class="chart-card">
-    <div class="chart-head">
-      <div><p class="chart-title" id="lblCashflowTitle"></p><p class="chart-sub" id="lblCashflowSub"></p></div>
-    </div>
-    <div class="chart-box"><canvas id="cashflowChart"></canvas></div>
-  </div>
-  <div class="chart-card">
-    <div class="chart-head">
-      <div><p class="chart-title" id="lblDuesChartTitle"></p><p class="chart-sub" id="lblDuesChartSub"></p></div>
-    </div>
-    <div class="donut-wrap">
-      <canvas id="duesChart"></canvas>
-      <div class="donut-center"><b id="duesPct">0%</b><small id="duesRatio">0 / 0</small></div>
-    </div>
-    <div class="donut-legend">
-      <div><span><i class="dot paid"></i><span id="lblLegendPaid"></span></span><b id="legendPaidVal">0</b></div>
-      <div><span><i class="dot pending"></i><span id="lblLegendPending"></span></span><b id="legendPendingVal">0</b></div>
-    </div>
-  </div>
 </div>
 
 <div class="content-col">
@@ -201,6 +172,30 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 </form>
 </section>
 </div>
+
+<div id="chartsGrid">
+  <div class="chart-card">
+    <div class="chart-head">
+      <div><p class="chart-title" id="lblTrendTitle"></p><p class="chart-sub" id="lblTrendSub"></p></div>
+      <span class="chart-pill" id="trendPill">Rp0</span>
+    </div>
+    <div class="chart-box"><canvas id="balanceChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-head">
+      <div><p class="chart-title" id="lblDuesChartTitle"></p><p class="chart-sub" id="lblDuesChartSub"></p></div>
+    </div>
+    <div class="donut-wrap">
+      <canvas id="duesChart"></canvas>
+      <div class="donut-center"><b id="duesPct">0%</b><small id="duesRatio">0 / 0</small></div>
+    </div>
+    <div class="donut-legend">
+      <div><span><i class="dot paid"></i><span id="lblLegendPaid"></span></span><b id="legendPaidVal">0</b></div>
+      <div><span><i class="dot pending"></i><span id="lblLegendPending"></span></span><b id="legendPendingVal">0</b></div>
+    </div>
+  </div>
+</div>
+
 <p class="status-line"><small id="status" role="status"></small></p>
 </main>
 <dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button id="infoCloseBtn"></button></form></dialog>
@@ -265,7 +260,7 @@ const I18N={
     noMembers:'No members yet.',memberAdded:'Members added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
     paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
-    trendTitle:'Balance Trend',trendSub:'Cumulative treasury balance',cashflowTitle:'Income vs Expenses',cashflowSub:'Monthly comparative breakdown',
+    trendTitle:'Balance Trend',trendSub:'Cumulative treasury balance',
     duesChartTitle:'Dues Paid Progress',duesChartSub:'Member dues collection',legendPaid:'Paid',legendPending:'Pending',membersUnit:'members',startLabel:'Start',
     close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',
     share:'Share',shareImg:'Share poster',shareReceipt:'Share receipt',shareReceiptImg:'Share receipt image',copied:'Copied to clipboard.',shareFailed:'Could not share.',
@@ -290,7 +285,7 @@ const I18N={
     noMembers:'Belum ada anggota.',memberAdded:'Anggota ditambahkan: ',memberDeleted:'Anggota dihapus.',deleteMemberConfirm:'Hapus anggota ini?',
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
     paid:'Lunas ✓',markPaid:'Tandai lunas',unpaid:'Belum bayar',duesCancelled:'Batal iuran ',duesPrefix:'Iuran ',
-    trendTitle:'Tren Saldo',trendSub:'Akumulasi saldo kas klub',cashflowTitle:'Pemasukan vs Pengeluaran',cashflowSub:'Perbandingan bulanan',
+    trendTitle:'Tren Saldo',trendSub:'Akumulasi saldo kas klub',
     duesChartTitle:'Progres Iuran',duesChartSub:'Pengumpulan iuran anggota',legendPaid:'Lunas',legendPending:'Belum',membersUnit:'anggota',startLabel:'Awal',
     close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',
     share:'Bagikan',shareImg:'Bagikan poster',shareReceipt:'Bagikan struk',shareReceiptImg:'Bagikan gambar struk',copied:'Tersalin ke clipboard.',shareFailed:'Gagal membagikan.',
@@ -382,8 +377,6 @@ function applyStaticLang(){
   $('lblPaid').textContent=t('duesPaid');
   $('lblTrendTitle').textContent=t('trendTitle');
   $('lblTrendSub').textContent=t('trendSub');
-  $('lblCashflowTitle').textContent=t('cashflowTitle');
-  $('lblCashflowSub').textContent=t('cashflowSub');
   $('lblDuesChartTitle').textContent=t('duesChartTitle');
   $('lblDuesChartSub').textContent=t('duesChartSub');
   $('lblLegendPaid').textContent=t('legendPaid');
