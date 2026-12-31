@@ -62,15 +62,24 @@ form{display:grid;gap:8px;padding:12px 0}
 #balance,#paid{color:var(--ink)}
 .match-box{border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:4px}
 .match-btn{display:block;width:100%;margin:8px 0;text-align:left}
+.match-card{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:8px 0;text-align:left;padding:9px 11px}
+.match-card-meta{min-width:0;flex:1}
+.match-card-title{font-weight:700;font-size:.88rem;color:var(--ink)}
+.match-card-date{display:block;color:var(--mut);font-size:.74rem;margin-top:2px}
+.match-card-score{white-space:nowrap;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink)}
 .match-vs{display:flex;align-items:center;gap:8px;padding:12px 0}
+.match-mid{text-align:center;min-width:64px}
+.match-mid b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.match-mid small{font-size:.7rem}
 .match-team{flex:1;text-align:center;font-weight:700}
 .match-team img{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 dialog{width:min(340px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
 dialog::backdrop{background:#0008}
 dialog h2{font-size:1.1rem;margin:0;text-align:center}
 dialog p{text-align:center;margin:2px 0 10px}
 dialog label{display:block;font-size:.85rem;color:#23262b}
-dialog label input{width:100%;margin-top:2px}
+dialog label input,dialog label select{width:100%;margin-top:2px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;border-block:1px dashed #999;padding:10px 0}
 dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
 dialog button{width:100%;background:#C4133F;color:#fff}
@@ -120,6 +129,19 @@ dialog button{width:100%;background:#C4133F;color:#fff}
     <label><span id="lblLapangan"></span><input name="lapangan" type="text" required></label>
     <label><span id="lblJersey"></span><input name="jersey" type="text" required></label>
     <label><span id="lblIuran"></span><input name="iuran" type="number" min="0" inputmode="numeric" required></label>
+    <div class="score-grid">
+      <label><span id="lblScoreHome"></span><input name="skorHome" type="number" min="0" inputmode="numeric" placeholder="-"></label>
+      <label><span id="lblScoreAway"></span><input name="skorAway" type="number" min="0" inputmode="numeric" placeholder="-"></label>
+    </div>
+    <label><span id="lblPosterTheme"></span>
+      <select name="posterTheme">
+        <option value="navy">Navy &amp; Gold</option>
+        <option value="crimson">Crimson Red</option>
+        <option value="emerald">Pitch Green</option>
+        <option value="black">Midnight Gold</option>
+        <option value="royal">Royal Blue</option>
+      </select>
+    </label>
     <label><span id="lblLogo"></span><input name="logo" type="file" accept="image/*"></label>
     <button type="submit" id="matchSaveBtn"></button>
   </form>
@@ -149,6 +171,7 @@ const I18N={
     number:'Number',date:'Date',description:'Description',amount:'Amount',edited:'Edited',
     matchSchedule:'Match schedule',noMatches:'No matches scheduled.',matchesFailed:'Could not load schedule.',matchTitle:'Match',
     opponent:'Opponent name',kickOff:'Kick-off',venue:'Venue',jersey:'Jersey color',duesRp:'Dues (Rp)',opponentLogo:'Opponent logo',
+    score:'Score',scoreHome:'Standard FC score',scoreAway:'Opponent score',posterTheme:'Poster color',
     invalidMatch:'Please fill in valid match details.',matchSaveErr:'Could not save. Check connection, logo image, and Firestore Rules.',
     deleteConfirm:'Delete this match?',deleteFailedTitle:'Could not delete',deleteFailedText:'Check your connection and Firestore Rules.',
     offlineTitle:'No internet connection',offlineText:'Please reconnect to continue.'
@@ -168,10 +191,19 @@ const I18N={
     number:'Nomor',date:'Tanggal',description:'Keterangan',amount:'Jumlah',edited:'Diedit',
     matchSchedule:'Jadwal pertandingan',noMatches:'Belum ada jadwal.',matchesFailed:'Jadwal gagal dimuat.',matchTitle:'Pertandingan',
     opponent:'Nama lawan',kickOff:'Kick-off',venue:'Lapangan',jersey:'Warna jersey',duesRp:'Iuran (Rp)',opponentLogo:'Logo lawan',
+    score:'Skor',scoreHome:'Skor Standard FC',scoreAway:'Skor lawan',posterTheme:'Warna poster',
     invalidMatch:'Mohon isi detail pertandingan dengan benar.',matchSaveErr:'Gagal menyimpan. Cek koneksi, gambar logo, dan Firestore Rules.',
     deleteConfirm:'Hapus pertandingan ini?',deleteFailedTitle:'Gagal menghapus',deleteFailedText:'Cek koneksi dan Firestore Rules.',
     offlineTitle:'Tidak ada koneksi internet',offlineText:'Silakan sambungkan kembali untuk melanjutkan.'
   }
+};
+
+const POSTER_THEMES={
+  navy:{bg1:'#141b26',bg2:'#1f2937',bg3:'#11161f',accent:'rgba(196,19,63,0.24)',badge:'#C4133F',gold:'#D4AF63',vsText:'#1f2937'},
+  crimson:{bg1:'#3b0614',bg2:'#7a0c28',bg3:'#26030c',accent:'rgba(212,175,99,0.18)',badge:'#1f2937',gold:'#F6E3B0',vsText:'#3b0614'},
+  emerald:{bg1:'#08261a',bg2:'#124d34',bg3:'#051810',accent:'rgba(212,175,99,0.18)',badge:'#C4133F',gold:'#D4AF63',vsText:'#08261a'},
+  black:{bg1:'#0b0b0d',bg2:'#1a1b20',bg3:'#050507',accent:'rgba(212,175,99,0.20)',badge:'#D4AF63',gold:'#D4AF63',vsText:'#0b0b0d'},
+  royal:{bg1:'#0b1936',bg2:'#163770',bg3:'#071024',accent:'rgba(196,19,63,0.24)',badge:'#C4133F',gold:'#F6E3B0',vsText:'#0b1936'}
 };
 
 let lang=localStorage.getItem('sfc_lang')==='id'?'id':'en';
@@ -190,6 +222,8 @@ const formatDate=v=>new Date(v+'T00:00').toLocaleDateString(locale(),{day:'numer
 const when=x=>(x.date?new Date(x.date+'T00:00').toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'-')+(x.time?' · '+x.time:'');
 const now=()=>new Date().toTimeString().slice(0,5);
 const status=txt=>$('status').textContent=txt;
+const hasScore=m=>m&&m.skorHome!==undefined&&m.skorHome!==''&&m.skorAway!==undefined&&m.skorAway!=='';
+const formatScore=m=>hasScore(m)?`${m.skorHome} : ${m.skorAway}`:'-- : --';
 
 function applyStaticLang(){
   document.documentElement.lang=lang;
@@ -233,6 +267,9 @@ function applyStaticLang(){
   $('lblLapangan').textContent=t('venue');
   $('lblJersey').textContent=t('jersey');
   $('lblIuran').textContent=t('duesRp');
+  $('lblScoreHome').textContent=t('scoreHome');
+  $('lblScoreAway').textContent=t('scoreAway');
+  $('lblPosterTheme').textContent=t('posterTheme');
   $('lblLogo').textContent=t('opponentLogo');
   $('matchSaveBtn').textContent=matchSaving?t('saving'):t('save');
   $('matchCancelBtn').textContent=t('cancel');
@@ -262,7 +299,13 @@ function showMatchErr(msg){$('matchErr').textContent=msg;$('matchErr').hidden=!m
 function openMatchForm(m){
   $('menu').open=false;$('matchForm').reset();showMatchErr('');
   editMatchId=m?m.id:null;logoData=m?m.logo||'':'';
-  if(m)['lawan','tanggal','jam','lapangan','jersey','iuran'].forEach(k=>{$('matchForm').elements[k].value=m[k]??''});
+  const f=$('matchForm');
+  if(m){
+    ['lawan','tanggal','jam','lapangan','jersey','iuran','skorHome','skorAway'].forEach(k=>{f.elements[k].value=m[k]??''});
+    f.elements.posterTheme.value=m.posterTheme||'navy';
+  }else{
+    f.elements.posterTheme.value='navy';
+  }
   $('matchDlg').showModal();
 }
 $('addMatchBtn').onclick=()=>openMatchForm();
@@ -281,6 +324,19 @@ async function shrinkLogo(file){
 
 function matchButton(text,fn){
   const b=el('button',text,'match-btn');b.type='button';b.onclick=fn;return b;
+}
+function matchCard(m){
+  const b=document.createElement('button');
+  b.type='button';b.className='match-card';
+  b.onclick=()=>{openMatchId=m.id;renderMatches()};
+  const meta=el('div','','match-card-meta');
+  const title=el('span','Standard FC vs '+(m.lawan||'TBD'),'match-card-title notranslate');
+  title.translate=false;
+  const dt=el('span',m.tanggal?formatDate(m.tanggal):'-','match-card-date');
+  meta.append(title,dt);
+  const score=el('span',formatScore(m),'match-card-score');
+  b.append(meta,score);
+  return b;
 }
 function matchTeam(name,src){
   const d=el('div','','match-team notranslate');d.translate=false;
@@ -308,39 +364,41 @@ function loadImg(src){
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 
 async function shareMatchImage(m){
+  const th=POSTER_THEMES[m.posterTheme]||POSTER_THEMES.navy;
   const W=1080,H=1350,c=document.createElement('canvas');
   c.width=W;c.height=H;const ctx=c.getContext('2d');
 
   // Background gradient
   const bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'#141b26');bg.addColorStop(0.55,'#1f2937');bg.addColorStop(1,'#11161f');
+  bg.addColorStop(0,th.bg1);bg.addColorStop(0.55,th.bg2);bg.addColorStop(1,th.bg3);
   ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 
-  // Crimson diagonal accent
-  ctx.fillStyle='rgba(196,19,63,0.22)';
+  // Diagonal accent stripe
+  ctx.fillStyle=th.accent;
   ctx.beginPath();ctx.moveTo(0,260);ctx.lineTo(W,120);ctx.lineTo(W,560);ctx.lineTo(0,700);ctx.closePath();ctx.fill();
 
-  // Top & bottom gold stripes
-  ctx.fillStyle='#D4AF63';ctx.fillRect(0,0,W,18);ctx.fillRect(0,H-18,W,18);
+  // Top & bottom stripes
+  ctx.fillStyle=th.gold;ctx.fillRect(0,0,W,18);ctx.fillRect(0,H-18,W,18);
 
   // Header badge
-  ctx.fillStyle='#C4133F';roundRect(ctx,W/2-170,86,340,62,31);ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='700 30px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillStyle=th.badge;roundRect(ctx,W/2-170,86,340,62,31);ctx.fill();
+  ctx.fillStyle=th.badge===th.gold?th.vsText:'#fff';
+  ctx.font='700 30px "Source Sans 3", system-ui, sans-serif';
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('MATCHDAY',W/2,118);
 
-  ctx.fillStyle='#D4AF63';ctx.font='700 54px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillStyle=th.gold;ctx.font='700 54px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('STANDARD FC',W/2,206);
 
   const [homeLogo,awayLogo]=await Promise.all([loadImg('logo.png'),loadImg(m.logo)]);
 
   function drawLogo(img,cx,cy,label){
     ctx.fillStyle='rgba(255,255,255,0.08)';roundRect(ctx,cx-135,cy-135,270,270,36);ctx.fill();
-    ctx.strokeStyle='rgba(212,175,99,0.55)';ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle=th.gold;ctx.lineWidth=4;ctx.stroke();
     if(img){
       const s=Math.min(220/img.width,220/img.height),dw=img.width*s,dh=img.height*s;
       ctx.drawImage(img,cx-dw/2,cy-dh/2,dw,dh);
     }else{
-      ctx.fillStyle='#D4AF63';ctx.font='700 72px "Source Sans 3", system-ui, sans-serif';
+      ctx.fillStyle=th.gold;ctx.font='700 72px "Source Sans 3", system-ui, sans-serif';
       ctx.fillText(label.slice(0,2).toUpperCase(),cx,cy+4);
     }
     ctx.fillStyle='#fff';ctx.font='700 36px "Source Sans 3", system-ui, sans-serif';
@@ -351,10 +409,16 @@ async function shareMatchImage(m){
   drawLogo(homeLogo,275,455,'Standard FC');
   drawLogo(awayLogo,805,455,oppName);
 
-  // Center VS badge
-  ctx.fillStyle='#D4AF63';ctx.beginPath();ctx.arc(W/2,455,58,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#1f2937';ctx.font='700 44px "Source Sans 3", system-ui, sans-serif';
-  ctx.fillText('VS',W/2,458);
+  // Center VS or score badge
+  if(hasScore(m)){
+    ctx.fillStyle=th.gold;roundRect(ctx,W/2-95,412,190,86,43);ctx.fill();
+    ctx.fillStyle=th.vsText;ctx.font='700 44px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillText(formatScore(m),W/2,456);
+  }else{
+    ctx.fillStyle=th.gold;ctx.beginPath();ctx.arc(W/2,455,58,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=th.vsText;ctx.font='700 44px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillText('VS',W/2,458);
+  }
 
   // Match details card
   ctx.fillStyle='rgba(255,255,255,0.06)';roundRect(ctx,90,740,W-180,420,28);ctx.fill();
@@ -369,7 +433,7 @@ async function shareMatchImage(m){
   ];
   rows.forEach(([k,v],i)=>{
     const y=805+i*74;
-    ctx.fillStyle='#D4AF63';ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillStyle=th.gold;ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
     ctx.textAlign='left';ctx.fillText(k,145,y);
     ctx.fillStyle='#fff';ctx.font='700 34px "Source Sans 3", system-ui, sans-serif';
     ctx.textAlign='right';ctx.fillText(String(v).slice(0,24),W-145,y);
@@ -380,10 +444,10 @@ async function shareMatchImage(m){
   });
 
   // Footer
-  ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.75)';
+  ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.78)';
   ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText(lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',W/2,1222);
-  ctx.fillStyle='#D4AF63';ctx.font='700 32px "Source Sans 3", system-ui, sans-serif';
+  ctx.fillStyle=th.gold;ctx.font='700 32px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('standardfc.my.id',W/2,1278);
 
   // Convert to PNG & share or download
@@ -412,19 +476,22 @@ function renderMatches(){
     box.replaceChildren(
       title,
       ...(matches.length
-        ?matches.map(x=>matchButton('Standard FC vs '+(x.lawan||'TBD')+' ›',()=>{openMatchId=x.id;renderMatches()}))
+        ?matches.map(matchCard)
         :[el('p',matchesFailed?t('matchesFailed'):t('noMatches'))])
     );
     return;
   }
+  const mid=el('div','','match-mid');
+  mid.append(el('b',formatScore(m)),el('small','VS'));
   const vs=el('div','','match-vs');
-  vs.append(matchTeam('Standard FC','logo.png'),el('b','VS'),matchTeam(m.lawan||'TBD',m.logo));
+  vs.append(matchTeam('Standard FC','logo.png'),mid,matchTeam(m.lawan||'TBD',m.logo));
   const info=[
     [t('date'),m.tanggal?formatDate(m.tanggal):'-'],
     [t('kickOff'),(m.jam||'-')+(m.jam?' WIB':'')],
     [t('venue'),m.lapangan||'-'],
     [t('jersey'),m.jersey||'-'],
-    [t('duesRp'),rp(Number(m.iuran)||0)]
+    [t('duesRp'),rp(Number(m.iuran)||0)],
+    [t('score'),formatScore(m)]
   ];
   const list=document.createElement('dl');
   info.forEach(([k,v])=>list.append(el('dt',k),el('dd',v)));
@@ -432,6 +499,7 @@ function renderMatches(){
   const shareMsg=[
     '⚽ *MATCHDAY — STANDARD FC*',
     '*Standard FC vs '+(m.lawan||'TBD')+'*',
+    ...(hasScore(m)?['🏆 '+t('score')+' : '+formatScore(m)]:[]),
     '',
     '📅 '+t('date')+' : '+(m.tanggal?formatDate(m.tanggal):'-'),
     '⏰ '+t('kickOff')+' : '+(m.jam||'-')+(m.jam?' WIB':''),
@@ -474,6 +542,10 @@ $('matchForm').onsubmit=async e=>{
     showMatchErr(t('invalidMatch'));return;
   }
   data.iuran=String(duesNum);
+  const sh=form.elements.skorHome.value.trim(),sa=form.elements.skorAway.value.trim();
+  data.skorHome=sh!==''&&Number(sh)>=0?String(Math.floor(Number(sh))):'';
+  data.skorAway=sa!==''&&Number(sa)>=0?String(Math.floor(Number(sa))):'';
+  data.posterTheme=form.elements.posterTheme.value||'navy';
   matchSaving=true;$('matchSaveBtn').disabled=true;$('matchSaveBtn').textContent=t('saving');showMatchErr('');
   try{
     const file=form.elements.logo.files[0];
