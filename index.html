@@ -193,5 +193,6 @@ db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},(
 firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}
 if(!admin){cancelEdit();showTab('history')}draw()})}
 </script>
+<script src="jadwal.js"></script>
 </body>
 </html>
