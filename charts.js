@@ -1,6 +1,6 @@
 // Standard FC Treasury Charts (Chart.js)
 (function () {
-  const instances = { balance: null, cashflow: null, dues: null };
+  const instances = { balance: null, dues: null };
 
   function getThemeColors() {
     const css = getComputedStyle(document.documentElement);
@@ -9,18 +9,16 @@
       line: css.getPropertyValue('--line').trim() || '#e3e4e8',
       ink: css.getPropertyValue('--ink').trim() || '#23262b',
       green: '#197a4b',
-      red: '#C4133F',
       gold: '#D4AF63',
       track: document.documentElement.classList.contains('dark2') ? '#34373d' : '#e5e7eb',
       font: "'Source Sans 3', system-ui, sans-serif"
     };
   }
 
-  function render({ tx, members, paid, t, locale, rp, rpShort, today, formatDate }) {
+  function render({ tx, members, paid, t, rp, rpShort, formatDate }) {
     const balEl = document.getElementById('balanceChart');
-    const cfEl = document.getElementById('cashflowChart');
     const duesEl = document.getElementById('duesChart');
-    if (!balEl || !cfEl || !duesEl) return;
+    if (!balEl || !duesEl) return;
 
     const balSum = tx.reduce((s, x) => s + (Number(x.value) || 0), 0);
     const paidCount = members.filter(paid).length;
@@ -113,63 +111,7 @@
       }
     });
 
-    // 2) Income vs Expenses (monthly grouped bar chart)
-    const monthly = {};
-    sorted.forEach(x => {
-      const mKey = (x.date || today()).slice(0, 7);
-      if (!monthly[mKey]) monthly[mKey] = { inc: 0, exp: 0 };
-      const val = Number(x.value) || 0;
-      if (val >= 0) monthly[mKey].inc += val;
-      else monthly[mKey].exp += Math.abs(val);
-    });
-    const mEntries = Object.entries(monthly).slice(-6);
-    const mLabels = mEntries.length
-      ? mEntries.map(([k]) => new Date(k + '-01T00:00').toLocaleDateString(locale(), { month: 'short', year: '2-digit' }))
-      : [new Date().toLocaleDateString(locale(), { month: 'short', year: '2-digit' })];
-    const mInc = mEntries.length ? mEntries.map(([, v]) => v.inc) : [0];
-    const mExp = mEntries.length ? mEntries.map(([, v]) => v.exp) : [0];
-
-    if (instances.cashflow) instances.cashflow.destroy();
-    instances.cashflow = new Chart(cfEl.getContext('2d'), {
-      type: 'bar',
-      data: {
-        labels: mLabels,
-        datasets: [
-          { label: t('income'), data: mInc, backgroundColor: c.green, borderRadius: { topLeft: 4, topRight: 4 }, maxBarThickness: 28 },
-          { label: t('expenses'), data: mExp, backgroundColor: c.red, borderRadius: { topLeft: 4, topRight: 4 }, maxBarThickness: 28 }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: 'top',
-            align: 'end',
-            labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', color: c.mut, font: { family: c.font, size: 11 } }
-          },
-          tooltip: {
-            backgroundColor: '#1f2937',
-            titleColor: '#fff',
-            bodyColor: '#fff',
-            padding: 10,
-            cornerRadius: 6,
-            callbacks: { label: ctx => ctx.dataset.label + ': ' + rp(ctx.parsed.y) }
-          }
-        },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: c.mut, font: { family: c.font, size: 11 } } },
-          y: {
-            beginAtZero: true,
-            border: { display: false },
-            grid: { color: c.line },
-            ticks: { color: c.mut, font: { family: c.font, size: 11 }, callback: v => rpShort(v) }
-          }
-        }
-      }
-    });
-
-    // 3) Dues Paid Progress (donut chart)
+    // 2) Dues Paid Progress (donut chart)
     const dData = totalMembers > 0 ? [paidCount, pendingCount] : [0, 1];
     const dColors = totalMembers > 0 ? [c.green, c.track] : [c.track, c.track];
 
