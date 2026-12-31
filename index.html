@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#1f2937">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFF3F4;--card:#fff;--ink:#23262b;--mut:#666b73;--line:#e8e3e5;--red:#C4133F;--bar:#1f2937;--on:#fff;--green:#197a4b;--gold:#D4AF63;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#FFF3F4;--card:#fff;--ink:#23262b;--mut:#666b73;--line:#e3e4e8;--red:#C4133F;--bar:#1f2937;--on:#fff;--green:#197a4b;--gold:#D4AF63;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}}
 :root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}
 *{box-sizing:border-box}
@@ -32,26 +32,24 @@ summary i{display:block;width:22px;height:2px;background:#fff;transition:transfo
 #menu .entry{position:absolute;left:0;right:0;top:100%;z-index:5;display:grid;height:100vh;align-content:start;width:auto;padding:0;border:0;border-radius:0;background:linear-gradient(#D4AF63,#F6E3B0b3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0003;animation:roll .3s ease-out}
 #menu .entry button{border:0;text-align:center;padding:16px;font-weight:700;color:#000;background:transparent;border-bottom:1px solid #0002;border-radius:0}
 @keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 11px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px}
 button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
 button,summary,.clickable{-webkit-tap-highlight-color:transparent}
-main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28px;display:grid;gap:12px;align-content:start}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:10px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.stats div:nth-child(2){border-top-color:var(--green)}
-.stats div:nth-child(4){border-top-color:var(--gold)}
-.stats small{display:block;color:var(--mut);font-size:.75rem}
-.stats b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums;margin-top:2px}
+main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28px;display:grid;gap:10px;align-content:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
+.stats div{background:var(--card);padding:6px 10px}
+.stats small{display:block;color:var(--mut);font-size:.72rem}
+.stats b{display:block;font-size:1rem;font-variant-numeric:tabular-nums}
 #chartsGrid{display:grid;grid-template-columns:1fr;gap:10px}
-.chart-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.chart-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.chart-title{font-weight:700;font-size:.95rem;color:var(--ink);margin:0;line-height:1.2}
-.chart-sub{font-size:.74rem;color:var(--mut);margin:2px 0 0}
-.chart-pill{font-size:.72rem;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.chart-box{position:relative;height:185px;width:100%}
-.donut-wrap{position:relative;height:155px;width:100%;display:grid;place-items:center}
+.chart-title{font-weight:700;font-size:.9rem;color:var(--ink);margin:0;line-height:1.2}
+.chart-sub{font-size:.72rem;color:var(--mut);margin:2px 0 0}
+.chart-pill{font-size:.72rem;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart-box{position:relative;height:180px;width:100%}
+.donut-wrap{position:relative;height:150px;width:100%;display:grid;place-items:center}
 .donut-center{position:absolute;text-align:center;pointer-events:none}
-.donut-center b{display:block;font-size:1.45rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.donut-center b{display:block;font-size:1.35rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
 .donut-center small{display:block;font-size:.72rem;color:var(--mut);margin-top:2px}
 .donut-legend{display:grid;gap:4px;font-size:.76rem;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
 .donut-legend div{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -61,16 +59,16 @@ main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28
 .content-col{min-width:0}
 nav{position:relative;display:flex;border-bottom:2px solid var(--red)}
 nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:#C4133F;border-radius:6px 6px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
-nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:6px 6px 0 0;padding:8px 8px;font-size:.85rem;transition:color .25s;-webkit-tap-highlight-color:transparent}
+nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:6px 6px 0 0;padding:6px 8px;font-size:.82rem;transition:color .25s;-webkit-tap-highlight-color:transparent}
 nav button:active{transform:none}
 [aria-pressed=true],.go{background:#C4133F;color:var(--on);border-color:#C4133F}
-section{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:4px 12px 10px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-size:.85rem;border-bottom:1px solid var(--line)}
+section{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0;padding:0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:.82rem;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row-actions{display:flex;align-items:center;gap:8px}
 .del-m{border:0;background:none;color:var(--mut);padding:2px 6px;font-size:1rem;line-height:1}
 small{display:block;color:var(--mut)}
-section p{margin:0;padding:6px 0;font-size:.85rem;border-bottom:1px solid var(--line)}
+section p{margin:0;padding:5px 0;font-size:.82rem;border-bottom:1px solid var(--line)}
 section p:last-child{border-bottom:0}
 .st,.st:disabled{border:0;background:none;padding:0;opacity:1;color:var(--mut);font-weight:600}.st.in{color:var(--green)}
 .in{color:var(--green);font-weight:600}.out{color:var(--red);font-weight:600}
@@ -81,7 +79,7 @@ form{display:grid;gap:8px;padding:12px 0}
 [hidden]{display:none!important}
 .clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
 .status-line{margin:0}
-#status{font-size:.78rem}
+#status{font-size:.76rem}
 #balance,#paid{color:var(--ink)}
 .match-box{border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:4px}
 .match-btn{display:block;width:100%;margin:8px 0;text-align:left}
@@ -89,7 +87,7 @@ form{display:grid;gap:8px;padding:12px 0}
 .match-card-meta{min-width:0;flex:1}
 .match-card-title{font-weight:700;font-size:.88rem;color:var(--ink)}
 .match-card-date{display:block;color:var(--mut);font-size:.74rem;margin-top:2px}
-.match-card-score{white-space:nowrap;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink)}
+.match-card-score{white-space:nowrap;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:3px 8px;color:var(--ink)}
 .match-vs{display:flex;align-items:center;gap:8px;padding:12px 0}
 .match-mid{text-align:center;min-width:64px}
 .match-mid b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
@@ -97,7 +95,7 @@ form{display:grid;gap:8px;padding:12px 0}
 .match-team{flex:1;text-align:center;font-weight:700}
 .match-team img{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
 .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-dialog{width:min(360px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:10px;padding:18px}
+dialog{width:min(360px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
 dialog::backdrop{background:#0008}
 dialog h2{font-size:1.1rem;margin:0;text-align:center}
 dialog p{text-align:center;margin:2px 0 10px}
@@ -115,9 +113,9 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 #loginBox form[method=dialog] button{background:none;color:#666b73;font-weight:400}
 
 @media(min-width:720px){
-  .stats{grid-template-columns:repeat(4,1fr);gap:12px}
-  .stats div{padding:14px 16px}
-  .stats b{font-size:1.3rem}
+  .stats{grid-template-columns:repeat(4,1fr);gap:1px}
+  .stats div{padding:10px 14px}
+  .stats b{font-size:1.2rem}
   #search{flex:0 1 260px;padding:6px 14px}
 }
 @media(min-width:900px){
@@ -125,16 +123,16 @@ dialog button{width:100%;background:#C4133F;color:#fff}
   .top div{max-width:1160px;position:relative}
   h1{font-size:1.2rem}
   .top img{width:38px;height:38px}
-  #menu .entry{left:auto;right:0;top:calc(100% + 14px);width:240px;height:auto;border-radius:10px;overflow:hidden;border:1px solid #0002}
+  #menu .entry{left:auto;right:0;top:calc(100% + 14px);width:240px;height:auto;border-radius:4px;overflow:hidden;border:1px solid #0002}
   #menu .entry button{text-align:left;padding:12px 16px}
-  main{max-width:1160px;padding:20px 24px 40px;gap:16px;grid-template-rows:auto auto auto auto;align-content:start}
-  #chartsGrid{display:grid!important;grid-template-columns:1.4fr 1.2fr 0.85fr;gap:14px}
-  .chart-card{padding:16px 18px}
-  .chart-box{height:210px}
-  .donut-wrap{height:165px}
-  nav button,nav button[aria-pressed=true]{padding:10px 14px;font-size:.9rem}
-  section{padding:8px 18px 14px}
-  .row{padding:10px 0;font-size:.9rem}
+  main{max-width:1160px;padding:20px 24px 40px;gap:14px;grid-template-rows:auto auto auto auto;align-content:start}
+  #chartsGrid{display:grid!important;grid-template-columns:1.4fr 1.2fr 0.85fr;gap:12px}
+  .chart-card{padding:14px 16px}
+  .chart-box{height:205px}
+  .donut-wrap{height:160px}
+  nav button,nav button[aria-pressed=true]{padding:9px 14px;font-size:.88rem}
+  section{padding:4px 16px 10px}
+  .row{padding:8px 0;font-size:.88rem}
 }
 </style>
 </head>
@@ -248,6 +246,7 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 </dialog>
 <div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2 id="lblOfflineTitle"></h2><p id="lblOfflineText"></p></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="charts.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -322,7 +321,6 @@ const locale=()=>lang==='id'?'id-ID':'en-GB';
 let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false,dues=0;
 let members=[],privateNames={},unsubPrivate=null;
 let matches=[],openMatchId=null,editMatchId=null,logoData='',matchesFailed=false,matchSaving=false;
-const chartInst={balance:null,cashflow:null,dues:null};
 
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
 const rpShort=n=>{const a=Math.abs(n),s=n<0?'−':'';if(a>=1e6)return s+'Rp'+(a/1e6).toFixed(a%1e6===0?0:1)+'M';if(a>=1e3)return s+'Rp'+Math.round(a/1e3)+'K';return s+'Rp'+a};
@@ -450,146 +448,9 @@ $('langBtn').onclick=()=>{
 };
 
 function renderCharts(){
-  const balSum=tx.reduce((s,x)=>s+(Number(x.value)||0),0);
-  const paidCount=members.filter(paid).length;
-  const totalMembers=members.length;
-  const pendingCount=Math.max(0,totalMembers-paidCount);
-  const pct=totalMembers?Math.round((paidCount/totalMembers)*100):0;
-
-  $('trendPill').textContent=(balSum<0?'−':'')+rp(balSum);
-  $('duesPct').textContent=pct+'%';
-  $('duesRatio').textContent=`${paidCount} / ${totalMembers}`;
-  $('legendPaidVal').textContent=`${paidCount} ${t('membersUnit')}`;
-  $('legendPendingVal').textContent=`${pendingCount} ${t('membersUnit')}`;
-
-  if(typeof Chart==='undefined')return;
-  const css=getComputedStyle(document.documentElement);
-  const mutColor=css.getPropertyValue('--mut').trim()||'#666b73';
-  const lineColor=css.getPropertyValue('--line').trim()||'#e8e3e5';
-  const inkColor=css.getPropertyValue('--ink').trim()||'#1f2937';
-  const greenColor='#197a4b';
-  const redColor='#C4133F';
-  const fontFamily="'Source Sans 3', system-ui, sans-serif";
-
-  // 1) Balance Trend (smooth area line chart)
-  const sorted=[...tx].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.no||0)-(b.no||0));
-  const daily={};let running=0;
-  sorted.forEach(x=>{if(x.date){running+=Number(x.value)||0;daily[x.date]=running}});
-  const dEntries=Object.entries(daily).slice(-12);
-  let balLabels=[],balData=[];
-  if(dEntries.length===0){
-    balLabels=[t('startLabel')];balData=[0];
-  }else if(dEntries.length===1){
-    balLabels=[t('startLabel'),formatDate(dEntries[0][0]).replace(/ \d{4}$/,'')];
-    balData=[0,dEntries[0][1]];
-  }else{
-    balLabels=dEntries.map(([d])=>formatDate(d).replace(/ \d{4}$/,''));
-    balData=dEntries.map(([,v])=>v);
+  if(window.SFCCharts){
+    window.SFCCharts.render({tx,members,paid,t,locale,rp,rpShort,today,formatDate});
   }
-  const balCtx=$('balanceChart').getContext('2d');
-  const grad=balCtx.createLinearGradient(0,0,0,200);
-  grad.addColorStop(0,'rgba(212,175,99,0.42)');
-  grad.addColorStop(1,'rgba(212,175,99,0.03)');
-
-  if(chartInst.balance)chartInst.balance.destroy();
-  chartInst.balance=new Chart(balCtx,{
-    type:'line',
-    data:{
-      labels:balLabels,
-      datasets:[{
-        label:t('balance'),
-        data:balData,
-        borderColor:inkColor,
-        borderWidth:2.5,
-        backgroundColor:grad,
-        fill:true,
-        tension:0.35,
-        pointRadius:4,
-        pointHoverRadius:6,
-        pointBackgroundColor:'#D4AF63',
-        pointBorderColor:'#fff',
-        pointBorderWidth:2
-      }]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      interaction:{mode:'index',intersect:false},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          backgroundColor:'#1f2937',titleColor:'#D4AF63',bodyColor:'#fff',
-          padding:10,cornerRadius:8,
-          callbacks:{label:c=>(c.parsed.y<0?'−':'')+rp(c.parsed.y)}
-        }
-      },
-      scales:{
-        x:{grid:{display:false},ticks:{color:mutColor,font:{family:fontFamily,size:11}}},
-        y:{beginAtZero:true,border:{display:false},grid:{color:lineColor},ticks:{color:mutColor,font:{family:fontFamily,size:11},callback:v=>rpShort(v)}}
-      }
-    }
-  });
-
-  // 2) Income vs Expenses (monthly grouped bar chart)
-  const monthly={};
-  sorted.forEach(x=>{
-    const mKey=(x.date||today()).slice(0,7);
-    if(!monthly[mKey])monthly[mKey]={inc:0,exp:0};
-    const val=Number(x.value)||0;
-    if(val>=0)monthly[mKey].inc+=val;else monthly[mKey].exp+=Math.abs(val);
-  });
-  const mEntries=Object.entries(monthly).slice(-6);
-  const mLabels=mEntries.length
-    ?mEntries.map(([k])=>new Date(k+'-01T00:00').toLocaleDateString(locale(),{month:'short',year:'2-digit'}))
-    :[new Date().toLocaleDateString(locale(),{month:'short',year:'2-digit'})];
-  const mInc=mEntries.length?mEntries.map(([,v])=>v.inc):[0];
-  const mExp=mEntries.length?mEntries.map(([,v])=>v.exp):[0];
-
-  if(chartInst.cashflow)chartInst.cashflow.destroy();
-  chartInst.cashflow=new Chart($('cashflowChart').getContext('2d'),{
-    type:'bar',
-    data:{
-      labels:mLabels,
-      datasets:[
-        {label:t('income'),data:mInc,backgroundColor:greenColor,borderRadius:{topLeft:5,topRight:5},maxBarThickness:28},
-        {label:t('expenses'),data:mExp,backgroundColor:redColor,borderRadius:{topLeft:5,topRight:5},maxBarThickness:28}
-      ]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{
-        legend:{position:'top',align:'end',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'circle',color:mutColor,font:{family:fontFamily,size:11}}},
-        tooltip:{
-          backgroundColor:'#1f2937',titleColor:'#fff',bodyColor:'#fff',
-          padding:10,cornerRadius:8,
-          callbacks:{label:c=>c.dataset.label+': '+rp(c.parsed.y)}
-        }
-      },
-      scales:{
-        x:{grid:{display:false},ticks:{color:mutColor,font:{family:fontFamily,size:11}}},
-        y:{beginAtZero:true,border:{display:false},grid:{color:lineColor},ticks:{color:mutColor,font:{family:fontFamily,size:11},callback:v=>rpShort(v)}}
-      }
-    }
-  });
-
-  // 3) Dues Paid Progress (donut ring)
-  const dData=totalMembers>0?[paidCount,pendingCount]:[0,1];
-  const dColors=totalMembers>0?[greenColor,'#e5e7eb']:['#e5e7eb','#e5e7eb'];
-  if(chartInst.dues)chartInst.dues.destroy();
-  chartInst.dues=new Chart($('duesChart').getContext('2d'),{
-    type:'doughnut',
-    data:{
-      labels:[t('legendPaid'),t('legendPending')],
-      datasets:[{data:dData,backgroundColor:dColors,borderWidth:0,hoverOffset:4}]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      cutout:'76%',
-      plugins:{
-        legend:{display:false},
-        tooltip:{enabled:totalMembers>0,backgroundColor:'#1f2937',padding:8,cornerRadius:8}
-      }
-    }
-  });
 }
 
 function showMatchErr(msg){$('matchErr').textContent=msg;$('matchErr').hidden=!msg}
