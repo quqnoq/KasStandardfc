@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Standard FC</title>
+<title>Standard FC - Club Treasury</title>
+<meta name="description" content="Official Standard FC treasury: balance, income, expenses and member dues.">
+<link rel="canonical" href="https://standardfc.my.id/">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f2937">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFF3F4;--card:#fff;--ink:#23262b;--mut:#666b73;--line:#e3e4e8;--red:#C4133F;--bar:#1f2937;--on:#fff;--green:#197a4b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -168,6 +172,7 @@ if(!db){openInfo('Log in','The data is not connected yet.');return}$('loginBox')
 $('loginForm').onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailAndPassword($('email').value,$('password').value);$('loginForm').reset();$('loginBox').close()}catch(err){$('loginBox').close();openInfo('Log in','Wrong email or password.')}};
 function checkConnection(){const off=!navigator.onLine;$('offline').hidden=!off;document.querySelector('.top').inert=off;document.querySelector('main').inert=off;if(off)document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
 addEventListener('online',checkConnection);addEventListener('offline',checkConnection);checkConnection();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 draw();
 if(!window.firebase){status('Could not load data.')}else{
 firebase.initializeApp(firebaseConfig);db=firebase.firestore();
