@@ -25,7 +25,7 @@ summary{position:relative;z-index:6}
 .entry button{border:0;text-align:left;background:transparent;color:#23262b}
 @keyframes slide{from{opacity:0;transform:translateY(-8px)}}
 button{transition:transform .1s}button:active,.clickable:active{transform:scale(.96)}
-nav{position:relative}nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:33.333%;background:#C4133F;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
+nav{position:relative}nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,2));background:#C4133F;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
 nav button,nav button[aria-pressed=true]{position:relative;background:transparent}
 #search{flex:0 1 150px;min-width:0;margin-left:auto;padding:4px 10px;font-size:13px;border:0;border-radius:99px}
 .top img{width:32px;height:32px;object-fit:contain}
@@ -89,17 +89,19 @@ section .row,section p{padding:5px 0;font-size:.8rem}
 </style>
 </head>
 <body>
-<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn">Log in</button></span></details></div></div>
+<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn">Log in</button><button type="button" id="duesBtn" hidden>Dues amount</button></span></details></div></div>
 <main>
 <div class="stats"><div><small>Balance</small><b id="balance"></b></div><div><small>Income</small><b id="income" class="in"></b></div><div><small>Expenses</small><b id="expense" class="out"></b></div><div><small>Dues paid</small><b id="paid"></b></div></div>
 <nav>
 <button data-t="history" aria-pressed="true">History</button>
 <button data-t="team" aria-pressed="false">Team</button>
-<button data-t="record" aria-pressed="false">Record</button>
+<button data-t="about" aria-pressed="false">Info</button>
+<button data-t="record" aria-pressed="false" hidden>Record</button>
 </nav>
 <section id="history"></section>
 <div id="chartWrap"><div id="chart" hidden></div></div>
 <section id="team" hidden></section>
+<section id="about" hidden><p>Dues: <b id="duesInfo"></b></p><p>Members: <b id="memberInfo"></b></p><p>Only the treasurer can add or change records.</p></section>
 <section id="record" hidden>
 <form id="f">
 <select id="type" aria-label="Type"><option value="1">Income</option><option value="-1">Expense</option></select>
@@ -112,6 +114,7 @@ section .row,section p{padding:5px 0;font-size:.8rem}
 </main>
 <dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="receipt"><h2>Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p>Treasurer: ________</p><button type="button" id="editBtn" hidden>Edit transaction</button><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="duesBox"><h2>Dues amount</h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" placeholder="Amount (Rp)" aria-label="Dues amount" required><button>Save</button></form><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="loginBox"><h2>Sign in</h2><form id="loginForm"><input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required><input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button>Log in</button></form><form method="dialog"><button>Close</button></form></dialog>
 <div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2>No internet connection</h2><p>Please reconnect to continue.</p></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -119,14 +122,16 @@ section .row,section p{padding:5px 0;font-size:.8rem}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyAUMkND3vzvcyhQ8u3mSqC_mMB5iEV7iYE",authDomain:"kas-standard-fc.firebaseapp.com",projectId:"kas-standard-fc",storageBucket:"kas-standard-fc.firebasestorage.app",messagingSenderId:"1081601609901",appId:"1:1081601609901:web:61a1702c6a270f39e43624"};
-const DUES=20000,MEMBERS=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
-let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false;
+const MEMBERS=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
+let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false,dues=0;
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function row(a,b){const r=el('div','','row');r.append(el('div',a),b);return r}
-const paid=k=>tx.filter(x=>x.member===k).reduce((t,x)=>t+x.value,0)>0;
+const total=k=>tx.filter(x=>x.member===k).reduce((t,x)=>t+x.value,0),paid=k=>total(k)>0;
 const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const formatDate=v=>new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const when=x=>new Date(x.date+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(x.time?' · '+x.time:'');
+const now=()=>new Date().toTimeString().slice(0,5);
 const status=t=>$('status').textContent=t;
 function chart(){
 const days={};let total=0;
@@ -142,20 +147,20 @@ chart();
 const sum=f=>tx.filter(f).reduce((t,x)=>t+x.value,0),balance=sum(()=>true);
 $('balance').textContent=(balance<0?'−':'')+rp(balance);$('income').textContent=rp(sum(x=>x.value>0));$('expense').textContent=rp(sum(x=>x.value<0));
 $('paid').textContent=MEMBERS.filter(paid).length+' / '+MEMBERS.length;
-$('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
-$('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-DUES:DUES,member:k});return row(k,b)}));
-document.querySelector('[data-t=record]').disabled=!admin;$('loginBtn').textContent=admin?'Log out':'Log in';
+$('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.firstChild.append(el('small',when(x)));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
+$('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>!l&&!dues?openDues():save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-total(k):dues,member:k});return row(k,b)}));
+document.querySelector('[data-t=record]').hidden=!admin;document.querySelector('nav').style.setProperty('--n',admin?4:3);$('duesInfo').textContent=dues?rp(dues):'Not set yet';$('memberInfo').textContent=MEMBERS.length;$('loginBtn').textContent=admin?'Log out':'Log in';$('duesBtn').hidden=!admin;
 search();
 }
 async function save(entry,old){
 if(!admin||busy||!ready)return false;busy=true;
 const id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const data=old?{...old,...entry,edited:today()}:{date:today(),no:Math.max(0,...tx.map(x=>x.no))+1,...entry};
+const data=old?{...old,...entry,edited:today()}:{date:today(),time:now(),no:Math.max(0,...tx.map(x=>x.no))+1,...entry};
 delete data.id;
 try{await db.doc('tx/'+id).set(data);status('Saved.');return true}catch(e){status('Could not save. Please try again.');return false}finally{busy=false}
 }
 function receipt(x){selected=x;$('receiptTitle').textContent=x.value>0?'Income receipt':'Expense receipt';
-$('entry').replaceChildren(...[['Number','KAS-'+String(x.no).padStart(4,'0')],['Date',formatDate(x.date)],['Description',x.desc],['Amount',rp(x.value)],...(x.edited?[['Edited',formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
+$('entry').replaceChildren(...[['Number','KAS-'+String(x.no).padStart(4,'0')],['Date',when(x)],['Description',x.desc],['Amount',rp(x.value)],...(x.edited?[['Edited',formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
 const h=$('entry').lastChild;h.style.font='12px monospace';crypto.subtle.digest('SHA-256',new TextEncoder().encode([x.no,x.date,x.desc,x.value].join('|'))).then(b=>h.textContent=Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
 $('editBtn').hidden=!admin;$('receipt').showModal()}
 function search(){const q=$('search').value.toLowerCase();document.querySelectorAll('.row').forEach(r=>r.hidden=!r.firstChild.textContent.toLowerCase().includes(q))}
@@ -163,6 +168,9 @@ function showTab(t){$('chartWrap').hidden=t!=='history';let i=0;for(const b of d
 function cancelEdit(){edit=null;$('f').reset();document.querySelector('#f .go').textContent='Save transaction'}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cancelEdit();showTab(b.dataset.t)});
 $('search').oninput=search;
+function openDues(){$('menu').open=false;$('duesInput').value=dues||'';$('duesBox').showModal()}
+$('duesBtn').onclick=openDues;
+$('duesForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const amount=Math.round($('duesInput').value);$('duesBox').close();try{await db.doc('settings/dues').set({amount});status('Saved.')}catch(err){status('Could not save. Please try again.')}};
 $('editBtn').onclick=()=>{$('receipt').close();edit=selected;$('type').value=edit.value>0?'1':'-1';$('desc').value=edit.desc;$('amount').value=Math.abs(edit.value);document.querySelector('#f .go').textContent='Save changes';showTab('record')};
 $('f').onsubmit=async e=>{e.preventDefault();if(await save({desc:$('desc').value,value:$('type').value*Math.round($('amount').value)},edit)){cancelEdit();showTab('history')}};
 function openInfo(j,t){$('menu').open=false;$('infoTitle').textContent=j;$('infoText').textContent=t;$('info').showModal()}
@@ -177,6 +185,7 @@ draw();
 if(!window.firebase){status('Could not load data.')}else{
 firebase.initializeApp(firebaseConfig);db=firebase.firestore();
 db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status('Could not load data.'));
+db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},()=>status('Could not load data.'));
 firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}
 if(!admin){cancelEdit();showTab('history')}draw()})}
 </script>
