@@ -12,12 +12,12 @@
 <meta name="theme-color" content="#1f2937">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFF3F4;--card:#fff;--ink:#23262b;--mut:#666b73;--line:#e3e4e8;--red:#C4133F;--bar:#1f2937;--on:#fff;--green:#197a4b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#FFF3F4;--card:#fff;--ink:#23262b;--mut:#666b73;--line:#e3e4e8;--red:#C4133F;--bar:#1f2937;--on:#fff;--green:#197a4b;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}}
 :root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 'Source Sans 3',system-ui,sans-serif}
-.top{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:4px solid #D4AF63;color:var(--on);padding:6px 12px}
+.top{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:4px solid #D4AF63;color:var(--on);padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
 .top div{max-width:720px;margin:auto;display:flex;gap:8px;align-items:center}
 h1{font-size:1rem;margin:0;white-space:nowrap}
 .top img{width:32px;height:32px;object-fit:contain}
@@ -35,22 +35,25 @@ summary i{display:block;width:22px;height:2px;background:#fff;transition:transfo
 button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px}
 button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
 button,summary,.clickable{-webkit-tap-highlight-color:transparent}
-main{max-width:720px;width:100%;flex:1;margin:auto;padding:10px}
+main{max-width:720px;width:100%;flex:1;margin:0 auto;padding:12px 10px 24px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
-.stats div{background:var(--card);padding:6px 10px}
-.stats small{display:block;color:var(--mut);font-size:.72rem}
-.stats b{display:block;font-size:1rem}
+.stats div{background:var(--card);padding:8px 12px}
+.stats small{display:block;color:var(--mut);font-size:.74rem}
+.stats b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.content-col{min-width:0}
 nav{position:relative;display:flex;margin:10px 0 0;border-bottom:2px solid var(--red)}
 nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:#C4133F;border-radius:6px 6px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
-nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:6px 6px 0 0;padding:5px 8px;font-size:.82rem;transition:color .25s;-webkit-tap-highlight-color:transparent}
+nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:6px 6px 0 0;padding:7px 8px;font-size:.84rem;transition:color .25s;-webkit-tap-highlight-color:transparent}
 nav button:active{transform:none}
 [aria-pressed=true],.go{background:#C4133F;color:var(--on);border-color:#C4133F}
-section{background:var(--card);border:1px solid var(--line);border-top:0;padding:0 10px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:.8rem;border-bottom:1px solid var(--line)}
+section{background:var(--card);border:1px solid var(--line);border-top:0;padding:4px 12px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:.84rem;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
 .row-actions{display:flex;align-items:center;gap:8px}
 .del-m{border:0;background:none;color:var(--mut);padding:2px 6px;font-size:1rem;line-height:1}
 small{display:block;color:var(--mut)}
-section p{margin:0;padding:5px 0;font-size:.8rem;border-bottom:1px solid var(--line)}
+section p{margin:0;padding:6px 0;font-size:.84rem;border-bottom:1px solid var(--line)}
+section p:last-child{border-bottom:0}
 .st,.st:disabled{border:0;background:none;padding:0;opacity:1;color:var(--mut);font-weight:600}.st.in{color:var(--green)}
 .in{color:var(--green);font-weight:600}.out{color:var(--red);font-weight:600}
 form{display:grid;gap:8px;padding:12px 0}
@@ -59,11 +62,21 @@ form{display:grid;gap:8px;padding:12px 0}
 #memberNameInput{width:100%;resize:vertical}
 [hidden]{display:none!important}
 .clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
-#status{font-size:.75rem}
-#chart{background:var(--card);border:1px solid var(--line);padding:6px 10px;margin-top:8px}
-#chart svg{display:block;width:100%;max-height:70px}
-#chart div{display:flex;justify-content:space-between}
-#chart small{font-size:.7rem}
+.status-line{margin:8px 0 0}
+#status{font-size:.78rem}
+#chartWrap{margin-top:10px}
+#chart{background:var(--card);border:1px solid var(--line);border-top:3px solid #D4AF63;padding:12px 14px;display:grid;gap:12px}
+.chart-title{font-weight:700;font-size:.88rem;color:var(--ink);margin:0}
+.bar-row{display:grid;gap:4px}
+.bar-head{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut)}
+.bar-head b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar-track{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;border-radius:99px;transition:width .35s ease}
+.bar-fill.in-bg{background:var(--green)}
+.bar-fill.out-bg{background:var(--red)}
+.trend-box{border-top:1px solid var(--line);padding-top:10px}
+.trend-box svg{display:block;width:100%;height:110px;margin-top:4px}
+.trend-dates{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut)}
 #balance,#paid{color:var(--ink)}
 .match-box{border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:4px}
 .match-btn{display:block;width:100%;margin:8px 0;text-align:left}
@@ -79,7 +92,7 @@ form{display:grid;gap:8px;padding:12px 0}
 .match-team{flex:1;text-align:center;font-weight:700}
 .match-team img{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
 .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-dialog{width:min(340px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
+dialog{width:min(360px,92vw);background:#fff;color:#23262b;border:1px solid #ccc;border-top:5px solid #C4133F;border-radius:4px;padding:18px}
 dialog::backdrop{background:#0008}
 dialog h2{font-size:1.1rem;margin:0;text-align:center}
 dialog p{text-align:center;margin:2px 0 10px}
@@ -95,12 +108,38 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 #loginBox input{border:0;border-radius:8px;background:#f1f1e8;color:#23262b;padding:12px;box-shadow:inset 3px 3px 6px #cbcbbf,inset -3px -3px 6px #fff}
 #loginBox button{background:#1f2937;color:#fff;border:0;border-radius:99px;font-weight:700;width:70%;justify-self:center;margin:6px auto 0;display:block;padding:11px}
 #loginBox form[method=dialog] button{background:none;color:#666b73;font-weight:400}
+
+@media(min-width:720px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stats div{padding:12px 16px}
+  .stats b{font-size:1.25rem}
+  #search{flex:0 1 260px;padding:6px 14px}
+}
+@media(min-width:900px){
+  .top{padding:10px 24px}
+  .top div{max-width:1120px;position:relative}
+  h1{font-size:1.2rem}
+  .top img{width:38px;height:38px}
+  #menu .entry{left:auto;right:0;top:calc(100% + 14px);width:240px;height:auto;border-radius:8px;overflow:hidden;border:1px solid #0002}
+  #menu .entry button{text-align:left;padding:12px 16px}
+  main{max-width:1120px;padding:20px 24px 36px;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"stats stats" "content side" "status status";gap:16px;align-items:start}
+  .stats{grid-area:stats;border-radius:4px;overflow:hidden}
+  .content-col{grid-area:content}
+  nav{margin-top:0}
+  nav button,nav button[aria-pressed=true]{padding:10px 14px;font-size:.9rem}
+  section{padding:8px 16px 12px}
+  .row{padding:9px 0;font-size:.9rem}
+  #chartWrap{grid-area:side;margin-top:0;display:block!important;position:sticky;top:78px}
+  #chart{border-radius:4px;padding:16px}
+  .status-line{grid-area:status;margin:0}
+}
 </style>
 </head>
 <body>
 <div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1 translate="no" class="notranslate">Standard FC</h1><input id="search" type="search" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn"></button><button type="button" id="duesBtn" hidden></button><button type="button" id="addMatchBtn" hidden></button><button type="button" id="langBtn"></button></span></details></div></div>
 <main>
 <div class="stats"><div><small id="lblBalance"></small><b id="balance"></b></div><div><small id="lblIncome"></small><b id="income" class="in"></b></div><div><small id="lblExpense"></small><b id="expense" class="out"></b></div><div><small id="lblPaid"></small><b id="paid"></b></div></div>
+<div class="content-col">
 <nav>
 <button data-t="history" aria-pressed="true"></button>
 <button data-t="team" aria-pressed="false"></button>
@@ -108,7 +147,6 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 <button data-t="record" aria-pressed="false" hidden></button>
 </nav>
 <section id="history"></section>
-<div id="chartWrap"><div id="chart" hidden></div></div>
 <section id="team" hidden></section>
 <section id="about" hidden><div id="matchBox" class="match-box"></div><p><span id="lblDuesInfo"></span> <b id="duesInfo"></b></p><p><span id="lblMemberInfo"></span> <b id="memberInfo"></b></p><p id="lblOnlyTreasurer"></p></section>
 <section id="record" hidden>
@@ -126,7 +164,9 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 <small id="lblAddMemberHint"></small>
 </form>
 </section>
-<p><small id="status" role="status"></small></p>
+</div>
+<div id="chartWrap"><div id="chart"></div></div>
+<p class="status-line"><small id="status" role="status"></small></p>
 </main>
 <dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button id="infoCloseBtn"></button></form></dialog>
 <dialog id="receipt">
@@ -188,7 +228,8 @@ const I18N={
     noMembers:'No members yet.',memberAdded:'Members added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
     paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
-    trend:'Balance trend',close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',
+    cashflow:'Cash flow',trend:'Balance trend',noChartData:'No transactions yet to display charts.',
+    close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',
     share:'Share',shareImg:'Share poster',shareReceipt:'Share receipt',shareReceiptImg:'Share receipt image',copied:'Copied to clipboard.',shareFailed:'Could not share.',
     signIn:'Sign in',emailPh:'Email',passPh:'Password',wrongCreds:'Wrong email or password.',notAdmin:'This account is not an admin.',notConnected:'The data is not connected yet.',
     inReceipt:'Income receipt',outReceipt:'Expense receipt',editTx:'Edit transaction',treasurer:'Treasurer: ________',
@@ -211,7 +252,8 @@ const I18N={
     noMembers:'Belum ada anggota.',memberAdded:'Anggota ditambahkan: ',memberDeleted:'Anggota dihapus.',deleteMemberConfirm:'Hapus anggota ini?',
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
     paid:'Lunas ✓',markPaid:'Tandai lunas',unpaid:'Belum bayar',duesCancelled:'Batal iuran ',duesPrefix:'Iuran ',
-    trend:'Tren saldo',close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',
+    cashflow:'Arus kas',trend:'Tren saldo',noChartData:'Belum ada transaksi untuk ditampilkan di grafik.',
+    close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',
     share:'Bagikan',shareImg:'Bagikan poster',shareReceipt:'Bagikan struk',shareReceiptImg:'Bagikan gambar struk',copied:'Tersalin ke clipboard.',shareFailed:'Gagal membagikan.',
     signIn:'Masuk',emailPh:'Email',passPh:'Kata sandi',wrongCreds:'Email atau kata sandi salah.',notAdmin:'Akun ini bukan admin.',notConnected:'Data belum terhubung.',
     inReceipt:'Kuitansi pemasukan',outReceipt:'Kuitansi pengeluaran',editTx:'Edit transaksi',treasurer:'Bendahara: ________',
@@ -360,13 +402,46 @@ $('langBtn').onclick=()=>{
 };
 
 function chart(){
+  const box=$('chart');
+  const inc=tx.filter(x=>(Number(x.value)||0)>0).reduce((s,x)=>s+(Number(x.value)||0),0);
+  const exp=tx.filter(x=>(Number(x.value)||0)<0).reduce((s,x)=>s+Math.abs(Number(x.value)||0),0);
+  if(!tx.length){
+    box.innerHTML='<p class="chart-title">'+t('cashflow')+'</p><small>'+t('noChartData')+'</small>';
+    return;
+  }
+  const maxBar=Math.max(inc,exp,1);
+  const incPct=Math.round((inc/maxBar)*100);
+  const expPct=Math.round((exp/maxBar)*100);
+
   const days={};let sumVal=0;
-  [...tx].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(x=>{if(x.date)days[x.date]=sumVal+=(Number(x.value)||0)});
-  const d=Object.entries(days).slice(-8);$('chart').hidden=d.length<2;if(d.length<2)return;
-  const v=d.map(x=>x[1]),min=Math.min(0,...v),span=Math.max(...v)-min||1;
-  const pts=v.map((n,i)=>(4+i*292/(v.length-1)).toFixed(1)+','+(54-(n-min)/span*48).toFixed(1)).join(' ');
+  [...tx].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(x=>{
+    if(x.date)days[x.date]=sumVal+=(Number(x.value)||0);
+  });
+  const d=Object.entries(days).slice(-10);
   const short=dt=>formatDate(dt).replace(/ \d{4}$/,'');
-  $('chart').innerHTML='<small>'+t('trend')+'</small><svg viewBox="0 0 300 60" role="img" aria-label="'+t('trend')+'"><polyline points="'+pts+'" fill="none" stroke="#D4AF63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><small>'+short(d[0][0])+'</small><small>'+short(d[d.length-1][0])+'</small></div>';
+  let trendHtml='';
+  if(d.length>=1){
+    const v=d.map(x=>x[1]),min=Math.min(0,...v),span=Math.max(...v)-min||1;
+    const coords=d.map((item,i)=>({
+      x:d.length===1?150:12+i*276/(d.length-1),
+      y:86-(item[1]-min)/span*66
+    }));
+    const linePts=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+    const areaPts=coords.length>1
+      ?coords[0].x.toFixed(1)+',92 '+linePts+' '+coords[coords.length-1].x.toFixed(1)+',92'
+      :'';
+    const dots=coords.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#D4AF63"/>').join('');
+    trendHtml='<div class="trend-box"><small>'+t('trend')+'</small><svg viewBox="0 0 300 100" role="img" aria-label="'+t('trend')+'">'
+      +'<line x1="8" y1="92" x2="292" y2="92" stroke="var(--line)" stroke-width="1"/>'
+      +(areaPts?'<polygon points="'+areaPts+'" fill="#D4AF63" opacity="0.16"/>':'')
+      +(coords.length>1?'<polyline points="'+linePts+'" fill="none" stroke="#D4AF63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>':'')
+      +dots+'</svg><div class="trend-dates"><span>'+short(d[0][0])+'</span>'+(d.length>1?'<span>'+short(d[d.length-1][0])+'</span>':'')+'</div></div>';
+  }
+
+  box.innerHTML='<p class="chart-title">'+t('cashflow')+'</p>'
+    +'<div class="bar-row"><div class="bar-head"><span>'+t('income')+'</span><b>'+rp(inc)+'</b></div><div class="bar-track"><div class="bar-fill in-bg" style="width:'+incPct+'%"></div></div></div>'
+    +'<div class="bar-row"><div class="bar-head"><span>'+t('expenses')+'</span><b>'+rp(exp)+'</b></div><div class="bar-track"><div class="bar-fill out-bg" style="width:'+expPct+'%"></div></div></div>'
+    +trendHtml;
 }
 
 function showMatchErr(msg){$('matchErr').textContent=msg;$('matchErr').hidden=!msg}
