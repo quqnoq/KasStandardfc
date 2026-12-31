@@ -82,67 +82,168 @@ dialog button{width:100%;background:#C4133F;color:#fff}
 </style>
 </head>
 <body>
-<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" placeholder="Search transactions or members" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn">Log in</button><button type="button" id="duesBtn" hidden>Dues amount</button><button type="button" id="addMatchBtn" hidden>Create match</button></span></details></div></div>
+<div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1>Standard FC</h1><input id="search" type="search" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn"></button><button type="button" id="duesBtn" hidden></button><button type="button" id="addMatchBtn" hidden></button><button type="button" id="langBtn"></button></span></details></div></div>
 <main>
-<div class="stats"><div><small>Balance</small><b id="balance"></b></div><div><small>Income</small><b id="income" class="in"></b></div><div><small>Expenses</small><b id="expense" class="out"></b></div><div><small>Dues paid</small><b id="paid"></b></div></div>
+<div class="stats"><div><small id="lblBalance"></small><b id="balance"></b></div><div><small id="lblIncome"></small><b id="income" class="in"></b></div><div><small id="lblExpense"></small><b id="expense" class="out"></b></div><div><small id="lblPaid"></small><b id="paid"></b></div></div>
 <nav>
-<button data-t="history" aria-pressed="true">History</button>
-<button data-t="team" aria-pressed="false">Team</button>
-<button data-t="about" aria-pressed="false">Info</button>
-<button data-t="record" aria-pressed="false" hidden>Record</button>
+<button data-t="history" aria-pressed="true"></button>
+<button data-t="team" aria-pressed="false"></button>
+<button data-t="about" aria-pressed="false"></button>
+<button data-t="record" aria-pressed="false" hidden></button>
 </nav>
 <section id="history"></section>
 <div id="chartWrap"><div id="chart" hidden></div></div>
 <section id="team" hidden></section>
-<section id="about" hidden><div id="matchBox" class="match-box"></div><p>Dues: <b id="duesInfo"></b></p><p>Members: <b id="memberInfo"></b></p><p>Only the treasurer can add or change records.</p></section>
+<section id="about" hidden><div id="matchBox" class="match-box"></div><p><span id="lblDuesInfo"></span> <b id="duesInfo"></b></p><p><span id="lblMemberInfo"></span> <b id="memberInfo"></b></p><p id="lblOnlyTreasurer"></p></section>
 <section id="record" hidden>
 <form id="f">
-<select id="type" aria-label="Type"><option value="1">Income</option><option value="-1">Expense</option></select>
-<input id="desc" placeholder="Description" aria-label="Description" required>
-<input id="amount" type="number" min="1" inputmode="numeric" placeholder="Amount (Rp)" aria-label="Amount" required>
-<button class="go">Save transaction</button>
+<select id="type" aria-label="Type"><option value="1" id="optIn"></option><option value="-1" id="optOut"></option></select>
+<input id="desc" required>
+<input id="amount" type="number" min="1" inputmode="numeric" required>
+<button class="go" id="saveTxBtn"></button>
 </form>
 </section>
-<p><small id="status" role="status">Loading data…</small></p>
+<p><small id="status" role="status"></small></p>
 </main>
-<dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button>Close</button></form></dialog>
-<dialog id="receipt"><h2>Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p>Treasurer: ________</p><button type="button" id="editBtn" hidden>Edit transaction</button><form method="dialog"><button>Close</button></form></dialog>
-<dialog id="duesBox"><h2>Dues amount</h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" placeholder="Amount (Rp)" aria-label="Dues amount" required><button>Save</button></form><form method="dialog"><button>Close</button></form></dialog>
-<dialog id="loginBox"><h2>Sign in</h2><form id="loginForm"><input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required><input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button>Log in</button></form><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button id="infoCloseBtn"></button></form></dialog>
+<dialog id="receipt"><h2>Standard FC</h2><p id="receiptTitle"></p><dl id="entry"></dl><p id="lblTreasurer"></p><button type="button" id="editBtn" hidden></button><form method="dialog"><button id="receiptCloseBtn"></button></form></dialog>
+<dialog id="duesBox"><h2 id="lblDuesTitle"></h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" required><button id="duesSaveBtn"></button></form><form method="dialog"><button id="duesCloseBtn"></button></form></dialog>
+<dialog id="loginBox"><h2 id="lblSignIn"></h2><form id="loginForm"><input id="email" type="email" autocomplete="username" required><input id="password" type="password" autocomplete="current-password" required><button id="loginSubmitBtn"></button></form><form method="dialog"><button id="loginCloseBtn"></button></form></dialog>
 <dialog id="matchDlg">
-  <h2>Match</h2>
+  <h2 id="lblMatchTitle"></h2>
   <p id="matchErr" hidden style="color:#C4133F;font-size:.85rem;margin:4px 0 0"></p>
   <form id="matchForm">
-    <label>Opponent name<input name="lawan" type="text" required></label>
-    <label>Date<input name="tanggal" type="date" required></label>
-    <label>Kick-off<input name="jam" type="time" required></label>
-    <label>Venue<input name="lapangan" type="text" required></label>
-    <label>Jersey color<input name="jersey" type="text" required></label>
-    <label>Dues (Rp)<input name="iuran" type="number" min="0" inputmode="numeric" required></label>
-    <label>Opponent logo<input name="logo" type="file" accept="image/*"></label>
-    <button type="submit" id="matchSaveBtn">Save</button>
+    <label><span id="lblLawan"></span><input name="lawan" type="text" required></label>
+    <label><span id="lblTanggal"></span><input name="tanggal" type="date" required></label>
+    <label><span id="lblJam"></span><input name="jam" type="time" required></label>
+    <label><span id="lblLapangan"></span><input name="lapangan" type="text" required></label>
+    <label><span id="lblJersey"></span><input name="jersey" type="text" required></label>
+    <label><span id="lblIuran"></span><input name="iuran" type="number" min="0" inputmode="numeric" required></label>
+    <label><span id="lblLogo"></span><input name="logo" type="file" accept="image/*"></label>
+    <button type="submit" id="matchSaveBtn"></button>
   </form>
-  <form method="dialog"><button type="submit">Cancel</button></form>
+  <form method="dialog"><button type="submit" id="matchCancelBtn"></button></form>
 </dialog>
-<div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2>No internet connection</h2><p>Please reconnect to continue.</p></div>
+<div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2 id="lblOfflineTitle"></h2><p id="lblOfflineText"></p></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyAUMkND3vzvcyhQ8u3mSqC_mMB5iEV7iYE",authDomain:"kas-standard-fc.firebaseapp.com",projectId:"kas-standard-fc",storageBucket:"kas-standard-fc.firebasestorage.app",messagingSenderId:"1081601609901",appId:"1:1081601609901:web:61a1702c6a270f39e43624"};
 const MEMBERS=['P-9CDB7E','P-B906EB','P-B995B3','P-8DDB16','P-4A71C2','P-E03F9D'];
+
+const I18N={
+  en:{
+    search:'Search transactions or members',balance:'Balance',income:'Income',expenses:'Expenses',duesPaid:'Dues paid',
+    tabHistory:'History',tabTeam:'Team',tabAbout:'Info',tabRecord:'Record',
+    login:'Log in',logout:'Log out',duesAmount:'Dues amount',createMatch:'Create match',langToggle:'Language: EN → ID',
+    duesLabel:'Dues:',membersLabel:'Members:',notSet:'Not set yet',onlyTreasurer:'Only the treasurer can add or change records.',
+    incomeOpt:'Income',expenseOpt:'Expense',descPh:'Description',amountPh:'Amount (Rp)',saveTx:'Save transaction',saveChanges:'Save changes',
+    loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
+    paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
+    trend:'Balance trend',close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',
+    signIn:'Sign in',emailPh:'Email',passPh:'Password',wrongCreds:'Wrong email or password.',notAdmin:'This account is not an admin.',notConnected:'The data is not connected yet.',
+    inReceipt:'Income receipt',outReceipt:'Expense receipt',editTx:'Edit transaction',treasurer:'Treasurer: ________',
+    number:'Number',date:'Date',description:'Description',amount:'Amount',edited:'Edited',
+    matchSchedule:'Match schedule',noMatches:'No matches scheduled.',matchesFailed:'Could not load schedule.',matchTitle:'Match',
+    opponent:'Opponent name',kickOff:'Kick-off',venue:'Venue',jersey:'Jersey color',duesRp:'Dues (Rp)',opponentLogo:'Opponent logo',
+    invalidMatch:'Please fill in valid match details.',matchSaveErr:'Could not save. Check connection, logo image, and Firestore Rules.',
+    deleteConfirm:'Delete this match?',deleteFailedTitle:'Could not delete',deleteFailedText:'Check your connection and Firestore Rules.',
+    offlineTitle:'No internet connection',offlineText:'Please reconnect to continue.'
+  },
+  id:{
+    search:'Cari transaksi atau anggota',balance:'Saldo',income:'Pemasukan',expenses:'Pengeluaran',duesPaid:'Sudah iuran',
+    tabHistory:'Riwayat',tabTeam:'Tim',tabAbout:'Info',tabRecord:'Catat',
+    login:'Masuk',logout:'Keluar',duesAmount:'Nominal iuran',createMatch:'Buat pertandingan',langToggle:'Bahasa: ID → EN',
+    duesLabel:'Iuran:',membersLabel:'Anggota:',notSet:'Belum diatur',onlyTreasurer:'Hanya bendahara yang dapat menambah atau mengubah data.',
+    incomeOpt:'Pemasukan',expenseOpt:'Pengeluaran',descPh:'Keterangan',amountPh:'Jumlah (Rp)',saveTx:'Simpan transaksi',saveChanges:'Simpan perubahan',
+    loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
+    paid:'Lunas ✓',markPaid:'Tandai lunas',unpaid:'Belum bayar',duesCancelled:'Batal iuran ',duesPrefix:'Iuran ',
+    trend:'Tren saldo',close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',
+    signIn:'Masuk',emailPh:'Email',passPh:'Kata sandi',wrongCreds:'Email atau kata sandi salah.',notAdmin:'Akun ini bukan admin.',notConnected:'Data belum terhubung.',
+    inReceipt:'Kuitansi pemasukan',outReceipt:'Kuitansi pengeluaran',editTx:'Edit transaksi',treasurer:'Bendahara: ________',
+    number:'Nomor',date:'Tanggal',description:'Keterangan',amount:'Jumlah',edited:'Diedit',
+    matchSchedule:'Jadwal pertandingan',noMatches:'Belum ada jadwal.',matchesFailed:'Jadwal gagal dimuat.',matchTitle:'Pertandingan',
+    opponent:'Nama lawan',kickOff:'Kick-off',venue:'Lapangan',jersey:'Warna jersey',duesRp:'Iuran (Rp)',opponentLogo:'Logo lawan',
+    invalidMatch:'Mohon isi detail pertandingan dengan benar.',matchSaveErr:'Gagal menyimpan. Cek koneksi, gambar logo, dan Firestore Rules.',
+    deleteConfirm:'Hapus pertandingan ini?',deleteFailedTitle:'Gagal menghapus',deleteFailedText:'Cek koneksi dan Firestore Rules.',
+    offlineTitle:'Tidak ada koneksi internet',offlineText:'Silakan sambungkan kembali untuk melanjutkan.'
+  }
+};
+
+let lang=localStorage.getItem('sfc_lang')==='id'?'id':'en';
+const t=k=>I18N[lang][k]||I18N.en[k]||k;
+const locale=()=>lang==='id'?'id-ID':'en-GB';
+
 let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false,dues=0;
 let matches=[],openMatchId=null,editMatchId=null,logoData='',matchesFailed=false,matchSaving=false;
 
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function row(a,b){const r=el('div','','row');r.append(el('div',a),b);return r}
-const total=k=>tx.filter(x=>x.member===k).reduce((t,x)=>t+(Number(x.value)||0),0),paid=k=>total(k)>0;
-const today=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const formatDate=v=>new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const when=x=>(x.date?new Date(x.date+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'-')+(x.time?' · '+x.time:'');
+const total=k=>tx.filter(x=>x.member===k).reduce((s,x)=>s+(Number(x.value)||0),0),paid=k=>total(k)>0;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const formatDate=v=>new Date(v+'T00:00').toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'});
+const when=x=>(x.date?new Date(x.date+'T00:00').toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'-')+(x.time?' · '+x.time:'');
 const now=()=>new Date().toTimeString().slice(0,5);
-const status=t=>$('status').textContent=t;
+const status=txt=>$('status').textContent=txt;
+
+function applyStaticLang(){
+  document.documentElement.lang=lang;
+  $('search').placeholder=t('search');
+  $('lblBalance').textContent=t('balance');
+  $('lblIncome').textContent=t('income');
+  $('lblExpense').textContent=t('expenses');
+  $('lblPaid').textContent=t('duesPaid');
+  document.querySelector('[data-t=history]').textContent=t('tabHistory');
+  document.querySelector('[data-t=team]').textContent=t('tabTeam');
+  document.querySelector('[data-t=about]').textContent=t('tabAbout');
+  document.querySelector('[data-t=record]').textContent=t('tabRecord');
+  $('duesBtn').textContent=t('duesAmount');
+  $('addMatchBtn').textContent=t('createMatch');
+  $('langBtn').textContent=t('langToggle');
+  $('lblDuesInfo').textContent=t('duesLabel');
+  $('lblMemberInfo').textContent=t('membersLabel');
+  $('lblOnlyTreasurer').textContent=t('onlyTreasurer');
+  $('optIn').textContent=t('incomeOpt');
+  $('optOut').textContent=t('expenseOpt');
+  $('desc').placeholder=t('descPh');
+  $('amount').placeholder=t('amountPh');
+  $('saveTxBtn').textContent=edit?t('saveChanges'):t('saveTx');
+  $('infoCloseBtn').textContent=t('close');
+  $('receiptCloseBtn').textContent=t('close');
+  $('editBtn').textContent=t('editTx');
+  $('lblTreasurer').textContent=t('treasurer');
+  $('lblDuesTitle').textContent=t('duesAmount');
+  $('duesInput').placeholder=t('amountPh');
+  $('duesSaveBtn').textContent=t('save');
+  $('duesCloseBtn').textContent=t('close');
+  $('lblSignIn').textContent=t('signIn');
+  $('email').placeholder=t('emailPh');
+  $('password').placeholder=t('passPh');
+  $('loginSubmitBtn').textContent=t('login');
+  $('loginCloseBtn').textContent=t('close');
+  $('lblMatchTitle').textContent=t('matchTitle');
+  $('lblLawan').textContent=t('opponent');
+  $('lblTanggal').textContent=t('date');
+  $('lblJam').textContent=t('kickOff');
+  $('lblLapangan').textContent=t('venue');
+  $('lblJersey').textContent=t('jersey');
+  $('lblIuran').textContent=t('duesRp');
+  $('lblLogo').textContent=t('opponentLogo');
+  $('matchSaveBtn').textContent=matchSaving?t('saving'):t('save');
+  $('matchCancelBtn').textContent=t('cancel');
+  $('lblOfflineTitle').textContent=t('offlineTitle');
+  $('lblOfflineText').textContent=t('offlineText');
+}
+
+$('langBtn').onclick=()=>{
+  lang=lang==='en'?'id':'en';
+  localStorage.setItem('sfc_lang',lang);
+  $('menu').open=false;
+  applyStaticLang();
+  draw();
+};
 
 function chart(){
   const days={};let sumVal=0;
@@ -150,8 +251,8 @@ function chart(){
   const d=Object.entries(days).slice(-8);$('chart').hidden=d.length<2;if(d.length<2)return;
   const v=d.map(x=>x[1]),min=Math.min(0,...v),span=Math.max(...v)-min||1;
   const pts=v.map((n,i)=>(4+i*292/(v.length-1)).toFixed(1)+','+(54-(n-min)/span*48).toFixed(1)).join(' ');
-  const short=t=>formatDate(t).replace(/ \d{4}$/,'');
-  $('chart').innerHTML='<small>Balance trend</small><svg viewBox="0 0 300 60" role="img" aria-label="Balance trend"><polyline points="'+pts+'" fill="none" stroke="#D4AF63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><small>'+short(d[0][0])+'</small><small>'+short(d[d.length-1][0])+'</small></div>';
+  const short=dt=>formatDate(dt).replace(/ \d{4}$/,'');
+  $('chart').innerHTML='<small>'+t('trend')+'</small><svg viewBox="0 0 300 60" role="img" aria-label="'+t('trend')+'"><polyline points="'+pts+'" fill="none" stroke="#D4AF63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><small>'+short(d[0][0])+'</small><small>'+short(d[d.length-1][0])+'</small></div>';
 }
 
 function showMatchErr(msg){$('matchErr').textContent=msg;$('matchErr').hidden=!msg}
@@ -190,35 +291,35 @@ function renderMatches(){
   const m=matches.find(x=>x.id===openMatchId);
   if(!m){
     openMatchId=null;
-    const title=el('p','Match schedule');title.style.fontWeight='700';
+    const title=el('p',t('matchSchedule'));title.style.fontWeight='700';
     box.replaceChildren(
       title,
       ...(matches.length
         ?matches.map(x=>matchButton('Standard FC vs '+(x.lawan||'TBD')+' ›',()=>{openMatchId=x.id;renderMatches()}))
-        :[el('p',matchesFailed?'Could not load schedule.':'No matches scheduled.')])
+        :[el('p',matchesFailed?t('matchesFailed'):t('noMatches'))])
     );
     return;
   }
   const vs=el('div','','match-vs');
   vs.append(matchTeam('Standard FC','logo.png'),el('b','VS'),matchTeam(m.lawan||'TBD',m.logo));
   const info=[
-    ['Date',m.tanggal?formatDate(m.tanggal):'-'],
-    ['Kick-off',(m.jam||'-')+(m.jam?' WIB':'')],
-    ['Venue',m.lapangan||'-'],
-    ['Jersey',m.jersey||'-'],
-    ['Dues',rp(Number(m.iuran)||0)]
+    [t('date'),m.tanggal?formatDate(m.tanggal):'-'],
+    [t('kickOff'),(m.jam||'-')+(m.jam?' WIB':'')],
+    [t('venue'),m.lapangan||'-'],
+    [t('jersey'),m.jersey||'-'],
+    [t('duesRp'),rp(Number(m.iuran)||0)]
   ];
   const list=document.createElement('dl');
   info.forEach(([k,v])=>list.append(el('dt',k),el('dd',v)));
-  box.replaceChildren(matchButton('‹ Back',()=>{openMatchId=null;renderMatches()}),vs,list);
+  box.replaceChildren(matchButton(t('back'),()=>{openMatchId=null;renderMatches()}),vs,list);
   if(admin){
     box.append(
-      matchButton('Edit',()=>openMatchForm(m)),
-      matchButton('Delete',async()=>{
-        if(matchSaving||!confirm('Delete this match?'))return;
+      matchButton(t('edit'),()=>openMatchForm(m)),
+      matchButton(t('del'),async()=>{
+        if(matchSaving||!confirm(t('deleteConfirm')))return;
         matchSaving=true;
         try{await db.doc('matches/'+m.id).delete();openMatchId=null;renderMatches()}
-        catch(err){openInfo('Could not delete','Check your connection and Firestore Rules.')}
+        catch(err){openInfo(t('deleteFailedTitle'),t('deleteFailedText'))}
         finally{matchSaving=false}
       })
     );
@@ -232,10 +333,10 @@ $('matchForm').onsubmit=async e=>{
   ['lawan','tanggal','jam','lapangan','jersey'].forEach(k=>data[k]=form.elements[k].value.trim());
   const duesNum=Math.round(Number(form.elements.iuran.value));
   if(!data.lawan||!data.tanggal||!Number.isFinite(duesNum)||duesNum<0){
-    showMatchErr('Please fill in valid match details.');return;
+    showMatchErr(t('invalidMatch'));return;
   }
   data.iuran=String(duesNum);
-  matchSaving=true;$('matchSaveBtn').disabled=true;$('matchSaveBtn').textContent='Saving…';showMatchErr('');
+  matchSaving=true;$('matchSaveBtn').disabled=true;$('matchSaveBtn').textContent=t('saving');showMatchErr('');
   try{
     const file=form.elements.logo.files[0];
     data.logo=file?await shrinkLogo(file):logoData;
@@ -243,26 +344,26 @@ $('matchForm').onsubmit=async e=>{
     await (editMatchId?col.doc(editMatchId):col.doc()).set(data);
     $('matchDlg').close();
   }catch(err){
-    showMatchErr('Could not save. Check connection, logo image, and Firestore Rules.');
+    showMatchErr(t('matchSaveErr'));
   }finally{
-    matchSaving=false;$('matchSaveBtn').disabled=false;$('matchSaveBtn').textContent='Save';
+    matchSaving=false;$('matchSaveBtn').disabled=false;$('matchSaveBtn').textContent=t('save');
   }
 };
 
 function draw(){
   chart();
-  const sum=f=>tx.filter(f).reduce((t,x)=>t+(Number(x.value)||0),0),balance=sum(()=>true);
+  const sum=f=>tx.filter(f).reduce((s,x)=>s+(Number(x.value)||0),0),balance=sum(()=>true);
   $('balance').textContent=(balance<0?'−':'')+rp(balance);
   $('income').textContent=rp(sum(x=>(Number(x.value)||0)>0));
   $('expense').textContent=rp(sum(x=>(Number(x.value)||0)<0));
   $('paid').textContent=MEMBERS.filter(paid).length+' / '+MEMBERS.length;
-  $('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.no||0)-(a.no||0)).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.firstChild.append(el('small',when(x)));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?'No transactions yet.':'Loading…')]));
-  $('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?'Paid ✓':admin?'Mark as paid':'Unpaid',l?'st in':'st');b.disabled=!admin;b.onclick=()=>!l&&!dues?openDues():save({desc:(l?'Dues cancelled ':'Dues ')+k,value:l?-total(k):dues,member:k});return row(k,b)}));
+  $('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.no||0)-(a.no||0)).map(x=>{const r=row(x.desc,el('span',signed(x.value),x.value>0?'in':'out'));r.firstChild.append(el('small',when(x)));r.classList.add('clickable');r.tabIndex=0;r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r}):[el('p',ready?t('noTx'):t('loading'))]));
+  $('team').replaceChildren(...MEMBERS.map(k=>{const l=paid(k),b=el('button',l?t('paid'):admin?t('markPaid'):t('unpaid'),l?'st in':'st');b.disabled=!admin;b.onclick=()=>!l&&!dues?openDues():save({desc:(l?t('duesCancelled'):t('duesPrefix'))+k,value:l?-total(k):dues,member:k});return row(k,b)}));
   document.querySelector('[data-t=record]').hidden=!admin;
   document.querySelector('nav').style.setProperty('--n',admin?4:3);
-  $('duesInfo').textContent=dues?rp(dues):'Not set yet';
+  $('duesInfo').textContent=dues?rp(dues):t('notSet');
   $('memberInfo').textContent=MEMBERS.length;
-  $('loginBtn').textContent=admin?'Log out':'Log in';
+  $('loginBtn').textContent=admin?t('logout'):t('login');
   $('duesBtn').hidden=!admin;
   renderMatches();
   search();
@@ -273,41 +374,43 @@ async function save(entry,old){
   const id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const data=old?{...old,...entry,edited:today()}:{date:today(),time:now(),no:Math.max(0,...tx.map(x=>x.no||0))+1,...entry};
   delete data.id;
-  try{await db.doc('tx/'+id).set(data);status('Saved.');return true}catch(e){status('Could not save. Please try again.');return false}finally{busy=false}
+  try{await db.doc('tx/'+id).set(data);status(t('saved'));return true}catch(e){status(t('saveFailed'));return false}finally{busy=false}
 }
 
 function receipt(x){
-  selected=x;$('receiptTitle').textContent=x.value>0?'Income receipt':'Expense receipt';
-  $('entry').replaceChildren(...[['Number','KAS-'+String(x.no||0).padStart(4,'0')],['Date',when(x)],['Description',x.desc],['Amount',rp(x.value)],...(x.edited?[['Edited',formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
+  selected=x;$('receiptTitle').textContent=x.value>0?t('inReceipt'):t('outReceipt');
+  $('entry').replaceChildren(...[[t('number'),'KAS-'+String(x.no||0).padStart(4,'0')],[t('date'),when(x)],[t('description'),x.desc],[t('amount'),rp(x.value)],...(x.edited?[[t('edited'),formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
   const h=$('entry').lastChild;h.style.font='12px monospace';
   crypto.subtle.digest('SHA-256',new TextEncoder().encode([x.no,x.date,x.desc,x.value].join('|'))).then(b=>h.textContent=Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
   $('editBtn').hidden=!admin;$('receipt').showModal();
 }
 
 function search(){const q=$('search').value.toLowerCase();document.querySelectorAll('.row').forEach(r=>r.hidden=!r.firstChild.textContent.toLowerCase().includes(q))}
-function showTab(t){$('chartWrap').hidden=t!=='history';let i=0;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===t;if(on)b.parentNode.style.setProperty('--i',i);i++;b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
-function cancelEdit(){edit=null;$('f').reset();document.querySelector('#f .go').textContent='Save transaction'}
+function showTab(tName){$('chartWrap').hidden=tName!=='history';let i=0;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===tName;if(on)b.parentNode.style.setProperty('--i',i);i++;b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
+function cancelEdit(){edit=null;$('f').reset();$('saveTxBtn').textContent=t('saveTx')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cancelEdit();showTab(b.dataset.t)});
 $('search').oninput=search;
 function openDues(){$('menu').open=false;$('duesInput').value=dues||'';$('duesBox').showModal()}
 $('duesBtn').onclick=openDues;
-$('duesForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const amount=Math.round(Number($('duesInput').value));if(!Number.isFinite(amount)||amount<=0)return;$('duesBox').close();try{await db.doc('settings/dues').set({amount});status('Saved.')}catch(err){status('Could not save. Please try again.')}};
-$('editBtn').onclick=()=>{$('receipt').close();edit=selected;$('type').value=edit.value>0?'1':'-1';$('desc').value=edit.desc;$('amount').value=Math.abs(edit.value);document.querySelector('#f .go').textContent='Save changes';showTab('record')};
+$('duesForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const amount=Math.round(Number($('duesInput').value));if(!Number.isFinite(amount)||amount<=0)return;$('duesBox').close();try{await db.doc('settings/dues').set({amount});status(t('saved'))}catch(err){status(t('saveFailed'))}};
+$('editBtn').onclick=()=>{$('receipt').close();edit=selected;$('type').value=edit.value>0?'1':'-1';$('desc').value=edit.desc;$('amount').value=Math.abs(edit.value);$('saveTxBtn').textContent=t('saveChanges');showTab('record')};
 $('f').onsubmit=async e=>{e.preventDefault();const amt=Math.round(Number($('amount').value));if(!Number.isFinite(amt)||amt<=0)return;if(await save({desc:$('desc').value.trim(),value:Number($('type').value)*amt},edit)){cancelEdit();showTab('history')}};
-function openInfo(j,t){$('menu').open=false;$('infoTitle').textContent=j;$('infoText').textContent=t;$('info').showModal()}
+function openInfo(j,txt){$('menu').open=false;$('infoTitle').textContent=j;$('infoText').textContent=txt;$('info').showModal()}
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});
-$('loginBtn').onclick=()=>{$('menu').open=false;if(admin){firebase.auth().signOut();return}if(!db){openInfo('Log in','The data is not connected yet.');return}$('loginBox').showModal()};
-$('loginForm').onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailAndPassword($('email').value,$('password').value);$('loginForm').reset();$('loginBox').close()}catch(err){$('loginBox').close();openInfo('Log in','Wrong email or password.')}};
+$('loginBtn').onclick=()=>{$('menu').open=false;if(admin){firebase.auth().signOut();return}if(!db){openInfo(t('login'),t('notConnected'));return}$('loginBox').showModal()};
+$('loginForm').onsubmit=async e=>{e.preventDefault();try{await firebase.auth().signInWithEmailAndPassword($('email').value,$('password').value);$('loginForm').reset();$('loginBox').close()}catch(err){$('loginBox').close();openInfo(t('login'),t('wrongCreds'))}};
 function checkConnection(){const off=!navigator.onLine;$('offline').hidden=!off;document.querySelector('.top').inert=off;document.querySelector('main').inert=off;if(off)document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
 addEventListener('online',checkConnection);addEventListener('offline',checkConnection);checkConnection();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+applyStaticLang();
+status(t('loadingData'));
 draw();
-if(!window.firebase){status('Could not load data.')}else{
+if(!window.firebase){status(t('loadFailed'))}else{
   firebase.initializeApp(firebaseConfig);db=firebase.firestore();
-  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status('Could not load data.'));
-  db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},()=>status('Could not load data.'));
+  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status(t('loadFailed')));
+  db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},()=>status(t('loadFailed')));
   db.collection('matches').onSnapshot(s=>{matches=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''));matchesFailed=false;renderMatches()},()=>{matchesFailed=true;renderMatches()});
-  firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo('Log in','This account is not an admin.')}}if(!admin){cancelEdit();showTab('history')}draw()});
+  firebase.auth().onAuthStateChanged(async user=>{admin=false;if(user){try{await db.doc('check/admin').set({t:Date.now()});admin=true}catch(e){await firebase.auth().signOut();openInfo(t('login'),t('notAdmin'))}}if(!admin){cancelEdit();showTab('history')}draw()});
 }
 </script>
 </body>
