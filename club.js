@@ -12,6 +12,23 @@
 
   const TXT = {
     id: {
+      filterAll: 'Semua',
+      filterMatch: 'Matchday',
+      filterTrain: 'Latihan',
+      addPhoto: '+ Tambah',
+      latestBadge: 'TERBARU',
+      noPhotos: 'Belum ada foto di galeri.',
+      galTitle: 'Tambah Foto Galeri',
+      galCaption: 'Judul',
+      galDate: 'Tanggal',
+      galCat: 'Kategori',
+      galFile: 'Pilih foto',
+      galSave: 'Simpan',
+      galSaving: 'Menyimpan…',
+      galDelConfirm: 'Hapus foto ini dari galeri?',
+      previewBtn: 'Preview',
+      noMembers: 'Belum ada anggota.',
+      delMemberConfirm: 'Hapus anggota ini?',
       nextMatch: 'Pertandingan Berikutnya',
       noMatch: 'Belum ada jadwal pertandingan.',
       detailBtn: 'Detail Jadwal',
@@ -39,22 +56,38 @@
       savePhoto: 'Simpan foto',
       addGoalTitle: 'Tambah catatan gol',
       oppPh: 'Nama lawan',
-      goalCount: 'Jumlah gol',
       addGoalBtn: 'Tambah gol',
-      saved: 'Tersimpan.',
       saveErr: 'Gagal menyimpan. Cek koneksi & Firestore Rules.',
       delConfirm: 'Hapus catatan gol ini?',
       footerDesc: 'Komunitas sepak bola Tangerang',
       footerNav: 'Navigasi',
-      navHistory: 'Riwayat',
+      navGallery: 'Galeri',
       navTeam: 'Tim',
       navInfo: 'Info',
+      navHistory: 'Riwayat',
       navReq: 'Ajukan Tanding',
       footerContact: 'Kontak',
       venueLabel: 'Lapangan',
       jerseyLabel: 'Jersey'
     },
     en: {
+      filterAll: 'All',
+      filterMatch: 'Matchday',
+      filterTrain: 'Training',
+      addPhoto: '+ Add',
+      latestBadge: 'LATEST',
+      noPhotos: 'No photos in the gallery yet.',
+      galTitle: 'Add Gallery Photo',
+      galCaption: 'Title',
+      galDate: 'Date',
+      galCat: 'Category',
+      galFile: 'Choose photo',
+      galSave: 'Save',
+      galSaving: 'Saving…',
+      galDelConfirm: 'Remove this photo from the gallery?',
+      previewBtn: 'Preview',
+      noMembers: 'No members yet.',
+      delMemberConfirm: 'Remove this member?',
       nextMatch: 'Next Match',
       noMatch: 'No matches scheduled yet.',
       detailBtn: 'Match Details',
@@ -82,16 +115,15 @@
       savePhoto: 'Save photo',
       addGoalTitle: 'Add goal entry',
       oppPh: 'Opponent name',
-      goalCount: 'Goals',
       addGoalBtn: 'Add goal',
-      saved: 'Saved.',
       saveErr: 'Could not save. Check connection & Firestore Rules.',
       delConfirm: 'Remove this goal entry?',
       footerDesc: 'Tangerang football community',
       footerNav: 'Navigation',
-      navHistory: 'History',
+      navGallery: 'Gallery',
       navTeam: 'Team',
       navInfo: 'Info',
+      navHistory: 'History',
       navReq: 'Request Match',
       footerContact: 'Contact',
       venueLabel: 'Venue',
@@ -100,10 +132,10 @@
   };
 
   let goalsMap = {};
+  let galleryItems = [];
+  let galFilter = 'all';
   let activeCode = null;
   let activeYear = new Date().getFullYear();
-  let lastLang = '';
-  let lastAdmin = null;
   let lastSig = '';
   let subscribed = false;
 
@@ -115,17 +147,63 @@
   const getMatches = () => (typeof matches !== 'undefined' && Array.isArray(matches) ? matches : []);
   const getMembers = () => (typeof members !== 'undefined' && Array.isArray(members) ? members : []);
   const getPriv = () => (typeof privateNames !== 'undefined' && privateNames ? privateNames : {});
+  const getPubNames = () => (typeof memberNames !== 'undefined' && memberNames ? memberNames : {});
+  const playerName = code => getPriv()[code] || getPubNames()[code] || code;
   const fmtDate = d => {
     if (!d) return '-';
     if (typeof formatDate === 'function') return formatDate(d);
     return d;
   };
 
+  function el(tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text !== undefined && text !== null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+
   function injectStyles() {
     if (document.getElementById('club-css')) return;
     const s = document.createElement('style');
     s.id = 'club-css';
     s.textContent = `
+      .gal-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+      .gal-filters{display:flex;gap:6px;flex-wrap:wrap}
+      .gal-pill{padding:4px 11px;font-size:.76rem;font-weight:700;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}
+      .gal-pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold-dk);color:#232428}
+      .gal-add{padding:4px 11px;font-size:.76rem;font-weight:700;border-radius:3px;border:1px solid var(--gold);background:#f7f5ec;color:#9e7a30;cursor:pointer}
+      .gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .gal-card{position:relative;display:flex;flex-direction:column;background:#f7f5ec;border:1px solid var(--gold);border-radius:6px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:transform .18s}
+      .gal-card:hover .gal-img{transform:scale(1.03)}
+      .gal-card.hero{grid-column:1 / -1;border-width:2px}
+      .gal-media{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#e5e5dc}
+      .gal-card.hero .gal-media{aspect-ratio:16/9}
+      .gal-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+      .gal-badge{position:absolute;top:8px;left:8px;font-size:.66rem;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:3px;background:#f7f5ec;border:1px solid var(--gold);color:#9e7a30;text-transform:uppercase}
+      .gal-badge.latest{background:#C4133F;border-color:#C4133F;color:#fff}
+      .gal-cap{border-top:2px solid var(--gold);padding:7px 10px 8px;background:#f7f5ec}
+      .gal-title{display:block;font-size:.82rem;font-weight:700;color:#232428;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .gal-card.hero .gal-title{font-size:.96rem}
+      .gal-date{display:block;font-size:.7rem;font-weight:600;color:#9e7a30;margin-top:1px}
+      @media(min-width:900px){
+        .gal-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+        .gal-card.hero{grid-column:span 2;grid-row:span 2}
+        .gal-card.hero .gal-media{height:100%;aspect-ratio:auto;min-height:260px}
+      }
+      #galViewDlg{width:min(560px,94vw);padding:14px;background:#f1f1e8;border:1px solid var(--gold);border-top:4px solid var(--gold)}
+      #galViewDlg img{width:100%;max-height:66vh;object-fit:contain;border-radius:4px;background:#202938;display:block}
+      .gal-vmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 8px}
+      .gal-vmeta b{color:#232428;font-size:.95rem}
+      .gal-vmeta small{color:#9e7a30;font-weight:600}
+      .gal-vactions{display:flex;gap:8px}
+      .gal-vactions button{flex:1}
+      .team-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+      .team-row:last-child{border-bottom:0}
+      .team-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+      .team-photo{width:30px;height:38px;object-fit:cover;border-radius:5px;border:1.5px solid var(--gold);background:#202938;flex:0 0 auto;cursor:pointer}
+      .team-name{font-weight:700;font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .team-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+      .team-prev{padding:4px 11px;font-size:.76rem;font-weight:700;border-radius:4px;border:1px solid var(--gold);background:var(--bg);color:#202938}
       #clubExtra{display:none;gap:12px}
       @media(min-width:900px){#clubExtra{display:grid;grid-template-columns:1fr 1.15fr;align-items:stretch}}
       .club-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -158,8 +236,8 @@
       .club-ft-col h4{margin:0 0 6px;color:var(--ink);font-size:.78rem}
       .club-ft-links{display:flex;flex-wrap:wrap;gap:10px}
       .club-ft-links button,.club-ft-links a{border:0;background:none;padding:0;color:var(--mut);font-size:.78rem;text-decoration:none;cursor:pointer}
-      .club-ft-links button:hover,.club-ft-links a:hover{color:#a6843e}
-      .club-ft-site{color:#a6843e;font-weight:700;text-decoration:none}
+      .club-ft-links button:hover,.club-ft-links a:hover{color:#9e7a30}
+      .club-ft-site{color:#9e7a30;font-weight:700;text-decoration:none}
       @media(max-width:600px){
         .club-ft-wm{width:96px;height:96px;right:16px;opacity:.55}
         .club-ft-inner{padding-right:112px}
@@ -173,8 +251,7 @@
       .pf-photo{width:84px;height:105px;object-fit:cover;border-radius:10px;border:2px solid var(--gold);background:#202938;flex:0 0 auto}
       .pf-meta{min-width:0;flex:1}
       .pf-code{font-size:1.15rem;font-weight:700;color:#232428;margin:0;overflow-wrap:anywhere}
-      .pf-name{font-size:.82rem;color:#686a69;margin:2px 0 6px}
-      .pf-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      .pf-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
       .pf-badge-red{background:#C4133F;color:#fff;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:99px}
       .pf-year-sel{padding:2px 6px;font-size:.76rem;border-radius:99px;border:1px solid #d4d4c8;background:#e5e5dc;color:#232428;width:auto}
       .pf-list{border-top:1px dashed #999;padding:8px 0;display:grid;gap:0}
@@ -218,6 +295,16 @@
       dlg.id = 'playerDlg';
       document.body.appendChild(dlg);
     }
+    if (!document.getElementById('galAddDlg')) {
+      const gd = document.createElement('dialog');
+      gd.id = 'galAddDlg';
+      document.body.appendChild(gd);
+    }
+    if (!document.getElementById('galViewDlg')) {
+      const vd = document.createElement('dialog');
+      vd.id = 'galViewDlg';
+      document.body.appendChild(vd);
+    }
   }
 
   function getDoc(code) {
@@ -245,14 +332,13 @@
   }
 
   function topList(year) {
-    const allCodes = new Set([...Object.keys(goalsMap)]);
     const rows = [];
-    allCodes.forEach(code => {
+    Object.keys(goalsMap).forEach(code => {
       const doc = getDoc(code);
       const total = yearTotal(doc, year);
       if (total > 0) rows.push({ code, doc, total });
     });
-    rows.sort((a, b) => b.total - a.total || a.code.localeCompare(b.code));
+    rows.sort((a, b) => b.total - a.total || playerName(a.code).localeCompare(playerName(b.code)));
     return rows;
   }
 
@@ -266,11 +352,243 @@
     return upcoming[0] || list[0];
   }
 
-  function el(tag, text, cls) {
-    const e = document.createElement(tag);
-    if (text !== undefined && text !== null) e.textContent = text;
-    if (cls) e.className = cls;
-    return e;
+  async function compressGalleryPhoto(file) {
+    const img = await createImageBitmap(file);
+    try {
+      const maxDim = 760;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.78);
+    } finally {
+      if (img.close) img.close();
+    }
+  }
+
+  function renderGallery() {
+    const sec = document.getElementById('gallery');
+    if (!sec) return;
+    const bar = el('div', '', 'gal-bar');
+    const filters = el('div', '', 'gal-filters');
+    [['all', tr('filterAll')], ['matchday', tr('filterMatch')], ['training', tr('filterTrain')]].forEach(([key, label]) => {
+      const b = el('button', label, 'gal-pill');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', galFilter === key ? 'true' : 'false');
+      b.onclick = () => {
+        galFilter = key;
+        renderGallery();
+      };
+      filters.append(b);
+    });
+    bar.append(filters);
+
+    if (isAdm()) {
+      const addBtn = el('button', tr('addPhoto'), 'gal-add');
+      addBtn.type = 'button';
+      addBtn.onclick = openGalleryAdd;
+      bar.append(addBtn);
+    }
+
+    const list = galleryItems.filter(it => galFilter === 'all' || it.category === galFilter);
+    if (!list.length) {
+      sec.replaceChildren(bar, el('p', tr('noPhotos'), 'club-empty'));
+      return;
+    }
+
+    const grid = el('div', '', 'gal-grid');
+    list.forEach((item, idx) => {
+      const isHero = idx === 0 && galFilter === 'all';
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = isHero ? 'gal-card hero' : 'gal-card';
+      card.onclick = () => openGalleryView(item);
+
+      const media = el('div', '', 'gal-media');
+      const img = document.createElement('img');
+      img.className = 'gal-img';
+      img.src = item.photo;
+      img.alt = item.title || 'Standard FC';
+      img.loading = 'lazy';
+      media.append(img);
+
+      const badgeLabel = isHero ? tr('latestBadge') : (item.category === 'training' ? tr('filterTrain') : tr('filterMatch'));
+      media.append(el('span', badgeLabel, isHero ? 'gal-badge latest' : 'gal-badge'));
+
+      const cap = el('div', '', 'gal-cap');
+      cap.append(el('span', item.title || 'Standard FC', 'gal-title'));
+      const catLabel = item.category === 'training' ? tr('filterTrain') : tr('filterMatch');
+      cap.append(el('span', (item.date ? fmtDate(item.date) : '-') + (isHero ? ' · ' + catLabel : ''), 'gal-date'));
+
+      card.append(media, cap);
+      grid.append(card);
+    });
+
+    sec.replaceChildren(bar, grid);
+  }
+
+  function openGalleryAdd() {
+    ensureDom();
+    const dlg = document.getElementById('galAddDlg');
+    if (!dlg || !isAdm()) return;
+
+    const form = document.createElement('form');
+    form.style.cssText = 'display:grid;gap:8px;padding:10px 0 0';
+
+    const tLbl = el('label', tr('galCaption'));
+    const tIn = document.createElement('input');
+    tIn.type = 'text';
+    tIn.required = true;
+    tIn.maxLength = 60;
+    tLbl.append(tIn);
+
+    const dLbl = el('label', tr('galDate'));
+    const dIn = document.createElement('input');
+    dIn.type = 'date';
+    dIn.required = true;
+    dIn.value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    dLbl.append(dIn);
+
+    const cLbl = el('label', tr('galCat'));
+    const cSel = document.createElement('select');
+    [['matchday', tr('filterMatch')], ['training', tr('filterTrain')]].forEach(([k, label]) => {
+      const o = document.createElement('option');
+      o.value = k;
+      o.textContent = label;
+      cSel.append(o);
+    });
+    cLbl.append(cSel);
+
+    const fLbl = el('label', tr('galFile'));
+    const fIn = document.createElement('input');
+    fIn.type = 'file';
+    fIn.accept = 'image/*';
+    fIn.required = true;
+    fLbl.append(fIn);
+
+    const err = el('p', '', 'pf-err');
+    const saveBtn = el('button', tr('galSave'));
+    saveBtn.type = 'submit';
+
+    form.append(tLbl, dLbl, cLbl, fLbl, err, saveBtn);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const file = fIn.files && fIn.files[0];
+      if (!file || !getDb()) return;
+      saveBtn.disabled = true;
+      saveBtn.textContent = tr('galSaving');
+      err.textContent = '';
+      try {
+        const photo = await compressGalleryPhoto(file);
+        await getDb().collection('gallery').add({
+          title: tIn.value.trim(),
+          date: dIn.value.trim(),
+          category: cSel.value,
+          photo,
+          createdAt: Date.now()
+        });
+        dlg.close();
+      } catch (ex) {
+        err.textContent = tr('saveErr');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = tr('galSave');
+      }
+    };
+
+    const closeForm = document.createElement('form');
+    closeForm.method = 'dialog';
+    closeForm.style.cssText = 'padding:6px 0 0';
+    closeForm.append(el('button', tr('close')));
+
+    dlg.replaceChildren(el('h2', tr('galTitle')), form, closeForm);
+    dlg.showModal();
+  }
+
+  function openGalleryView(item) {
+    ensureDom();
+    const dlg = document.getElementById('galViewDlg');
+    if (!dlg) return;
+
+    const img = document.createElement('img');
+    img.src = item.photo;
+    img.alt = item.title || 'Standard FC';
+
+    const meta = el('div', '', 'gal-vmeta');
+    const left = el('div');
+    left.append(el('b', item.title || 'Standard FC'), el('small', item.date ? fmtDate(item.date) : '-'));
+    meta.append(left);
+
+    const acts = el('div', '', 'gal-vactions');
+    if (isAdm()) {
+      const delBtn = el('button', tr('del'), 'pf-btn-soft');
+      delBtn.type = 'button';
+      delBtn.onclick = async () => {
+        if (!confirm(tr('galDelConfirm'))) return;
+        try {
+          await getDb().doc('gallery/' + item.id).delete();
+          dlg.close();
+        } catch (e) {}
+      };
+      acts.append(delBtn);
+    }
+    const closeBtn = el('button', tr('close'));
+    closeBtn.type = 'button';
+    closeBtn.onclick = () => dlg.close();
+    acts.append(closeBtn);
+
+    dlg.replaceChildren(img, meta, acts);
+    dlg.showModal();
+  }
+
+  function renderTeam() {
+    const sec = document.getElementById('team');
+    if (!sec) return;
+    const list = getMembers();
+    if (!list.length) {
+      sec.replaceChildren(el('p', tr('noMembers'), 'club-empty'));
+      return;
+    }
+    const curYear = new Date().getFullYear();
+    const rows = list.map(code => {
+      const doc = getDoc(code);
+      const name = playerName(code);
+      const row = el('div', '', 'team-row');
+      row.dataset.search = `${name} ${code}`;
+
+      const left = el('div', '', 'team-left');
+      const img = document.createElement('img');
+      img.className = 'team-photo';
+      img.src = doc.photo || JERSEY_DATA;
+      img.alt = name;
+      img.onclick = () => openProfile(code, curYear);
+      left.append(img, el('span', name, 'team-name'));
+
+      const acts = el('div', '', 'team-acts');
+      const pBtn = el('button', tr('previewBtn'), 'team-prev');
+      pBtn.type = 'button';
+      pBtn.onclick = () => openProfile(code, curYear);
+      acts.append(pBtn);
+
+      if (isAdm()) {
+        const dBtn = el('button', '×', 'del-m');
+        dBtn.type = 'button';
+        dBtn.onclick = async () => {
+          if (!confirm(tr('delMemberConfirm'))) return;
+          try {
+            await getDb().doc('members/' + code).delete();
+            await getDb().doc('members_private/' + code).delete().catch(() => {});
+          } catch (e) {}
+        };
+        acts.append(dBtn);
+      }
+
+      row.append(left, acts);
+      return row;
+    });
+    sec.replaceChildren(...rows);
+    if (typeof search === 'function') search();
   }
 
   function renderExtra() {
@@ -341,6 +659,7 @@
     } else {
       const grid = el('div', '', 'scorer-grid');
       scorers.forEach((row, i) => {
+        const nmLabel = playerName(row.code);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'scorer-item';
@@ -349,10 +668,10 @@
         const img = document.createElement('img');
         img.className = 'scorer-thumb';
         img.src = row.doc.photo || JERSEY_DATA;
-        img.alt = row.code;
+        img.alt = nmLabel;
 
         const info = el('span', '', 'scorer-info');
-        info.append(el('span', row.code, 'scorer-code'));
+        info.append(el('span', nmLabel, 'scorer-code'));
 
         const pill = el('span', `${row.total} ${tr('goalsUnit')}`, i === 0 ? 'scorer-pill top' : 'scorer-pill');
         btn.append(img, info, pill);
@@ -375,7 +694,6 @@
     wm.setAttribute('aria-hidden', 'true');
 
     const inner = el('div', '', 'club-ft-inner');
-
     const brand = el('div', '', 'club-ft-brand');
     const logo = document.createElement('img');
     logo.src = 'logo-pixel-gold.png';
@@ -399,7 +717,7 @@
     const reqL = el('button', tr('navReq'));
     reqL.type = 'button';
     reqL.onclick = () => { if (typeof openReqForm === 'function') openReqForm(); };
-    links.append(goTab('history', tr('navHistory')), goTab('team', tr('navTeam')), goTab('about', tr('navInfo')), reqL);
+    links.append(goTab('gallery', tr('navGallery')), goTab('team', tr('navTeam')), goTab('about', tr('navInfo')), goTab('history', tr('navHistory')), reqL);
     navCol.append(links);
 
     const ctCol = el('div', '', 'club-ft-col');
@@ -484,6 +802,7 @@
   async function sharePlayerCard(code, year, themeKey, styleKey) {
     const th = CARD_THEMES[themeKey] || CARD_THEMES.navy;
     const doc = getDoc(code);
+    const labelName = playerName(code);
     const logs = yearLogs(doc, year);
     const total = logs.reduce((s, x) => s + (Number(x.goals) || 0), 0);
     const W = 900;
@@ -557,8 +876,8 @@
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fff';
-    ctx.font = '700 52px "Source Sans 3", system-ui, sans-serif';
-    ctx.fillText(code, 376, 290);
+    ctx.font = '700 46px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillText(labelName.slice(0, 18), 376, 290);
 
     ctx.fillStyle = th.gold;
     ctx.font = '700 124px "Source Sans 3", system-ui, sans-serif';
@@ -599,12 +918,10 @@
         ctx.fillStyle = 'rgba(255,255,255,0.65)';
         ctx.font = '400 21px "Source Sans 3", system-ui, sans-serif';
         ctx.fillText(item.date ? fmtDate(item.date) : '-', boxX + 34, y + 18);
-
         ctx.textAlign = 'right';
         ctx.fillStyle = th.gold;
         ctx.font = '700 28px "Source Sans 3", system-ui, sans-serif';
         ctx.fillText(`${Number(item.goals) || 0} ${tr('goalsUnit')}`, boxX + boxW - 34, y + 2);
-
         if (i < shown.length - 1) {
           ctx.strokeStyle = 'rgba(255,255,255,0.12)';
           ctx.lineWidth = 1.5;
@@ -624,10 +941,11 @@
 
     c.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], `standard-fc-${code.toLowerCase()}-${year}.png`, { type: 'image/png' });
+      const slug = labelName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'player';
+      const file = new File([blob], `standard-fc-${slug}-${year}.png`, { type: 'image/png' });
       try {
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `Standard FC · ${code}`, text: `${code} · ${total} ${tr('goalsUnit')} (${year}) · ${siteUrl()}` });
+          await navigator.share({ files: [file], title: `Standard FC · ${labelName}`, text: `${labelName} · ${total} ${tr('goalsUnit')} (${year}) · ${siteUrl()}` });
         } else {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
@@ -643,7 +961,7 @@
     ensureDom();
     const dlg = document.getElementById('playerDlg');
     if (!dlg) return;
-    const allCodes = Array.from(new Set([...getMembers(), ...Object.keys(goalsMap)])).sort();
+    const allCodes = Array.from(new Set([...getMembers(), ...Object.keys(goalsMap)])).sort((a, b) => playerName(a).localeCompare(playerName(b)));
     activeCode = code || allCodes[0] || '';
     if (year) activeYear = Number(year);
     renderProfile(dlg, allCodes);
@@ -653,11 +971,11 @@
   function renderProfile(dlg, allCodes) {
     const code = activeCode || 'P-000000';
     const doc = getDoc(code);
+    const labelName = playerName(code);
     const yrs = availableYears(doc.log);
     if (!yrs.includes(activeYear)) activeYear = yrs[0];
     const logs = yearLogs(doc, activeYear);
     const total = logs.reduce((s, x) => s + (Number(x.goals) || 0), 0);
-    const priv = getPriv();
 
     const parts = [];
     parts.push(el('h2', tr('profileTitle')));
@@ -669,7 +987,7 @@
       allCodes.forEach(c => {
         const o = document.createElement('option');
         o.value = c;
-        o.textContent = priv[c] ? `${priv[c]} (${c})` : c;
+        o.textContent = playerName(c);
         sel.append(o);
       });
       sel.value = code;
@@ -686,10 +1004,9 @@
     const img = document.createElement('img');
     img.className = 'pf-photo';
     img.src = doc.photo || JERSEY_DATA;
-    img.alt = code;
+    img.alt = labelName;
     const meta = el('div', '', 'pf-meta');
-    meta.append(el('p', code, 'pf-code'));
-    if (isAdm() && priv[code]) meta.append(el('p', priv[code], 'pf-name'));
+    meta.append(el('p', labelName, 'pf-code'));
 
     const badges = el('div', '', 'pf-badges');
     const ySel = document.createElement('select');
@@ -886,8 +1203,7 @@
     const closeForm = document.createElement('form');
     closeForm.method = 'dialog';
     closeForm.style.cssText = 'padding:8px 0 0';
-    const closeBtn = el('button', tr('close'));
-    closeForm.append(closeBtn);
+    closeForm.append(el('button', tr('close')));
     parts.push(closeForm);
 
     dlg.replaceChildren(...parts);
@@ -897,10 +1213,12 @@
     const m = nextMatch();
     const mSig = m ? `${m.id}:${m.lawan}:${m.tanggal}:${m.jam}:${m.lapangan}:${m.jersey}` : '';
     const gSig = Object.values(goalsMap).map(g => `${g.code}:${(g.photo || '').length}:${(g.log || []).length}:${(g.log || []).reduce((s, x) => s + (Number(x.goals) || 0), 0)}`).join('|');
-    return `${isEn() ? 'en' : 'id'}|${isAdm()}|${mSig}|${gSig}|${getMembers().length}`;
+    const galSig = galleryItems.map(x => `${x.id}:${x.date}:${x.category}:${x.title}`).join('|');
+    const memSig = getMembers().map(c => `${c}:${playerName(c)}`).join('|');
+    return `${isEn() ? 'en' : 'id'}|${isAdm()}|${mSig}|${gSig}|${galSig}|${memSig}|${galFilter}`;
   }
 
-  function subscribeGoals() {
+  function subscribeAll() {
     if (subscribed) return;
     const fdb = getDb();
     if (!fdb) return;
@@ -914,24 +1232,32 @@
       goalsMap = next;
       refresh(true);
     }, () => {});
+    fdb.collection('gallery').onSnapshot(s => {
+      galleryItems = s.docs
+        .map(d => ({ id: d.id, ...(d.data() || {}) }))
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      refresh(true);
+    }, () => {});
   }
 
   function refresh(force) {
     ensureDom();
-    subscribeGoals();
+    subscribeAll();
     const sig = signature();
     if (!force && sig === lastSig) return;
     lastSig = sig;
-    lastLang = isEn() ? 'en' : 'id';
-    lastAdmin = isAdm();
+    renderGallery();
+    renderTeam();
     renderExtra();
     renderFooter();
     const dlg = document.getElementById('playerDlg');
     if (dlg && dlg.open) {
-      const allCodes = Array.from(new Set([...getMembers(), ...Object.keys(goalsMap)])).sort();
+      const allCodes = Array.from(new Set([...getMembers(), ...Object.keys(goalsMap)])).sort((a, b) => playerName(a).localeCompare(playerName(b)));
       renderProfile(dlg, allCodes);
     }
   }
+
+  window.SFCClub = { renderTeam, renderGallery, openProfile };
 
   function boot() {
     injectStyles();
