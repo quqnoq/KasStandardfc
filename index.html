@@ -13,8 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e5e5dc;--card:#f1f1e8;--ink:#232428;--mut:#686a69;--line:#d4d4c8;--red:#C4133F;--bar:#202938;--on:#fff;--green:#197a4b;--gold:#D4AF63;--gold-dk:#9e7a30;--tab-bg:#eaeae0;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;--gold-dk:#D4AF63;--tab-bg:#1a1c20;color-scheme:dark}}
-:root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;--gold-dk:#D4AF63;--tab-bg:#1a1c20;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 'Source Sans 3',system-ui,sans-serif}
 .top{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:4px solid var(--gold);color:var(--on);padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
@@ -33,7 +31,7 @@ summary i{display:block;width:22px;height:2px;background:#fff;transition:transfo
 #menu .entry{position:absolute;left:0;right:0;top:100%;z-index:5;display:grid;height:100vh;align-content:start;width:auto;padding:0;border:0;border-radius:0;background:linear-gradient(#D4AF63,#F6E3B0b3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0003;animation:roll .3s ease-out}
 #menu .entry button{border:0;text-align:center;padding:16px;font-weight:700;color:#000;background:transparent;border-bottom:1px solid #0002;border-radius:0}
 @keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 11px;color-scheme:light}
 input::placeholder,textarea::placeholder{color:#797873}
 button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
 button,summary,.clickable{-webkit-tap-highlight-color:transparent}
@@ -75,6 +73,19 @@ form{display:grid;gap:8px;padding:12px 0}
 .sub-form{border-top:2px solid var(--line);margin-top:4px;padding-top:10px}
 .sub-title{font-weight:700;font-size:.85rem;margin:0;color:var(--ink)}
 #memberNameInput{width:100%;resize:vertical}
+.tx-picker-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#f7f5ec;border:1px solid var(--gold);border-radius:4px;color:var(--ink);font-weight:600;text-align:left}
+.tx-picker-btn span:last-child{color:var(--gold-dk);font-size:.8rem}
+.tx-picker-dlg{width:min(360px,92vw);max-height:76vh;padding:0;background:#f1f1e8;border:1px solid var(--gold);border-top:4px solid var(--gold);border-radius:12px;overflow:hidden}
+.tx-picker-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#202938;color:#f1f1e8;border-bottom:2px solid var(--gold);font-weight:700;font-size:.95rem}
+.tx-picker-x{width:auto;background:none;border:0;color:var(--gold);font-size:1.35rem;line-height:1;padding:0 4px}
+.tx-picker-list{max-height:calc(76vh - 54px);overflow-y:auto;padding:6px;display:grid;gap:2px}
+.tx-picker-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;background:transparent;border:0;border-bottom:1px solid #e2e0d4;border-radius:6px;color:#232428;font-size:.95rem;font-weight:400;text-align:left}
+.tx-picker-item:last-child{border-bottom:0}
+.tx-picker-item.on{background:#f7f5ec;font-weight:700;color:#202938}
+.tx-picker-dot{width:18px;height:18px;border-radius:50%;border:2px solid #b9b5a4;flex:none}
+.tx-picker-item.on .tx-picker-dot{border-color:var(--gold);background:radial-gradient(#9e7a30 42%,transparent 46%)}
+#f select,#f input,#f textarea{background:#f7f5ec;border-color:#d4d0be}
+#f select:focus,#f input:focus,#txMemberBtn:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
 [hidden]{display:none!important}
 .clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
 .status-line{margin:0}
@@ -115,6 +126,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;border-block:1px das
 dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;color:var(--ink)}
 dialog button{width:100%;background:#C4133F;color:#fff;border-color:#C4133F;font-weight:600}
 dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid #d4d4c8;font-weight:400}
+.dlg-del{background:#f7f5ec;color:#C4133F;border:1px solid #C4133F}
 .dlg-gap{margin-bottom:6px}
 @media print{body:has(dialog[open]) .top,body:has(dialog[open]) main{display:none}dialog[open]{position:static;margin:0 auto}dialog button{display:none}}
 #loginBox{background:#f1f1e8;border:0;border-radius:16px;padding:28px 24px;box-shadow:0 16px 40px #0006}
@@ -162,7 +174,8 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
 <section id="record" hidden>
 <form id="f">
 <select id="type" aria-label="Type"><option value="1" id="optIn"></option><option value="-1" id="optOut"></option></select>
-<select id="txMember" aria-label="Member"></select>
+<input type="hidden" id="txMember" value="">
+<button type="button" id="txMemberBtn" class="tx-picker-btn"><span id="txMemberLabel"></span><span>▾</span></button>
 <input id="desc" required>
 <input id="amount" type="number" min="1" inputmode="numeric" required>
 <button class="go" id="saveTxBtn"></button>
@@ -195,6 +208,10 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
 
 <p class="status-line"><small id="status" role="status"></small></p>
 </main>
+<dialog id="memberPickerDlg" class="tx-picker-dlg">
+  <div class="tx-picker-hd"><span id="lblPickerTitle"></span><button type="button" id="pickerCloseBtn" class="tx-picker-x" aria-label="Close">&times;</button></div>
+  <div id="memberPickerList" class="tx-picker-list"></div>
+</dialog>
 <dialog id="info"><h2 id="infoTitle"></h2><p id="infoText"></p><form method="dialog"><button id="infoCloseBtn"></button></form></dialog>
 <dialog id="receipt">
   <h2 translate="no" class="notranslate">Standard FC</h2>
@@ -204,6 +221,7 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
   <button type="button" id="receiptShareBtn" class="dlg-gap"></button>
   <button type="button" id="receiptImgBtn" class="dlg-gap"></button>
   <button type="button" id="editBtn" class="dlg-gap" hidden></button>
+  <button type="button" id="deleteTxBtn" class="dlg-gap dlg-del" hidden></button>
   <form method="dialog"><button id="receiptCloseBtn"></button></form>
 </dialog>
 <dialog id="duesBox"><h2 id="lblDuesTitle"></h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" required><button id="duesSaveBtn"></button></form><form method="dialog"><button id="duesCloseBtn"></button></form></dialog>
@@ -270,7 +288,7 @@ const I18N={
     login:'Log in',logout:'Log out',duesAmount:'Dues amount',createMatch:'Create match',requestMatch:'Request match',langToggle:'Language: EN → ID',
     duesLabel:'Dues:',membersLabel:'Members:',notSet:'Not set yet',onlyTreasurer:'Only the treasurer can add or change records.',
     incomeOpt:'Income',expenseOpt:'Expense',descPh:'Description',amountPh:'Amount (Rp)',saveTx:'Save transaction',saveChanges:'Save changes',
-    noMemberOpt:'General (no member)',addMemberTitle:'Add members',memberNamePh:'One name per line or comma-separated (e.g. Alice, Bob)',addMemberBtn:'Add members',
+    noMemberOpt:'General (no member)',selectMember:'Select member',addMemberTitle:'Add members',memberNamePh:'One name per line or comma-separated (e.g. Alice, Bob)',addMemberBtn:'Add members',
     addMemberHint:'New member names appear in the Team tab.',
     noMembers:'No members yet.',memberAdded:'Members added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
@@ -279,7 +297,7 @@ const I18N={
     close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',send:'Send',sending:'Sending…',
     share:'Share',shareImg:'Share poster',shareReceipt:'Share receipt',shareReceiptImg:'Share receipt image',copied:'Copied to clipboard.',shareFailed:'Could not share.',
     signIn:'Sign in',emailPh:'Email',passPh:'Password',wrongCreds:'Wrong email or password.',notAdmin:'This account is not an admin.',notConnected:'The data is not connected yet.',
-    inReceipt:'Income receipt',outReceipt:'Expense receipt',editTx:'Edit transaction',treasurer:'Treasurer: ________',
+    inReceipt:'Income receipt',outReceipt:'Expense receipt',editTx:'Edit transaction',deleteTx:'Delete transaction',deleteTxConfirm:'Delete this transaction?',txDeleted:'Transaction deleted.',treasurer:'Treasurer: ________',
     number:'Number',date:'Date',description:'Description',amount:'Amount',edited:'Edited',
     matchSchedule:'Match schedule',noMatches:'No matches scheduled.',matchesFailed:'Could not load schedule.',matchTitle:'Match',
     opponent:'Opponent name',kickOff:'Kick-off',venue:'Venue',jersey:'Jersey color',duesRp:'Dues (Rp)',opponentLogo:'Opponent logo',
@@ -300,7 +318,7 @@ const I18N={
     login:'Masuk',logout:'Keluar',duesAmount:'Nominal iuran',createMatch:'Buat pertandingan',requestMatch:'Ajukan pertandingan',langToggle:'Bahasa: ID → EN',
     duesLabel:'Iuran:',membersLabel:'Anggota:',notSet:'Belum diatur',onlyTreasurer:'Hanya bendahara yang dapat menambah atau mengubah data.',
     incomeOpt:'Pemasukan',expenseOpt:'Pengeluaran',descPh:'Keterangan',amountPh:'Jumlah (Rp)',saveTx:'Simpan transaksi',saveChanges:'Simpan perubahan',
-    noMemberOpt:'Umum (tanpa anggota)',addMemberTitle:'Tambah anggota',memberNamePh:'Satu nama per baris atau pisah koma (mis. Alice, Bob)',addMemberBtn:'Tambah anggota',
+    noMemberOpt:'Umum (tanpa anggota)',selectMember:'Pilih anggota',addMemberTitle:'Tambah anggota',memberNamePh:'Satu nama per baris atau pisah koma (mis. Alice, Bob)',addMemberBtn:'Tambah anggota',
     addMemberHint:'Nama anggota tampil di tab Tim.',
     noMembers:'Belum ada anggota.',memberAdded:'Anggota ditambahkan: ',memberDeleted:'Anggota dihapus.',deleteMemberConfirm:'Hapus anggota ini?',
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
@@ -309,7 +327,7 @@ const I18N={
     close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',send:'Kirim',sending:'Mengirim…',
     share:'Bagikan',shareImg:'Bagikan poster',shareReceipt:'Bagikan struk',shareReceiptImg:'Bagikan gambar struk',copied:'Tersalin ke clipboard.',shareFailed:'Gagal membagikan.',
     signIn:'Masuk',emailPh:'Email',passPh:'Kata sandi',wrongCreds:'Email atau kata sandi salah.',notAdmin:'Akun ini bukan admin.',notConnected:'Data belum terhubung.',
-    inReceipt:'Kuitansi pemasukan',outReceipt:'Kuitansi pengeluaran',editTx:'Edit transaksi',treasurer:'Bendahara: ________',
+    inReceipt:'Kuitansi pemasukan',outReceipt:'Kuitansi pengeluaran',editTx:'Edit transaksi',deleteTx:'Hapus transaksi',deleteTxConfirm:'Hapus transaksi ini?',txDeleted:'Transaksi dihapus.',treasurer:'Bendahara: ________',
     number:'Nomor',date:'Tanggal',description:'Keterangan',amount:'Jumlah',edited:'Diedit',
     matchSchedule:'Jadwal pertandingan',noMatches:'Belum ada jadwal.',matchesFailed:'Jadwal gagal dimuat.',matchTitle:'Pertandingan',
     opponent:'Nama lawan',kickOff:'Kick-off',venue:'Lapangan',jersey:'Warna jersey',duesRp:'Iuran (Rp)',opponentLogo:'Logo lawan',
@@ -356,6 +374,19 @@ const hasScore=m=>m&&m.skorHome!==undefined&&m.skorHome!==''&&m.skorAway!==undef
 const formatScore=m=>hasScore(m)?`${m.skorHome} : ${m.skorAway}`:'-- : --';
 const getPlayerName=code=>privateNames[code]||memberNames[code]||code;
 
+function formatTxDesc(x){
+  let out=String(x.desc||'');
+  if(x.member){
+    const nm=getPlayerName(x.member);
+    if(nm&&nm!==x.member){
+      out=out.includes(x.member)?out.split(x.member).join(nm):(out||((Number(x.value)||0)<0?t('duesCancelled'):t('duesPrefix'))+nm);
+    }else if(!out){
+      out=((Number(x.value)||0)<0?t('duesCancelled'):t('duesPrefix'))+x.member;
+    }
+  }
+  return out.replace(/P-[A-F0-9]{6}/gi,code=>getPlayerName(code.toUpperCase()));
+}
+
 function normalizeWa(raw){
   let d=String(raw||'').replace(/\D/g,'');
   if(d.startsWith('0'))d='62'+d.slice(1);
@@ -376,19 +407,36 @@ function genMemberCode(extraUsed){
 }
 
 function renderMemberSelect(){
-  const sel=$('txMember');
-  const current=sel.value;
-  const opts=[Object.assign(document.createElement('option'),{value:'',textContent:t('noMemberOpt')})];
-  members.forEach(code=>{
-    const o=document.createElement('option');
-    o.value=code;
-    const nm=getPlayerName(code);
-    o.textContent=nm!==code?`${nm} (${code})`:code;
-    opts.push(o);
-  });
-  sel.replaceChildren(...opts);
-  if(members.includes(current))sel.value=current;
+  const input=$('txMember');
+  const label=$('txMemberLabel');
+  const current=members.includes(input.value)?input.value:'';
+  input.value=current;
+  label.textContent=current?getPlayerName(current):t('noMemberOpt');
+  const list=$('memberPickerList');
+  if(!list)return;
+  const items=[{value:'',text:t('noMemberOpt')},...members.map(code=>({value:code,text:getPlayerName(code)}))];
+  list.replaceChildren(...items.map(it=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='tx-picker-item'+(it.value===current?' on':'');
+    b.append(el('span',it.text),el('span','','tx-picker-dot'));
+    b.onclick=()=>{
+      input.value=it.value;
+      label.textContent=it.text;
+      $('memberPickerDlg').close();
+    };
+    return b;
+  }));
 }
+
+$('txMemberBtn').onclick=()=>{
+  renderMemberSelect();
+  $('memberPickerDlg').showModal();
+};
+$('pickerCloseBtn').onclick=()=>$('memberPickerDlg').close();
+$('memberPickerDlg').addEventListener('click',e=>{
+  if(e.target===$('memberPickerDlg'))$('memberPickerDlg').close();
+});
 
 function applyStaticLang(){
   document.documentElement.lang=lang;
@@ -414,6 +462,7 @@ function applyStaticLang(){
   $('desc').placeholder=t('descPh');
   $('amount').placeholder=t('amountPh');
   $('saveTxBtn').textContent=edit?t('saveChanges'):t('saveTx');
+  $('lblPickerTitle').textContent=t('selectMember');
   $('lblAddMemberTitle').textContent=t('addMemberTitle');
   $('memberNameInput').placeholder=t('memberNamePh');
   $('addMemberBtn').textContent=t('addMemberBtn');
@@ -423,6 +472,7 @@ function applyStaticLang(){
   $('receiptShareBtn').textContent=t('shareReceipt');
   $('receiptImgBtn').textContent=t('shareReceiptImg');
   $('editBtn').textContent=t('editTx');
+  $('deleteTxBtn').textContent=t('deleteTx');
   $('lblTreasurer').textContent=t('treasurer');
   $('lblDuesTitle').textContent=t('duesAmount');
   $('duesInput').placeholder=t('amountPh');
@@ -884,7 +934,7 @@ function draw(){
   const balance=tx.reduce((s,x)=>s+(Number(x.value)||0),0);
   renderDuesDonut(balance);
   $('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.no||0)-(a.no||0)).map(x=>{
-    const publicDesc=x.member?(x.desc&&x.desc.includes(x.member)?x.desc:((Number(x.value)||0)<0?t('duesCancelled'):t('duesPrefix'))+x.member):x.desc;
+    const publicDesc=formatTxDesc(x);
     const r=row(publicDesc,el('span',signed(x.value),x.value>0?'in':'out'));
     r.firstChild.append(el('small',when(x)));r.classList.add('clickable');r.tabIndex=0;
     r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r;
@@ -1007,7 +1057,7 @@ async function shareReceiptImage(x,publicDesc,hashHex){
 
 function receipt(x){
   selected=x;$('receiptTitle').textContent=x.value>0?t('inReceipt'):t('outReceipt');
-  const publicDesc=x.member?(x.desc&&x.desc.includes(x.member)?x.desc:((Number(x.value)||0)<0?t('duesCancelled'):t('duesPrefix'))+x.member):x.desc;
+  const publicDesc=formatTxDesc(x);
   const no='KAS-'+String(x.no||0).padStart(4,'0');
   $('entry').replaceChildren(...[[t('number'),no],[t('date'),when(x)],[t('description'),publicDesc],[t('amount'),rp(x.value)],...(x.edited?[[t('edited'),formatDate(x.edited)]]:[]),['Hash','…']].flatMap(([k,v])=>[el('dt',k),el('dd',v)]));
   const h=$('entry').lastChild;h.style.font='12px monospace';
@@ -1025,8 +1075,26 @@ function receipt(x){
   ].join('\n');
   $('receiptShareBtn').onclick=()=>shareText('Standard FC '+no,msg);
   $('receiptImgBtn').onclick=()=>shareReceiptImage(x,publicDesc,h.textContent==='…'?'':h.textContent);
-  $('editBtn').hidden=!admin;$('receipt').showModal();
+  $('editBtn').hidden=!admin;
+  $('deleteTxBtn').hidden=!admin;
+  $('receipt').showModal();
 }
+
+$('deleteTxBtn').onclick=async()=>{
+  if(!admin||!selected||!db||busy)return;
+  if(!confirm(t('deleteTxConfirm')))return;
+  busy=true;$('deleteTxBtn').disabled=true;
+  try{
+    await db.doc('tx/'+selected.id).delete();
+    $('receipt').close();
+    status(t('txDeleted'));
+  }catch(err){
+    $('receipt').close();
+    openInfo(t('deleteFailedTitle'),t('deleteFailedText'));
+  }finally{
+    busy=false;$('deleteTxBtn').disabled=false;
+  }
+};
 
 function search(){
   const q=$('search').value.toLowerCase();
@@ -1048,20 +1116,31 @@ function showTab(tName){
   }
 }
 
-function cancelEdit(){edit=null;$('f').reset();$('txMember').value='';$('saveTxBtn').textContent=t('saveTx')}
+function cancelEdit(){edit=null;$('f').reset();$('txMember').value='';$('txMemberLabel').textContent=t('noMemberOpt');$('saveTxBtn').textContent=t('saveTx')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cancelEdit();showTab(b.dataset.t)});
 $('search').oninput=search;
 function openDues(){$('menu').open=false;$('duesInput').value=dues||'';$('duesBox').showModal()}
 $('duesBtn').onclick=openDues;
 $('duesForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const amount=Math.round(Number($('duesInput').value));if(!Number.isFinite(amount)||amount<=0)return;$('duesBox').close();try{await db.doc('settings/dues').set({amount});status(t('saved'))}catch(err){status(t('saveFailed'))}};
-$('editBtn').onclick=()=>{$('receipt').close();edit=selected;$('type').value=edit.value>0?'1':'-1';$('txMember').value=edit.member||'';$('desc').value=edit.desc;$('amount').value=Math.abs(edit.value);$('saveTxBtn').textContent=t('saveChanges');showTab('record')};
+$('editBtn').onclick=()=>{
+  $('receipt').close();
+  edit=selected;
+  $('type').value=edit.value>0?'1':'-1';
+  $('txMember').value=edit.member||'';
+  $('txMemberLabel').textContent=edit.member?getPlayerName(edit.member):t('noMemberOpt');
+  $('desc').value=edit.desc;
+  $('amount').value=Math.abs(edit.value);
+  $('saveTxBtn').textContent=t('saveChanges');
+  showTab('record');
+};
 $('f').onsubmit=async e=>{
   e.preventDefault();
   const amt=Math.round(Number($('amount').value));
   if(!Number.isFinite(amt)||amt<=0)return;
   const member=$('txMember').value;
+  const memberName=member?getPlayerName(member):'';
   let desc=$('desc').value.trim();
-  if(member&&!desc.includes(member))desc=desc+' '+member;
+  if(memberName&&!desc.toLowerCase().includes(memberName.toLowerCase()))desc=desc+' '+memberName;
   const entry={desc,value:Number($('type').value)*amt,member:member||''};
   if(await save(entry,edit)){cancelEdit();showTab('history')}
 };
