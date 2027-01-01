@@ -146,20 +146,22 @@
       .scorer-pill{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
       .scorer-pill.top{background:var(--red);border-color:var(--red);color:#fff}
       .club-empty{margin:0;font-size:.82rem;color:var(--mut)}
-      #clubFooter{margin-top:auto;background:var(--bar);border-top:3px solid var(--gold);color:#e5e7eb;padding:16px 14px;font-size:.8rem}
-      .club-ft-inner{max-width:720px;margin:0 auto;display:grid;gap:12px}
-      .club-ft-brand{display:flex;align-items:center;gap:10px}
-      .club-ft-brand img{width:34px;height:34px;object-fit:contain}
-      .club-ft-brand b{display:block;color:#fff;font-size:.9rem}
-      .club-ft-brand span{color:#cbd5e1;font-size:.75rem}
-      .club-ft-col h4{margin:0 0 6px;color:#fff;font-size:.78rem}
+      #clubFooter{position:relative;overflow:hidden;margin-top:auto;background:var(--card);border-top:3px solid var(--gold);color:var(--ink);padding:18px 16px;font-size:.8rem}
+      .club-ft-wm{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:150px;height:150px;object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
+      .club-ft-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;display:grid;gap:12px}
+      .club-ft-brand{display:flex;align-items:center;gap:12px}
+      .club-ft-brand img{width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+      .club-ft-brand b{display:block;color:var(--ink);font-size:.96rem}
+      .club-ft-brand span{color:var(--mut);font-size:.76rem}
+      .club-ft-col h4{margin:0 0 6px;color:var(--ink);font-size:.78rem}
       .club-ft-links{display:flex;flex-wrap:wrap;gap:10px}
-      .club-ft-links button,.club-ft-links a{border:0;background:none;padding:0;color:#cbd5e1;font-size:.78rem;text-decoration:none;cursor:pointer}
-      .club-ft-links button:hover,.club-ft-links a:hover{color:var(--gold)}
-      .club-ft-site{color:var(--gold);font-weight:700;text-decoration:none}
+      .club-ft-links button,.club-ft-links a{border:0;background:none;padding:0;color:var(--mut);font-size:.78rem;text-decoration:none;cursor:pointer}
+      .club-ft-links button:hover,.club-ft-links a:hover{color:#a6843e}
+      .club-ft-site{color:#a6843e;font-weight:700;text-decoration:none}
+      @media(max-width:600px){.club-ft-wm{width:105px;height:105px;right:-6px;opacity:.45}}
       @media(min-width:900px){
-        #clubFooter{padding:22px 24px}
-        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .8fr;align-items:start}
+        #clubFooter{padding:24px 24px}
+        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .8fr;align-items:start;padding-right:170px}
       }
       #playerDlg{width:min(380px,94vw);max-height:90vh;overflow-y:auto}
       .pf-top{display:flex;gap:14px;align-items:center;margin:10px 0 12px}
@@ -199,7 +201,7 @@
       extra.id = 'clubExtra';
       const statusLine = main.querySelector('.status-line');
       if (statusLine) main.insertBefore(extra, statusLine);
-      else main.appendChild(extra);
+      else main.append(extra);
     }
     if (!document.getElementById('clubFooter')) {
       const ft = document.createElement('footer');
@@ -359,11 +361,18 @@
   function renderFooter() {
     const ft = document.getElementById('clubFooter');
     if (!ft) return;
+
+    const wm = document.createElement('img');
+    wm.className = 'club-ft-wm';
+    wm.src = 'logo-pixel-gold.png';
+    wm.alt = '';
+    wm.setAttribute('aria-hidden', 'true');
+
     const inner = el('div', '', 'club-ft-inner');
 
     const brand = el('div', '', 'club-ft-brand');
     const logo = document.createElement('img');
-    logo.src = 'logo.png';
+    logo.src = 'logo-pixel-gold.png';
     logo.alt = 'Standard FC';
     const bt = el('div');
     bt.append(el('b', 'Standard FC'), el('span', tr('footerDesc')));
@@ -396,7 +405,7 @@
     ctCol.append(a);
 
     inner.append(brand, navCol, ctCol);
-    ft.replaceChildren(inner);
+    ft.replaceChildren(wm, inner);
   }
 
   async function compressPhoto(file) {
