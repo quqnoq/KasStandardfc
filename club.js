@@ -230,8 +230,8 @@
       .scorer-pill{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
       .scorer-pill.top{background:var(--red);border-color:var(--red);color:#fff}
       .club-empty{position:relative;z-index:1;margin:0;font-size:.82rem;color:var(--mut)}
-      #clubFooter{position:relative;overflow:hidden;margin-top:auto;background:var(--card);border-top:3px solid var(--gold);color:var(--ink);padding:18px 16px;font-size:.8rem}
-      .club-ft-wm{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:78px;height:78px;max-height:calc(100% - 16px);object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
+      #clubFooter{position:relative;overflow:hidden;margin-top:auto;background:var(--card);border-top:3px solid var(--gold);color:var(--ink);padding:20px 16px;min-height:110px;font-size:.8rem}
+      .club-ft-wm{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:68px;height:68px;max-height:calc(100% - 28px);object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
       .club-ft-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;display:grid;gap:12px}
       .club-ft-brand b{display:block;color:var(--ink);font-size:.98rem}
       .club-ft-brand span{color:var(--mut);font-size:.76rem}
@@ -245,11 +245,12 @@
       .club-ft-ig:hover,.club-ft-site:hover{color:#202938}
       .club-ft-ig svg{width:15px;height:15px;flex:none}
       @media(max-width:600px){
-        .club-ft-wm{width:96px;height:96px;max-height:calc(100% - 16px);right:16px;opacity:.55}
-        .club-ft-inner{padding-right:112px}
+        .club-ft-wm{width:76px;height:76px;max-height:calc(100% - 28px);right:16px;opacity:.55}
+        .club-ft-inner{padding-right:104px}
       }
       @media(min-width:900px){
-        #clubFooter{padding:24px 24px;min-height:110px}
+        #clubFooter{padding:24px 24px;min-height:118px}
+        .club-ft-wm{width:72px;height:72px;right:28px}
         .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .9fr;align-items:start;padding-right:124px}
       }
       #playerDlg{width:min(380px,94vw);max-height:90vh;overflow-y:auto}
