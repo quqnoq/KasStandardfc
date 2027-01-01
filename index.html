@@ -751,7 +751,7 @@ async function shareMatchImage(m){
   ctx.fillStyle=th.badge;roundRect(ctx,W/2-170,86,340,62,31);ctx.fill();
   ctx.fillStyle=th.badge===th.gold?th.vsText:'#fff';
   ctx.font='700 30px "Source Sans 3", system-ui, sans-serif';
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('MATCHDAY',W/2,118);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(hasScore(m)?'FULL TIME':'MATCHDAY',W/2,118);
   ctx.fillStyle=th.gold;ctx.font='700 54px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('STANDARD FC',W/2,206);
   const [homeLogo,awayLogo]=await Promise.all([loadImg('logo.png'),loadImg(m.logo)]);
@@ -803,18 +803,12 @@ async function shareMatchImage(m){
   const qrDrawn=drawQr(ctx,SITE_URL,W-90-136,1172,136,th.gold);
   if(qrDrawn){
     ctx.textAlign='left';
-    ctx.fillStyle='rgba(255,255,255,0.82)';
-    ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
-    ctx.fillText(lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',90,1222);
-    ctx.fillStyle=th.gold;ctx.font='700 32px "Source Sans 3", system-ui, sans-serif';
-    ctx.fillText('standardfc.my.id',90,1274);
+    ctx.fillStyle=th.gold;ctx.font='700 34px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillText('standardfc.my.id',90,1240);
   }else{
     ctx.textAlign='center';
-    ctx.fillStyle='rgba(255,255,255,0.78)';
-    ctx.font='600 30px "Source Sans 3", system-ui, sans-serif';
-    ctx.fillText(lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',W/2,1218);
-    ctx.fillStyle=th.gold;ctx.font='700 32px "Source Sans 3", system-ui, sans-serif';
-    ctx.fillText('standardfc.my.id',W/2,1274);
+    ctx.fillStyle=th.gold;ctx.font='700 34px "Source Sans 3", system-ui, sans-serif';
+    ctx.fillText('standardfc.my.id',W/2,1240);
   }
   c.toBlob(async blob=>{
     if(!blob)return status(t('shareFailed'));
@@ -873,7 +867,6 @@ function renderMatches(){
     '👕 '+t('jersey')+' : '+(m.jersey||'-'),
     '💰 '+t('duesRp').replace(' (Rp)','')+' : '+rp(Number(m.iuran)||0),
     '',
-    lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',
     '🔗 '+SITE_URL
   ].join('\n');
   box.replaceChildren(
