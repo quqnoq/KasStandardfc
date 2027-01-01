@@ -231,7 +231,7 @@
       .scorer-pill.top{background:var(--red);border-color:var(--red);color:#fff}
       .club-empty{position:relative;z-index:1;margin:0;font-size:.82rem;color:var(--mut)}
       #clubFooter{position:relative;overflow:hidden;margin-top:auto;background:var(--card);border-top:3px solid var(--gold);color:var(--ink);padding:18px 16px;font-size:.8rem}
-      .club-ft-wm{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:146px;height:146px;object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
+      .club-ft-wm{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:78px;height:78px;max-height:calc(100% - 16px);object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
       .club-ft-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;display:grid;gap:12px}
       .club-ft-brand b{display:block;color:var(--ink);font-size:.98rem}
       .club-ft-brand span{color:var(--mut);font-size:.76rem}
@@ -245,12 +245,12 @@
       .club-ft-ig:hover,.club-ft-site:hover{color:#202938}
       .club-ft-ig svg{width:15px;height:15px;flex:none}
       @media(max-width:600px){
-        .club-ft-wm{width:96px;height:96px;right:16px;opacity:.55}
+        .club-ft-wm{width:96px;height:96px;max-height:calc(100% - 16px);right:16px;opacity:.55}
         .club-ft-inner{padding-right:112px}
       }
       @media(min-width:900px){
-        #clubFooter{padding:24px 24px}
-        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .9fr;align-items:start;padding-right:176px}
+        #clubFooter{padding:24px 24px;min-height:110px}
+        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .9fr;align-items:start;padding-right:124px}
       }
       #playerDlg{width:min(380px,94vw);max-height:90vh;overflow-y:auto}
       .pf-top{display:flex;gap:14px;align-items:center;margin:10px 0 12px}
