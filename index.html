@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
 <title>Standard FC - Club Treasury</title>
-<meta name="description" content="Official Standard FC treasury: balance, income, expenses and member dues.">
+<meta name="description" content="Official Standard FC website: gallery, squad, match schedule and club treasury.">
 <link rel="canonical" href="https://standardfc.my.id/">
 <link rel="icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#202938">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e5e5dc;--card:#f1f1e8;--ink:#232428;--mut:#686a69;--line:#d4d4c8;--red:#C4133F;--bar:#202938;--on:#fff;--green:#197a4b;--gold:#D4AF63;--tab-bg:#eaeae0;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;--tab-bg:#1a1c20;color-scheme:dark}}
-:root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;--tab-bg:#1a1c20;color-scheme:dark}
+:root{--bg:#e5e5dc;--card:#f1f1e8;--ink:#232428;--mut:#686a69;--line:#d4d4c8;--red:#C4133F;--bar:#202938;--on:#fff;--green:#197a4b;--gold:#D4AF63;--gold-dk:#9e7a30;--tab-bg:#eaeae0;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root.dark{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;--gold-dk:#D4AF63;--tab-bg:#1a1c20;color-scheme:dark}}
+:root.dark2{--bg:#141518;--card:#1f2125;--ink:#ebecee;--mut:#a5a9b0;--line:#34373d;--red:#d9989b;--bar:#30333a;--green:#6fcf9f;--gold-dk:#D4AF63;--tab-bg:#1a1c20;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 'Source Sans 3',system-ui,sans-serif}
 .top{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:4px solid var(--gold);color:var(--on);padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
@@ -38,20 +38,12 @@ input::placeholder,textarea::placeholder{color:#797873}
 button{cursor:pointer;transition:transform .1s}button:disabled{opacity:.45;cursor:default}button:active,.clickable:active{transform:scale(.96)}
 button,summary,.clickable{-webkit-tap-highlight-color:transparent}
 main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28px;display:grid;gap:10px;align-content:start}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--red)}
-.stats div{background:var(--card);padding:6px 10px}
-.stats small{display:block;color:var(--mut);font-size:.72rem}
-.stats b{display:block;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums}
 #chartsGrid{display:grid;grid-template-columns:1fr;gap:10px}
 .chart-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .chart-title{font-weight:700;font-size:.9rem;color:var(--ink);margin:0;line-height:1.2}
 .chart-sub{font-size:.72rem;color:var(--mut);margin:2px 0 0}
-.chart-pill{font-size:.72rem;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.chart-modes{display:flex;gap:4px}
-.chart-modes button{padding:3px 9px;font-size:.72rem;font-weight:600;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--mut)}
-.chart-modes button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.chart-box{position:relative;height:180px;width:100%}
+.chart-pill{font-size:.74rem;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .donut-wrap{position:relative;height:150px;width:100%;display:grid;place-items:center}
 .donut-center{position:absolute;text-align:center;pointer-events:none}
 .donut-center b{display:block;font-size:1.35rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -63,21 +55,21 @@ main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28
 .dot.paid{background:var(--green)}.dot.pending{background:#d4d4c8}
 .content-col{min-width:0}
 nav{position:relative;display:flex;background:var(--tab-bg);border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:6px 6px 0 0;overflow:hidden}
-nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:#C4133F;border-radius:4px 4px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
-nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:4px 4px 0 0;padding:7px 8px;font-size:.82rem;font-weight:600;color:var(--mut);transition:color .25s;-webkit-tap-highlight-color:transparent}
+nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,4));background:#C4133F;border-radius:4px 4px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
+nav button,nav button[aria-pressed=true]{position:relative;flex:1;background:transparent;border:0;border-radius:4px 4px 0 0;padding:7px 6px;font-size:.82rem;font-weight:600;color:var(--mut);transition:color .25s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 nav button[aria-pressed=true]{color:var(--on)}
 nav button:active{transform:none}
 [aria-pressed=true],.go{background:#C4133F;color:var(--on);border-color:#C4133F}
 section{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0;padding:0 10px}
 #history{max-height:232px;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#gallery{padding:10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:.82rem;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.row-actions{display:flex;align-items:center;gap:8px}
+.row-actions{display:flex;align-items:center;gap:6px}
 .del-m{border:0;background:none;color:var(--mut);padding:2px 6px;font-size:1rem;line-height:1}
 small{display:block;color:var(--mut)}
 section p{margin:0;padding:5px 0;font-size:.82rem;border-bottom:1px solid var(--line);color:var(--ink)}
 section p:last-child{border-bottom:0}
-.st,.st:disabled{border:0;background:none;padding:0;opacity:1;color:var(--mut);font-weight:600}.st.in{color:var(--green)}
 .in{color:var(--green);font-weight:600}.out{color:var(--red);font-weight:600}
 form{display:grid;gap:8px;padding:12px 0}
 .sub-form{border-top:2px solid var(--line);margin-top:4px;padding-top:10px}
@@ -87,7 +79,6 @@ form{display:grid;gap:8px;padding:12px 0}
 .clickable{cursor:pointer}.clickable:focus-visible{outline:2px solid #C4133F}
 .status-line{margin:0}
 #status{font-size:.76rem}
-#balance,#paid{color:var(--ink)}
 .match-box,.req-box{border-bottom:2px solid var(--line);padding:10px 0 8px;margin-bottom:4px}
 .match-btn{display:block;width:100%;margin:0 0 8px;text-align:left}
 .match-card{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:8px 0;text-align:left;padding:9px 11px}
@@ -133,9 +124,6 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
 #loginBox form[method=dialog] button{background:none;color:#686a69;border:0;font-weight:400}
 
 @media(min-width:720px){
-  .stats{grid-template-columns:repeat(4,1fr);gap:1px}
-  .stats div{padding:10px 14px}
-  .stats b{font-size:1.2rem}
   #search{flex:0 1 260px;padding:6px 14px}
 }
 @media(min-width:900px){
@@ -145,13 +133,12 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
   .top img{width:38px;height:38px}
   #menu .entry{left:auto;right:0;top:calc(100% + 14px);width:240px;height:auto;border-radius:4px;overflow:hidden;border:1px solid #0002}
   #menu .entry button{text-align:left;padding:12px 16px}
-  main{max-width:1160px;padding:20px 24px 40px;gap:14px;grid-template-rows:auto auto auto auto;align-content:start}
-  #chartsGrid{display:grid!important;grid-template-columns:1.6fr 1fr;gap:12px}
+  main{max-width:1160px;padding:20px 24px 40px;gap:14px;align-content:start}
   .chart-card{padding:14px 16px}
-  .chart-box{height:205px}
   .donut-wrap{height:160px}
   nav button,nav button[aria-pressed=true]{padding:9px 14px;font-size:.88rem}
   section{padding:4px 16px 10px}
+  #gallery{padding:14px 16px}
   #history{max-height:275px}
   .row{padding:8px 0;font-size:.88rem}
 }
@@ -160,23 +147,18 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
 <body>
 <div class="top"><div><img src="logo.png" alt="Standard FC logo"><h1 translate="no" class="notranslate">Standard FC</h1><input id="search" type="search" aria-label="Search"><details id="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><span class="entry"><button type="button" id="loginBtn"></button><button type="button" id="reqMatchMenuBtn"></button><button type="button" id="duesBtn" hidden></button><button type="button" id="addMatchBtn" hidden></button><button type="button" id="langBtn"></button></span></details></div></div>
 <main>
-<div class="stats">
-  <div><small id="lblBalance"></small><b id="balance"></b></div>
-  <div><small id="lblIncome"></small><b id="income" class="in"></b></div>
-  <div><small id="lblExpense"></small><b id="expense" class="out"></b></div>
-  <div><small id="lblPaid"></small><b id="paid"></b></div>
-</div>
-
 <div class="content-col">
 <nav>
-<button data-t="history" aria-pressed="true"></button>
+<button data-t="gallery" aria-pressed="true"></button>
 <button data-t="team" aria-pressed="false"></button>
 <button data-t="about" aria-pressed="false"></button>
+<button data-t="history" aria-pressed="false"></button>
 <button data-t="record" aria-pressed="false" hidden></button>
 </nav>
-<section id="history"></section>
+<section id="gallery"></section>
 <section id="team" hidden></section>
 <section id="about" hidden><div id="matchBox" class="match-box"></div><div id="reqBox" class="req-box" hidden></div><p><span id="lblDuesInfo"></span> <b id="duesInfo"></b></p><p><span id="lblMemberInfo"></span> <b id="memberInfo"></b></p><p id="lblOnlyTreasurer"></p></section>
+<section id="history" hidden></section>
 <section id="record" hidden>
 <form id="f">
 <select id="type" aria-label="Type"><option value="1" id="optIn"></option><option value="-1" id="optOut"></option></select>
@@ -194,22 +176,11 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
 </section>
 </div>
 
-<div id="chartsGrid">
-  <div class="chart-card">
-    <div class="chart-head">
-      <div><p class="chart-title" id="lblTrendTitle"></p><p class="chart-sub" id="lblTrendSub"></p></div>
-      <span class="chart-pill" id="trendPill">Rp0</span>
-    </div>
-    <div id="trendModes" class="chart-modes">
-      <button type="button" data-mode="daily" aria-pressed="true"></button>
-      <button type="button" data-mode="monthly" aria-pressed="false"></button>
-      <button type="button" data-mode="yearly" aria-pressed="false"></button>
-    </div>
-    <div class="chart-box"><canvas id="balanceChart"></canvas></div>
-  </div>
+<div id="chartsGrid" hidden>
   <div class="chart-card">
     <div class="chart-head">
       <div><p class="chart-title" id="lblDuesChartTitle"></p><p class="chart-sub" id="lblDuesChartSub"></p></div>
+      <span class="chart-pill" id="balancePill">Rp0</span>
     </div>
     <div class="donut-wrap">
       <canvas id="duesChart"></canvas>
@@ -236,7 +207,7 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
   <form method="dialog"><button id="receiptCloseBtn"></button></form>
 </dialog>
 <dialog id="duesBox"><h2 id="lblDuesTitle"></h2><form id="duesForm"><input id="duesInput" type="number" min="1" inputmode="numeric" required><button id="duesSaveBtn"></button></form><form method="dialog"><button id="duesCloseBtn"></button></form></dialog>
-<dialog id="loginBox"><h2 id="lblSignIn"></h2><form id="loginForm"><input id="email" type="email" autocomplete="username" required><input id="password" type="password" autocomplete="current-password" required><button id="loginSubmitBtn"></button></form><form method="dialog"><button id="loginCloseBtn"></button></form></dialog>
+<dialog id="loginBox"><h2 id="lblSignIn"></h2><form id="loginForm"><input id="email" type="email" autocomplete="username" required><input id="password" type="password" autocomplete="current-password" required><button id="loginSubmitBtn"></button></form><form method="dialog"><button type="submit" id="loginCloseBtn"></button></form></dialog>
 <dialog id="matchDlg">
   <h2 id="lblMatchTitle"></h2>
   <p id="matchErr" hidden style="color:#C4133F;font-size:.85rem;margin:4px 0 0"></p>
@@ -284,7 +255,6 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
 <div id="offline" hidden style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:20px"><h2 id="lblOfflineTitle"></h2><p id="lblOfflineText"></p></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="charts.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -295,18 +265,17 @@ const REQ_COOLDOWN_MS=300000;
 
 const I18N={
   en:{
-    search:'Search transactions or members',balance:'Balance',income:'Income',expenses:'Expenses',duesPaid:'Dues paid',
-    tabHistory:'History',tabTeam:'Team',tabAbout:'Info',tabRecord:'Record',
+    search:'Search players or transactions',balance:'Balance',
+    tabGallery:'Gallery',tabHistory:'History',tabTeam:'Team',tabAbout:'Info',tabRecord:'Record',
     login:'Log in',logout:'Log out',duesAmount:'Dues amount',createMatch:'Create match',requestMatch:'Request match',langToggle:'Language: EN → ID',
     duesLabel:'Dues:',membersLabel:'Members:',notSet:'Not set yet',onlyTreasurer:'Only the treasurer can add or change records.',
     incomeOpt:'Income',expenseOpt:'Expense',descPh:'Description',amountPh:'Amount (Rp)',saveTx:'Save transaction',saveChanges:'Save changes',
-    noMemberOpt:'General (no member)',addMemberTitle:'Add members (private name → random code)',memberNamePh:'One name per line or comma-separated (e.g. Alice, Bob)',addMemberBtn:'Add members',
-    addMemberHint:'Names are only visible to admin. Public history and team list show only the 6-character codes.',
+    noMemberOpt:'General (no member)',addMemberTitle:'Add members',memberNamePh:'One name per line or comma-separated (e.g. Alice, Bob)',addMemberBtn:'Add members',
+    addMemberHint:'New member names appear in the Team tab.',
     noMembers:'No members yet.',memberAdded:'Members added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
     paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
-    trendTitle:'Balance Trend',trendSub:'Cumulative treasury balance',modeDaily:'Daily',modeMonthly:'Monthly',modeYearly:'Yearly',
-    duesChartTitle:'Dues Paid Progress',duesChartSub:'Member dues collection',legendPaid:'Paid',legendPending:'Pending',membersUnit:'members',startLabel:'Start',
+    duesChartTitle:'Dues Paid Progress',duesChartSub:'Member dues collection',legendPaid:'Paid',legendPending:'Pending',membersUnit:'members',
     close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',send:'Send',sending:'Sending…',
     share:'Share',shareImg:'Share poster',shareReceipt:'Share receipt',shareReceiptImg:'Share receipt image',copied:'Copied to clipboard.',shareFailed:'Could not share.',
     signIn:'Sign in',emailPh:'Email',passPh:'Password',wrongCreds:'Wrong email or password.',notAdmin:'This account is not an admin.',notConnected:'The data is not connected yet.',
@@ -326,18 +295,17 @@ const I18N={
     offlineTitle:'No internet connection',offlineText:'Please reconnect to continue.'
   },
   id:{
-    search:'Cari transaksi atau anggota',balance:'Saldo',income:'Pemasukan',expenses:'Pengeluaran',duesPaid:'Sudah iuran',
-    tabHistory:'Riwayat',tabTeam:'Tim',tabAbout:'Info',tabRecord:'Catat',
+    search:'Cari pemain atau transaksi',balance:'Saldo',
+    tabGallery:'Galeri',tabHistory:'Riwayat',tabTeam:'Tim',tabAbout:'Info',tabRecord:'Catat',
     login:'Masuk',logout:'Keluar',duesAmount:'Nominal iuran',createMatch:'Buat pertandingan',requestMatch:'Ajukan pertandingan',langToggle:'Bahasa: ID → EN',
     duesLabel:'Iuran:',membersLabel:'Anggota:',notSet:'Belum diatur',onlyTreasurer:'Hanya bendahara yang dapat menambah atau mengubah data.',
     incomeOpt:'Pemasukan',expenseOpt:'Pengeluaran',descPh:'Keterangan',amountPh:'Jumlah (Rp)',saveTx:'Simpan transaksi',saveChanges:'Simpan perubahan',
-    noMemberOpt:'Umum (tanpa anggota)',addMemberTitle:'Tambah anggota (nama privat → kode acak)',memberNamePh:'Satu nama per baris atau pisah koma (mis. Alice, Bob)',addMemberBtn:'Tambah anggota',
-    addMemberHint:'Nama hanya terlihat oleh admin. Riwayat transaksi dan daftar publik hanya menampilkan kode acak 6 karakter.',
+    noMemberOpt:'Umum (tanpa anggota)',addMemberTitle:'Tambah anggota',memberNamePh:'Satu nama per baris atau pisah koma (mis. Alice, Bob)',addMemberBtn:'Tambah anggota',
+    addMemberHint:'Nama anggota tampil di tab Tim.',
     noMembers:'Belum ada anggota.',memberAdded:'Anggota ditambahkan: ',memberDeleted:'Anggota dihapus.',deleteMemberConfirm:'Hapus anggota ini?',
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
     paid:'Lunas ✓',markPaid:'Tandai lunas',unpaid:'Belum bayar',duesCancelled:'Batal iuran ',duesPrefix:'Iuran ',
-    trendTitle:'Tren Saldo',trendSub:'Akumulasi saldo kas klub',modeDaily:'Harian',modeMonthly:'Bulanan',modeYearly:'Tahunan',
-    duesChartTitle:'Progres Iuran',duesChartSub:'Pengumpulan iuran anggota',legendPaid:'Lunas',legendPending:'Belum',membersUnit:'anggota',startLabel:'Awal',
+    duesChartTitle:'Progres Iuran',duesChartSub:'Pengumpulan iuran anggota',legendPaid:'Lunas',legendPending:'Belum',membersUnit:'anggota',
     close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',send:'Kirim',sending:'Mengirim…',
     share:'Bagikan',shareImg:'Bagikan poster',shareReceipt:'Bagikan struk',shareReceiptImg:'Bagikan gambar struk',copied:'Tersalin ke clipboard.',shareFailed:'Gagal membagikan.',
     signIn:'Masuk',emailPh:'Email',passPh:'Kata sandi',wrongCreds:'Email atau kata sandi salah.',notAdmin:'Akun ini bukan admin.',notConnected:'Data belum terhubung.',
@@ -371,12 +339,11 @@ const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const locale=()=>lang==='id'?'id-ID':'en-GB';
 
 let db=null,admin=false,tx=[],edit=null,selected=null,busy=false,ready=false,dues=0;
-let members=[],privateNames={},unsubPrivate=null,unsubReqs=null;
+let members=[],memberNames={},privateNames={},unsubPrivate=null,unsubReqs=null;
 let matches=[],openMatchId=null,editMatchId=null,approveReqId=null,logoData='',matchesFailed=false,matchSaving=false;
-let matchReqs=[],reqSaving=false;
+let matchReqs=[],reqSaving=false,duesChartInst=null;
 
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US'),signed=n=>(n<0?'−':'+')+rp(n);
-const rpShort=n=>{const a=Math.abs(n),s=n<0?'−':'';if(a>=1e6)return s+'Rp'+(a/1e6).toFixed(a%1e6===0?0:1)+'M';if(a>=1e3)return s+'Rp'+Math.round(a/1e3)+'K';return s+'Rp'+a};
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function row(a,b){const r=el('div','','row');r.append(el('div',a),b);return r}
 const total=k=>tx.filter(x=>x.member===k).reduce((s,x)=>s+(Number(x.value)||0),0),paid=k=>total(k)>0;
@@ -387,6 +354,7 @@ const now=()=>new Date().toTimeString().slice(0,5);
 const status=txt=>$('status').textContent=txt;
 const hasScore=m=>m&&m.skorHome!==undefined&&m.skorHome!==''&&m.skorAway!==undefined&&m.skorAway!=='';
 const formatScore=m=>hasScore(m)?`${m.skorHome} : ${m.skorAway}`:'-- : --';
+const getPlayerName=code=>privateNames[code]||memberNames[code]||code;
 
 function normalizeWa(raw){
   let d=String(raw||'').replace(/\D/g,'');
@@ -407,18 +375,6 @@ function genMemberCode(extraUsed){
   return 'P-'+Date.now().toString(16).slice(-6).toUpperCase();
 }
 
-function maskPrivateNames(text){
-  let out=String(text||'');
-  if(!admin)return out;
-  Object.entries(privateNames).forEach(([code,name])=>{
-    if(name&&name.length>=2){
-      const esc=name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-      out=out.replace(new RegExp('\\b'+esc+'\\b','gi'),code);
-    }
-  });
-  return out;
-}
-
 function renderMemberSelect(){
   const sel=$('txMember');
   const current=sel.value;
@@ -426,7 +382,8 @@ function renderMemberSelect(){
   members.forEach(code=>{
     const o=document.createElement('option');
     o.value=code;
-    o.textContent=(admin&&privateNames[code])?`${privateNames[code]} (${code})`:code;
+    const nm=getPlayerName(code);
+    o.textContent=nm!==code?`${nm} (${code})`:code;
     opts.push(o);
   });
   sel.replaceChildren(...opts);
@@ -436,19 +393,14 @@ function renderMemberSelect(){
 function applyStaticLang(){
   document.documentElement.lang=lang;
   $('search').placeholder=t('search');
-  $('lblBalance').textContent=t('balance');
-  $('lblIncome').textContent=t('income');
-  $('lblExpense').textContent=t('expenses');
-  $('lblPaid').textContent=t('duesPaid');
-  $('lblTrendTitle').textContent=t('trendTitle');
-  $('lblTrendSub').textContent=t('trendSub');
   $('lblDuesChartTitle').textContent=t('duesChartTitle');
   $('lblDuesChartSub').textContent=t('duesChartSub');
   $('lblLegendPaid').textContent=t('legendPaid');
   $('lblLegendPending').textContent=t('legendPending');
-  document.querySelector('[data-t=history]').textContent=t('tabHistory');
+  document.querySelector('[data-t=gallery]').textContent=t('tabGallery');
   document.querySelector('[data-t=team]').textContent=t('tabTeam');
   document.querySelector('[data-t=about]').textContent=t('tabAbout');
+  document.querySelector('[data-t=history]').textContent=t('tabHistory');
   document.querySelector('[data-t=record]').textContent=t('tabRecord');
   $('reqMatchMenuBtn').textContent=t('requestMatch');
   $('duesBtn').textContent=t('duesAmount');
@@ -516,10 +468,34 @@ $('langBtn').onclick=()=>{
   draw();
 };
 
-function renderCharts(){
-  if(window.SFCCharts){
-    window.SFCCharts.render({tx,members,paid,t,locale,rp,rpShort,today,formatDate});
+function renderDuesDonut(balance){
+  $('balancePill').textContent=t('balance')+' '+(balance<0?'−':'')+rp(balance);
+  const totalM=members.length;
+  const paidM=members.filter(paid).length;
+  const pendM=Math.max(0,totalM-paidM);
+  const pct=totalM?Math.round(paidM/totalM*100):0;
+  $('duesPct').textContent=pct+'%';
+  $('duesRatio').textContent=paidM+' / '+totalM;
+  $('legendPaidVal').textContent=paidM+' '+t('membersUnit');
+  $('legendPendingVal').textContent=pendM+' '+t('membersUnit');
+  const cv=$('duesChart');
+  if(!cv||!window.Chart)return;
+  const cs=getComputedStyle(document.documentElement);
+  const green=cs.getPropertyValue('--green').trim()||'#197a4b';
+  const track='#d4d4c8';
+  const data=totalM?[paidM,pendM]:[0,1];
+  const colors=totalM?[green,track]:[track,track];
+  if(duesChartInst){
+    duesChartInst.data.datasets[0].data=data;
+    duesChartInst.data.datasets[0].backgroundColor=colors;
+    duesChartInst.update('none');
+    return;
   }
+  duesChartInst=new Chart(cv.getContext('2d'),{
+    type:'doughnut',
+    data:{labels:[t('legendPaid'),t('legendPending')],datasets:[{data,backgroundColor:colors,borderWidth:0,hoverOffset:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{enabled:false}},animation:{duration:350}}
+  });
 }
 
 function showReqErr(msg){$('reqErr').textContent=msg;$('reqErr').hidden=!msg}
@@ -582,27 +558,19 @@ function renderReqs(){
   const cards=matchReqs.map(r=>{
     const card=el('div','','req-card');
     card.append(el('b','Standard FC vs '+(r.lawan||'TBD')));
-    const details=[
-      r.tanggal?formatDate(r.tanggal):'-',
-      r.jam?r.jam+' WIB':'-',
-      r.lapangan||'-',
-      r.jersey||'-'
-    ].join(' · ');
+    const details=[r.tanggal?formatDate(r.tanggal):'-',r.jam?r.jam+' WIB':'-',r.lapangan||'-',r.jersey||'-'].join(' · ');
     card.append(el('span',details,'req-meta'));
     if(r.catatan)card.append(el('span',r.catatan,'req-meta'));
     card.append(el('span','WA: '+(r.wa||'-'),'req-meta'));
-
     const actions=el('div','','req-actions');
     const waMsg=`Hello, thanks for reaching out to Standard FC regarding a friendly match vs ${r.lawan||'your team'} on ${r.tanggal||'-'} at ${r.jam||'-'} WIB (${r.lapangan||'-'}). Let's confirm the details here.`;
     const waLink=el('a',t('reqChatWa'),'btn-wa');
     waLink.href=`https://wa.me/${normalizeWa(r.wa)}?text=${encodeURIComponent(waMsg)}`;
     waLink.target='_blank';
     waLink.rel='noopener noreferrer';
-
     const okBtn=el('button',t('reqApprove'),'btn-ok');
     okBtn.type='button';
     okBtn.onclick=()=>openMatchForm(null,r);
-
     const noBtn=el('button',t('reqReject'),'btn-no');
     noBtn.type='button';
     noBtn.onclick=async()=>{
@@ -610,7 +578,6 @@ function renderReqs(){
       try{await db.doc('match_requests/'+r.id).delete()}
       catch(err){openInfo(t('deleteFailedTitle'),t('deleteFailedText'))}
     };
-
     actions.append(waLink,okBtn,noBtn);
     card.append(actions);
     return card;
@@ -725,26 +692,19 @@ async function shareMatchImage(m){
   const th=POSTER_THEMES[m.posterTheme]||POSTER_THEMES.navy;
   const W=1080,H=1350,c=document.createElement('canvas');
   c.width=W;c.height=H;const ctx=c.getContext('2d');
-
   const bg=ctx.createLinearGradient(0,0,0,H);
   bg.addColorStop(0,th.bg1);bg.addColorStop(0.55,th.bg2);bg.addColorStop(1,th.bg3);
   ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-
   ctx.fillStyle=th.accent;
   ctx.beginPath();ctx.moveTo(0,260);ctx.lineTo(W,120);ctx.lineTo(W,560);ctx.lineTo(0,700);ctx.closePath();ctx.fill();
-
   ctx.fillStyle=th.gold;ctx.fillRect(0,0,W,18);ctx.fillRect(0,H-18,W,18);
-
   ctx.fillStyle=th.badge;roundRect(ctx,W/2-170,86,340,62,31);ctx.fill();
   ctx.fillStyle=th.badge===th.gold?th.vsText:'#fff';
   ctx.font='700 30px "Source Sans 3", system-ui, sans-serif';
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('MATCHDAY',W/2,118);
-
   ctx.fillStyle=th.gold;ctx.font='700 54px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('STANDARD FC',W/2,206);
-
   const [homeLogo,awayLogo]=await Promise.all([loadImg('logo.png'),loadImg(m.logo)]);
-
   function drawLogo(img,cx,cy,label){
     ctx.fillStyle='rgba(255,255,255,0.08)';roundRect(ctx,cx-135,cy-135,270,270,36);ctx.fill();
     ctx.strokeStyle=th.gold;ctx.lineWidth=4;ctx.stroke();
@@ -758,11 +718,9 @@ async function shareMatchImage(m){
     ctx.fillStyle='#fff';ctx.font='700 36px "Source Sans 3", system-ui, sans-serif';
     ctx.fillText(label.slice(0,18),cx,cy+185);
   }
-
   const oppName=m.lawan||'TBD';
   drawLogo(homeLogo,275,455,'Standard FC');
   drawLogo(awayLogo,805,455,oppName);
-
   if(hasScore(m)){
     ctx.fillStyle=th.gold;roundRect(ctx,W/2-95,412,190,86,43);ctx.fill();
     ctx.fillStyle=th.vsText;ctx.font='700 44px "Source Sans 3", system-ui, sans-serif';
@@ -772,10 +730,8 @@ async function shareMatchImage(m){
     ctx.fillStyle=th.vsText;ctx.font='700 44px "Source Sans 3", system-ui, sans-serif';
     ctx.fillText('VS',W/2,458);
   }
-
   ctx.fillStyle='rgba(255,255,255,0.06)';roundRect(ctx,90,730,W-180,410,28);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,0.16)';ctx.lineWidth=2;ctx.stroke();
-
   const rows=[
     [t('date'),m.tanggal?formatDate(m.tanggal):'-'],
     [t('kickOff'),(m.jam||'-')+(m.jam?' WIB':'')],
@@ -794,7 +750,6 @@ async function shareMatchImage(m){
       ctx.beginPath();ctx.moveTo(145,y+35);ctx.lineTo(W-145,y+35);ctx.stroke();
     }
   });
-
   const qrDrawn=drawQr(ctx,SITE_URL,W-90-136,1172,136,th.gold);
   if(qrDrawn){
     ctx.textAlign='left';
@@ -811,7 +766,6 @@ async function shareMatchImage(m){
     ctx.fillStyle=th.gold;ctx.font='700 32px "Source Sans 3", system-ui, sans-serif';
     ctx.fillText('standardfc.my.id',W/2,1274);
   }
-
   c.toBlob(async blob=>{
     if(!blob)return status(t('shareFailed'));
     const slug=oppName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'match';
@@ -839,9 +793,7 @@ function renderMatches(){
     reqBtn.onclick=openReqForm;
     box.replaceChildren(
       title,
-      ...(matches.length
-        ?matches.map(matchCard)
-        :[el('p',matchesFailed?t('matchesFailed'):t('noMatches'))]),
+      ...(matches.length?matches.map(matchCard):[el('p',matchesFailed?t('matchesFailed'):t('noMatches'))]),
       reqBtn
     );
     return;
@@ -860,7 +812,6 @@ function renderMatches(){
   ];
   const list=document.createElement('dl');
   info.forEach(([k,v])=>list.append(el('dt',k),el('dd',v)));
-
   const shareMsg=[
     '⚽ *MATCHDAY — STANDARD FC*',
     '*Standard FC vs '+(m.lawan||'TBD')+'*',
@@ -875,7 +826,6 @@ function renderMatches(){
     lang==='id'?'Jangan lupa hadir tepat waktu!':'See you on the pitch!',
     '🔗 '+SITE_URL
   ].join('\n');
-
   box.replaceChildren(
     matchButton(t('back'),()=>{openMatchId=null;renderMatches()}),
     vs,
@@ -931,12 +881,8 @@ $('matchForm').onsubmit=async e=>{
 };
 
 function draw(){
-  renderCharts();
-  const sum=f=>tx.filter(f).reduce((s,x)=>s+(Number(x.value)||0),0),balance=sum(()=>true);
-  $('balance').textContent=(balance<0?'−':'')+rp(balance);
-  $('income').textContent=rp(sum(x=>(Number(x.value)||0)>0));
-  $('expense').textContent=rp(sum(x=>(Number(x.value)||0)<0));
-  $('paid').textContent=members.filter(paid).length+' / '+members.length;
+  const balance=tx.reduce((s,x)=>s+(Number(x.value)||0),0);
+  renderDuesDonut(balance);
   $('history').replaceChildren(...(tx.length?[...tx].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.no||0)-(a.no||0)).map(x=>{
     const publicDesc=x.member?(x.desc&&x.desc.includes(x.member)?x.desc:((Number(x.value)||0)<0?t('duesCancelled'):t('duesPrefix'))+x.member):x.desc;
     const r=row(publicDesc,el('span',signed(x.value),x.value>0?'in':'out'));
@@ -944,31 +890,12 @@ function draw(){
     r.onclick=()=>receipt(x);r.onkeydown=e=>{if(e.key==='Enter')receipt(x)};return r;
   }):[el('p',ready?t('noTx'):t('loading'))]));
 
-  $('team').replaceChildren(...(members.length?members.map(k=>{
-    const l=paid(k);
-    const label=(admin&&privateNames[k])?`${privateNames[k]} · ${k}`:k;
-    const actions=el('div','','row-actions');
-    const b=el('button',l?t('paid'):admin?t('markPaid'):t('unpaid'),l?'st in':'st');
-    b.disabled=!admin;
-    b.onclick=()=>!l&&!dues?openDues():save({desc:(l?t('duesCancelled'):t('duesPrefix'))+k,value:l?-total(k):dues,member:k});
-    actions.append(b);
-    if(admin){
-      const d=el('button','×','del-m');d.type='button';d.title=t('del');d.setAttribute('aria-label',t('del'));
-      d.onclick=async()=>{
-        if(!confirm(t('deleteMemberConfirm')))return;
-        try{
-          await db.doc('members/'+k).delete();
-          await db.doc('members_private/'+k).delete();
-          status(t('memberDeleted'));
-        }catch(err){status(t('saveFailed'))}
-      };
-      actions.append(d);
-    }
-    return row(label,actions);
-  }):[el('p',ready?t('noMembers'):t('loading'))]));
+  if(window.SFCClub&&typeof window.SFCClub.renderTeam==='function'){
+    window.SFCClub.renderTeam();
+  }
 
   document.querySelector('[data-t=record]').hidden=!admin;
-  document.querySelector('nav').style.setProperty('--n',admin?4:3);
+  document.querySelector('nav').style.setProperty('--n',admin?5:4);
   $('duesInfo').textContent=dues?rp(dues):t('notSet');
   $('memberInfo').textContent=members.length;
   $('loginBtn').textContent=admin?t('logout'):t('login');
@@ -1003,7 +930,7 @@ $('memberForm').onsubmit=async e=>{
     for(const name of names){
       const code=genMemberCode(used);
       used.add(code);
-      batch.set(db.doc('members/'+code),{code,createdAt:nowTs});
+      batch.set(db.doc('members/'+code),{code,name,createdAt:nowTs});
       batch.set(db.doc('members_private/'+code),{code,name,createdAt:nowTs});
     }
     await batch.commit();
@@ -1019,11 +946,9 @@ $('memberForm').onsubmit=async e=>{
 async function shareReceiptImage(x,publicDesc,hashHex){
   const W=900,H=1120,c=document.createElement('canvas');
   c.width=W;c.height=H;const ctx=c.getContext('2d');
-
   ctx.fillStyle='#202938';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#f1f1e8';roundRect(ctx,48,48,W-96,H-96,28);ctx.fill();
   ctx.fillStyle='#C4133F';roundRect(ctx,48,48,W-96,22,[28,28,0,0]);ctx.fill();
-
   const logo=await loadImg('logo.png');
   if(logo){
     const s=Math.min(110/logo.width,110/logo.height),dw=logo.width*s,dh=logo.height*s;
@@ -1032,15 +957,12 @@ async function shareReceiptImage(x,publicDesc,hashHex){
   ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillStyle='#232428';ctx.font='700 42px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('Standard FC',W/2,248);
-
   const isIn=(Number(x.value)||0)>0;
   ctx.fillStyle=isIn?'#197a4b':'#C4133F';
   ctx.font='700 28px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText(isIn?t('inReceipt'):t('outReceipt'),W/2,294);
-
   ctx.strokeStyle='#9ca3af';ctx.lineWidth=2;ctx.setLineDash([8,8]);
   ctx.beginPath();ctx.moveTo(96,336);ctx.lineTo(W-96,336);ctx.stroke();ctx.setLineDash([]);
-
   const rows=[
     [t('number'),'KAS-'+String(x.no||0).padStart(4,'0')],
     [t('date'),when(x)],
@@ -1056,22 +978,18 @@ async function shareReceiptImage(x,publicDesc,hashHex){
     ctx.font='700 28px "Source Sans 3", system-ui, sans-serif';
     ctx.textAlign='right';ctx.fillText(String(v).slice(0,30),W-96,y);
   });
-
   ctx.strokeStyle='#9ca3af';ctx.setLineDash([8,8]);
   ctx.beginPath();ctx.moveTo(96,790);ctx.lineTo(W-96,790);ctx.stroke();ctx.setLineDash([]);
-
   ctx.textAlign='center';ctx.fillStyle='#686a69';
   ctx.font='600 20px "Source Sans 3", system-ui, sans-serif';ctx.fillText('SHA-256',W/2,830);
   ctx.fillStyle='#232428';ctx.font='400 18px monospace';
   const shortHash=hashHex||'';
   ctx.fillText(shortHash.slice(0,32),W/2,864);
   ctx.fillText(shortHash.slice(32),W/2,892);
-
   ctx.fillStyle='#202938';ctx.font='600 24px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText(t('treasurer'),W/2,956);
   ctx.fillStyle='#C4133F';ctx.font='700 26px "Source Sans 3", system-ui, sans-serif';
   ctx.fillText('standardfc.my.id',W/2,1018);
-
   c.toBlob(async blob=>{
     if(!blob)return status(t('shareFailed'));
     const no='KAS-'+String(x.no||0).padStart(4,'0');
@@ -1110,8 +1028,26 @@ function receipt(x){
   $('editBtn').hidden=!admin;$('receipt').showModal();
 }
 
-function search(){const q=$('search').value.toLowerCase();document.querySelectorAll('.row').forEach(r=>r.hidden=!r.firstChild.textContent.toLowerCase().includes(q))}
-function showTab(tName){$('chartsGrid').hidden=tName!=='history';let i=0;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===tName;if(on)b.parentNode.style.setProperty('--i',i);i++;b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
+function search(){
+  const q=$('search').value.toLowerCase();
+  document.querySelectorAll('.row,.team-row').forEach(r=>{
+    const txt=(r.dataset.search||r.textContent||'').toLowerCase();
+    r.hidden=!txt.includes(q);
+  });
+}
+
+function showTab(tName){
+  $('chartsGrid').hidden=tName!=='history';
+  let i=0;
+  for(const b of document.querySelectorAll('nav button')){
+    const on=b.dataset.t===tName;
+    if(on)b.parentNode.style.setProperty('--i',i);
+    i++;
+    b.setAttribute('aria-pressed',on);
+    $(b.dataset.t).hidden=!on;
+  }
+}
+
 function cancelEdit(){edit=null;$('f').reset();$('txMember').value='';$('saveTxBtn').textContent=t('saveTx')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{cancelEdit();showTab(b.dataset.t)});
 $('search').oninput=search;
@@ -1124,7 +1060,7 @@ $('f').onsubmit=async e=>{
   const amt=Math.round(Number($('amount').value));
   if(!Number.isFinite(amt)||amt<=0)return;
   const member=$('txMember').value;
-  let desc=maskPrivateNames($('desc').value.trim());
+  let desc=$('desc').value.trim();
   if(member&&!desc.includes(member))desc=desc+' '+member;
   const entry={desc,value:Number($('type').value)*amt,member:member||''};
   if(await save(entry,edit)){cancelEdit();showTab('history')}
@@ -1142,7 +1078,12 @@ draw();
 if(!window.firebase){status(t('loadFailed'))}else{
   firebase.initializeApp(firebaseConfig);db=firebase.firestore();
   db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;status('');draw()},()=>status(t('loadFailed')));
-  db.collection('members').onSnapshot(s=>{members=s.docs.map(d=>d.id).sort();draw()},()=>status(t('loadFailed')));
+  db.collection('members').onSnapshot(s=>{
+    const mMap={};
+    members=s.docs.map(d=>{const data=d.data()||{};mMap[d.id]=data.name||'';return d.id}).sort((a,b)=>(mMap[a]||a).localeCompare(mMap[b]||b));
+    memberNames=mMap;
+    draw();
+  },()=>status(t('loadFailed')));
   db.doc('settings/dues').onSnapshot(d=>{dues=d.exists?d.data().amount:0;draw()},()=>status(t('loadFailed')));
   db.collection('matches').onSnapshot(s=>{matches=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''));matchesFailed=false;renderMatches()},()=>{matchesFailed=true;renderMatches()});
   firebase.auth().onAuthStateChanged(async user=>{
@@ -1166,7 +1107,7 @@ if(!window.firebase){status(t('loadFailed'))}else{
         openInfo(t('login'),t('notAdmin'));
       }
     }
-    if(!admin){cancelEdit();showTab('history')}
+    if(!admin){cancelEdit();showTab('gallery')}
     draw();
   });
 }
