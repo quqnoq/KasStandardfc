@@ -48,6 +48,9 @@ main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28
 .chart-title{font-weight:700;font-size:.9rem;color:var(--ink);margin:0;line-height:1.2}
 .chart-sub{font-size:.72rem;color:var(--mut);margin:2px 0 0}
 .chart-pill{font-size:.72rem;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart-modes{display:flex;gap:4px}
+.chart-modes button{padding:3px 9px;font-size:.72rem;font-weight:600;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--mut)}
+.chart-modes button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .chart-box{position:relative;height:180px;width:100%}
 .donut-wrap{position:relative;height:150px;width:100%;display:grid;place-items:center}
 .donut-center{position:absolute;text-align:center;pointer-events:none}
@@ -57,7 +60,7 @@ main{max-width:720px;width:100%;flex:0 0 auto;margin:0 auto;padding:12px 10px 28
 .donut-legend div{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .donut-legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.dot.paid{background:var(--green)}.dot.pending{background:#d1d5db}
+.dot.paid{background:var(--green)}.dot.pending{background:#d4d4c8}
 .content-col{min-width:0}
 nav{position:relative;display:flex;background:var(--tab-bg);border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:6px 6px 0 0;overflow:hidden}
 nav::before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc(100%/var(--n,3));background:#C4133F;border-radius:4px 4px 0 0;transform:translateX(calc(var(--i,0)*100%));transition:transform .25s}
@@ -195,6 +198,11 @@ dialog form[method=dialog] button{background:none;color:#686a69;border:1px solid
       <div><p class="chart-title" id="lblTrendTitle"></p><p class="chart-sub" id="lblTrendSub"></p></div>
       <span class="chart-pill" id="trendPill">Rp0</span>
     </div>
+    <div id="trendModes" class="chart-modes">
+      <button type="button" data-mode="daily" aria-pressed="true"></button>
+      <button type="button" data-mode="monthly" aria-pressed="false"></button>
+      <button type="button" data-mode="yearly" aria-pressed="false"></button>
+    </div>
     <div class="chart-box"><canvas id="balanceChart"></canvas></div>
   </div>
   <div class="chart-card">
@@ -295,7 +303,7 @@ const I18N={
     noMembers:'No members yet.',memberAdded:'Members added: ',memberDeleted:'Member removed.',deleteMemberConfirm:'Remove this member?',
     loadingData:'Loading data…',loading:'Loading…',noTx:'No transactions yet.',saved:'Saved.',saveFailed:'Could not save. Please try again.',loadFailed:'Could not load data.',
     paid:'Paid ✓',markPaid:'Mark as paid',unpaid:'Unpaid',duesCancelled:'Dues cancelled ',duesPrefix:'Dues ',
-    trendTitle:'Balance Trend',trendSub:'Cumulative treasury balance',
+    trendTitle:'Balance Trend',trendSub:'Cumulative treasury balance',modeDaily:'Daily',modeMonthly:'Monthly',modeYearly:'Yearly',
     duesChartTitle:'Dues Paid Progress',duesChartSub:'Member dues collection',legendPaid:'Paid',legendPending:'Pending',membersUnit:'members',startLabel:'Start',
     close:'Close',save:'Save',saving:'Saving…',cancel:'Cancel',edit:'Edit',del:'Delete',back:'‹ Back',send:'Send',sending:'Sending…',
     share:'Share',shareImg:'Share poster',shareReceipt:'Share receipt',shareReceiptImg:'Share receipt image',copied:'Copied to clipboard.',shareFailed:'Could not share.',
@@ -326,7 +334,7 @@ const I18N={
     noMembers:'Belum ada anggota.',memberAdded:'Anggota ditambahkan: ',memberDeleted:'Anggota dihapus.',deleteMemberConfirm:'Hapus anggota ini?',
     loadingData:'Memuat data…',loading:'Memuat…',noTx:'Belum ada transaksi.',saved:'Tersimpan.',saveFailed:'Gagal menyimpan. Silakan coba lagi.',loadFailed:'Gagal memuat data.',
     paid:'Lunas ✓',markPaid:'Tandai lunas',unpaid:'Belum bayar',duesCancelled:'Batal iuran ',duesPrefix:'Iuran ',
-    trendTitle:'Tren Saldo',trendSub:'Akumulasi saldo kas klub',
+    trendTitle:'Tren Saldo',trendSub:'Akumulasi saldo kas klub',modeDaily:'Harian',modeMonthly:'Bulanan',modeYearly:'Tahunan',
     duesChartTitle:'Progres Iuran',duesChartSub:'Pengumpulan iuran anggota',legendPaid:'Lunas',legendPending:'Belum',membersUnit:'anggota',startLabel:'Awal',
     close:'Tutup',save:'Simpan',saving:'Menyimpan…',cancel:'Batal',edit:'Edit',del:'Hapus',back:'‹ Kembali',send:'Kirim',sending:'Mengirim…',
     share:'Bagikan',shareImg:'Bagikan poster',shareReceipt:'Bagikan struk',shareReceiptImg:'Bagikan gambar struk',copied:'Tersalin ke clipboard.',shareFailed:'Gagal membagikan.',
