@@ -1,0 +1,13 @@
+# Standard FC
+
+> Community football club based in Tangerang, Indonesia.
+
+- Website: https://standardfc.my.id/
+- Instagram: https://www.instagram.com/standard_footballl_club/
+- Sport: Football (Soccer)
+
+## Sections
+- Gallery: Matchday and training photos.
+- Team: Active squad roster and player profiles.
+- Info: Match schedule, match results, venue details, and public friendly match request form.
+- History: Club treasury transaction records and dues progress.
