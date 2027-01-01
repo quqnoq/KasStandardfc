@@ -128,8 +128,8 @@
     s.textContent = `
       #clubExtra{display:none;gap:12px}
       @media(min-width:900px){#clubExtra{display:grid;grid-template-columns:1fr 1.15fr;align-items:stretch}}
-      .club-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-      .club-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .club-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+      .club-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px}
       .club-head h3{margin:0;font-size:.92rem;color:var(--ink)}
       .club-link{border:0;background:none;padding:0;font-size:.76rem;font-weight:700;color:var(--red);cursor:pointer}
       .club-match-vs{font-size:1.12rem;font-weight:700;color:var(--ink)}
@@ -137,7 +137,9 @@
       .club-match-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
       .club-btn-red{background:var(--red);border:1px solid var(--red);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:3px}
       .club-btn-out{background:transparent;border:1px solid var(--red);color:var(--red);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:3px}
-      .scorer-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .scorer-wm{position:absolute;right:18px;bottom:10px;width:118px;height:118px;object-fit:contain;opacity:.38;pointer-events:none;user-select:none}
+      .scorer-wm.faint{opacity:.16}
+      .scorer-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .scorer-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);border-radius:4px;text-align:left;width:100%;min-width:0}
       .scorer-item:hover{border-color:var(--gold)}
       .scorer-thumb{width:34px;height:42px;object-fit:cover;border-radius:6px;border:1.5px solid var(--gold);background:#202938;flex:0 0 auto}
@@ -145,9 +147,9 @@
       .scorer-code{display:block;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .scorer-pill{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
       .scorer-pill.top{background:var(--red);border-color:var(--red);color:#fff}
-      .club-empty{margin:0;font-size:.82rem;color:var(--mut)}
+      .club-empty{position:relative;z-index:1;margin:0;font-size:.82rem;color:var(--mut)}
       #clubFooter{position:relative;overflow:hidden;margin-top:auto;background:var(--card);border-top:3px solid var(--gold);color:var(--ink);padding:18px 16px;font-size:.8rem}
-      .club-ft-wm{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:150px;height:150px;object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
+      .club-ft-wm{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:146px;height:146px;object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
       .club-ft-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;display:grid;gap:12px}
       .club-ft-brand{display:flex;align-items:center;gap:12px}
       .club-ft-brand img{width:44px;height:44px;object-fit:contain;flex:0 0 auto}
@@ -158,10 +160,13 @@
       .club-ft-links button,.club-ft-links a{border:0;background:none;padding:0;color:var(--mut);font-size:.78rem;text-decoration:none;cursor:pointer}
       .club-ft-links button:hover,.club-ft-links a:hover{color:#a6843e}
       .club-ft-site{color:#a6843e;font-weight:700;text-decoration:none}
-      @media(max-width:600px){.club-ft-wm{width:105px;height:105px;right:-6px;opacity:.45}}
+      @media(max-width:600px){
+        .club-ft-wm{width:96px;height:96px;right:16px;opacity:.55}
+        .club-ft-inner{padding-right:112px}
+      }
       @media(min-width:900px){
         #clubFooter{padding:24px 24px}
-        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .8fr;align-items:start;padding-right:170px}
+        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .8fr;align-items:start;padding-right:176px}
       }
       #playerDlg{width:min(380px,94vw);max-height:90vh;overflow-y:auto}
       .pf-top{display:flex;gap:14px;align-items:center;margin:10px 0 12px}
@@ -261,12 +266,6 @@
     return upcoming[0] || list[0];
   }
 
-  function displayLabel(code) {
-    const priv = getPriv();
-    if (isAdm() && priv[code]) return `${priv[code]} · ${code}`;
-    return code;
-  }
-
   function el(tag, text, cls) {
     const e = document.createElement(tag);
     if (text !== undefined && text !== null) e.textContent = text;
@@ -316,6 +315,11 @@
     mCard.append(mAct);
 
     const sCard = el('div', '', 'club-card');
+    const sWm = document.createElement('img');
+    sWm.src = 'logo-pixel-gold.png';
+    sWm.alt = '';
+    sWm.setAttribute('aria-hidden', 'true');
+
     const sHead = el('div', '', 'club-head');
     sHead.append(el('h3', `${tr('topScorer')} ${curYear}`));
     if (isAdm()) {
@@ -327,9 +331,11 @@
       };
       sHead.append(mg);
     }
-    sCard.append(sHead);
 
     const scorers = topList(curYear).slice(0, 6);
+    sWm.className = scorers.length ? 'scorer-wm faint' : 'scorer-wm';
+    sCard.append(sWm, sHead);
+
     if (!scorers.length) {
       sCard.append(el('p', tr('noGoals'), 'club-empty'));
     } else {
