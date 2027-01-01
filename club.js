@@ -7,6 +7,10 @@
     royal: { label: 'Royal Blue', bg1: '#0b1936', bg2: '#163770', bg3: '#071024', accent: 'rgba(196,19,63,0.34)', badge: '#C4133F', gold: '#F6E3B0', vsText: '#0b1936' }
   };
 
+  const IG_URL = 'https://www.instagram.com/standard_footballl_club/';
+  const IG_HANDLE = '@standard_footballl_club';
+  const IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+
   const JERSEY_SVG = '<svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="96" fill="#202938"/><circle cx="40" cy="28" r="14" fill="#131922"/><path d="M18 96c0-18 9-28 22-28s22 10 22 28z" fill="#131922"/><path d="M24 58l16 8 16-8 6 12-4 26H22l-4-26z" fill="#1b2330" stroke="#D4AF63" stroke-width="1.6"/><polygon points="48,66 53,68 53,73 48,76 43,73 43,68" fill="#131922" stroke="#D4AF63" stroke-width="1"/></svg>';
   const JERSEY_DATA = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(JERSEY_SVG);
 
@@ -229,22 +233,24 @@
       #clubFooter{position:relative;overflow:hidden;margin-top:auto;background:var(--card);border-top:3px solid var(--gold);color:var(--ink);padding:18px 16px;font-size:.8rem}
       .club-ft-wm{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:146px;height:146px;object-fit:contain;opacity:.85;pointer-events:none;user-select:none}
       .club-ft-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;display:grid;gap:12px}
-      .club-ft-brand{display:flex;align-items:center;gap:12px}
-      .club-ft-brand img{width:44px;height:44px;object-fit:contain;flex:0 0 auto}
-      .club-ft-brand b{display:block;color:var(--ink);font-size:.96rem}
+      .club-ft-brand b{display:block;color:var(--ink);font-size:.98rem}
       .club-ft-brand span{color:var(--mut);font-size:.76rem}
       .club-ft-col h4{margin:0 0 6px;color:var(--ink);font-size:.78rem}
       .club-ft-links{display:flex;flex-wrap:wrap;gap:10px}
       .club-ft-links button,.club-ft-links a{border:0;background:none;padding:0;color:var(--mut);font-size:.78rem;text-decoration:none;cursor:pointer}
       .club-ft-links button:hover,.club-ft-links a:hover{color:#9e7a30}
+      .club-ft-ct{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
       .club-ft-site{color:#9e7a30;font-weight:700;text-decoration:none}
+      .club-ft-ig{display:inline-flex;align-items:center;gap:6px;color:#9e7a30;font-weight:700;font-size:.8rem;text-decoration:none}
+      .club-ft-ig:hover,.club-ft-site:hover{color:#202938}
+      .club-ft-ig svg{width:15px;height:15px;flex:none}
       @media(max-width:600px){
         .club-ft-wm{width:96px;height:96px;right:16px;opacity:.55}
         .club-ft-inner{padding-right:112px}
       }
       @media(min-width:900px){
         #clubFooter{padding:24px 24px}
-        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .8fr;align-items:start;padding-right:176px}
+        .club-ft-inner{max-width:1160px;grid-template-columns:1.3fr 1fr .9fr;align-items:start;padding-right:176px}
       }
       #playerDlg{width:min(380px,94vw);max-height:90vh;overflow-y:auto}
       .pf-top{display:flex;gap:14px;align-items:center;margin:10px 0 12px}
@@ -695,12 +701,7 @@
 
     const inner = el('div', '', 'club-ft-inner');
     const brand = el('div', '', 'club-ft-brand');
-    const logo = document.createElement('img');
-    logo.src = 'logo-pixel-gold.png';
-    logo.alt = 'Standard FC';
-    const bt = el('div');
-    bt.append(el('b', 'Standard FC'), el('span', tr('footerDesc')));
-    brand.append(logo, bt);
+    brand.append(el('b', 'Standard FC'), el('span', tr('footerDesc')));
 
     const navCol = el('div', '', 'club-ft-col');
     navCol.append(el('h4', tr('footerNav')));
@@ -722,11 +723,20 @@
 
     const ctCol = el('div', '', 'club-ft-col');
     ctCol.append(el('h4', tr('footerContact')));
-    const a = document.createElement('a');
-    a.href = siteUrl();
-    a.className = 'club-ft-site';
-    a.textContent = 'standardfc.my.id';
-    ctCol.append(a);
+    const ctList = el('div', '', 'club-ft-ct');
+    const siteLink = document.createElement('a');
+    siteLink.href = siteUrl();
+    siteLink.className = 'club-ft-site';
+    siteLink.textContent = 'standardfc.my.id';
+    const igLink = document.createElement('a');
+    igLink.href = IG_URL;
+    igLink.target = '_blank';
+    igLink.rel = 'noopener noreferrer';
+    igLink.className = 'club-ft-ig';
+    igLink.innerHTML = IG_SVG;
+    igLink.append(el('span', IG_HANDLE));
+    ctList.append(siteLink, igLink);
+    ctCol.append(ctList);
 
     inner.append(brand, navCol, ctCol);
     ft.replaceChildren(wm, inner);
